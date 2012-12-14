@@ -1,0 +1,1 @@
+Welcome to the log4db2 wiki!
