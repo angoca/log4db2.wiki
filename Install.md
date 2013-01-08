@@ -34,6 +34,10 @@ The possible command lines are:
 
 The same for Linux.
 
+# Reinstalling
+
 If you want to reinstall the application, you use the `reinstall` command (`reinstall.bat` or `reinstall.sh`) with the same parameters.
+
+# Uninstalling
 
 If you want to uninstall the application you just call the `uninstall` command without any parameter.
