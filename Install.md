@@ -38,6 +38,12 @@ The same for Linux.
 
 If you want to reinstall the application, you use the `reinstall` command (`reinstall.bat` or `reinstall.sh`) with the same parameters.
 
+This could be useful if your configuration tables have been drastically changed, and you are not sure if everything is working fine.
+
+Each release of this framework will have its own schema, this allows to have multiple version of this framework in a single database. This will ease the migration process of the other stored procedure or functions, because they do not have to be modified in order to be adapted to the most recent version.
+
+Once you are sure, a given version of this framework is not longer used in your database, you could uninstall it.
+
 # Uninstalling
 
 If you want to uninstall the application you just call the `uninstall` command without any parameter.
