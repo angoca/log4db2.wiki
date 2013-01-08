@@ -57,6 +57,8 @@ There are two files to use that, the first to create and configure DB2; the othe
 
 # Resignal
 
+(`resignal` directory)
+
 When you are developing stored procedures, sometimes you have signals raised from other part of the code. However, it is not always easy to deal with them, sometimes they are only a warning, or probably they really represent a problem. The best way is to write them down, and in order to do that, you use log4db2.
 
 The code raises a division-by-zero error.
