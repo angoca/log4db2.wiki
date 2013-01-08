@@ -89,3 +89,18 @@ The message is a string where you write the log. Is is highly recomended that yo
 The configuration will decide in the given message is actually written to the appender or not.
 
 For more information about how to configure log4db2, please visit [this section](Configuration).
+
+## Macros
+
+There are some macros for the default levels, that reduce the quantity of parameters to pass to the stored procedure by changing the name of this last.
+
+For example, if you want to write a log with Warn level, you use:
+
+    LOGGER.WARN(LOGGER_ID, 'The application has started');
+
+In a similar way for the other 5 levels (OFF does not have macro because it never writes a log):
+
+    LOGGER.FATAL(LOGGER_ID, 'Dump stack trace');
+    LOGGER.ERROR(LOGGER_ID, 'File not found');
+    LOGGER.INFO(LOGGER_ID, 'Finishing process');
+    LOGGER.DEBUG(LOGGER_ID, 'The value ' || VALUE || ' is bigger that ' || MAX);
