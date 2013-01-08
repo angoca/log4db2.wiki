@@ -26,11 +26,11 @@ The optional parameters are:
 
 The possible command lines are:
 
-`install.bat
-install.bat -v10.1
-install.bat -v10.1 t
-install.bat -9.7
-install.bat t`
+    install.bat
+    install.bat -v10.1
+    install.bat -v10.1 t
+    install.bat -9.7
+    install.bat t
 
 The same for Linux.
 
