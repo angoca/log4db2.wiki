@@ -56,32 +56,30 @@ You can also [install the utility from the sources](Install from sources), not f
 The optional parameters are:
 
 * `-v9.7` to install a version with the functionality for version 9.7. The version 10.1 features are removed.
-* `-v10.1` to install a version with the functionality for version 10.1. This is the default one (for the moment).
-* `t` activates the option to install the temporal capabilities. This is only available for version 10.1
+* `-v10.1` to install a version with the functionality for version 10.1. This is the default behavior (for the moment).
+* `t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version.
 
 The possible command lines are:
 
-    install.bat
-    install.bat -v10.1
-    install.bat -v10.1 t
-    install.bat -9.7
-    install.bat t
-
-The same for Linux.
+    install                # Normal execution
+    install -v10.1         # Normal execution
+    install.bat -v10.1 t   # Temporal capabilities
+    install -9.7           # v10.1 feature disabled
+    install.bat t          # Temporal capabilities
 
 ## Reinstalling
 
-If you want to reinstall the application, you use the `reinstall` command (`reinstall.bat` or `reinstall.sh`) with the same parameters.
+If you want to reinstall the utility, you use the 'reinstall' command ('reinstall.bat' or 'reinstall') with the same parameters.
 
 This could be useful if your configuration tables have been drastically changed, and you are not sure if everything is working fine.
 
-Each release of this framework will have its own schema, this allows to have multiple version of this framework in a single database. This will ease the migration process of the other stored procedure or functions, because they do not have to be modified in order to be adapted to the most recent version.
+Each release of this utility will have its own schema, this allows to have multiple version of this utility in a single database. This will ease the migration process of the other stored procedures or functions, because they do not have to be modified in order to be adapted to a more recent version.
 
-Once you are sure, a given version of this framework is not longer used in your database, you could uninstall it.
+Once you are sure a given version of this utility is not longer used in your database, it could uninstall it.
 
 ## Uninstalling
 
-If you want to uninstall the application you just call the `uninstall` command without any parameter.
+If you want to uninstall the application you just call the 'uninstall' command without any parameter.
 
 ***
 # Wiki
