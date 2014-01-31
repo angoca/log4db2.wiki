@@ -81,4 +81,5 @@ The code raises a division-by-zero error.
   * [Install the utility from the sources](Install from sources)
 * [Using the utility from another application](Usage).
 * [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
 * [FAQs](FAQs).
