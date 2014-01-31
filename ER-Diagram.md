@@ -1,7 +1,9 @@
 The utility uses a set of tables to store the messages and the configuration. This is the entity/relation diagram of the database.
 
-First line: Table's name
-
+    First line: Table's name
+    # Primary key (mandatory.)
+    * Mandatory field.
+    o Optiontal field.
 
           ++==============================---------------+
           ||                                             A
