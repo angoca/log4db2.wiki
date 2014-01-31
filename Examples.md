@@ -1,4 +1,4 @@
-This utility comes with some examples to show how can it be used inside the code. The examples are:
+Log4db2 comes with some examples to show how can it be used inside the code. The examples are:
 
 * Bank operation simulation.
 * Resignal via logger.
