@@ -6,11 +6,15 @@ Log4db2 comes with some examples to show how can it be used inside the code. The
 
 These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). Before continuing, you need to follow the instruction to [install from sources](Install from sources).
 
+    cd src/examples/sql-pl
+
 ## Bank
 
 [`bank` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/bank)
 
 This is a set of scripts that creates and drops the functions, and executes the simulation.
+
+    cd bank
 
 ### DemoBank Create
 
@@ -43,6 +47,7 @@ It was called semi sequential, because the amounts of the transaction are random
 Once you have finished the simulations, you can drop the tables and stored procedures. This step is required to run after having finished a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
 
     db2 -tvf DemoBankDrop.sql
+    cd ..
 
 ## Connections
 
@@ -52,8 +57,10 @@ Sometimes you will want to know, who is connecting to the database, and some oth
 
 There are two files in this example. The first creates and configures DB2; the other removes the configuration done before.
 
+    cd connection
     db2 -tvf ExampleConnection.sql
     db2 -tvf UndoExample.sql
+    cd ..
 
 ## Resignal
 
@@ -63,7 +70,9 @@ When you develop stored procedures sometimes you have signals raised from other 
 
 The code raises a division-by-zero error.
 
+    cd resignal
     db2 -tvf ExampleResignal.sql
+    cd ..
 
 ***
 # Wiki
