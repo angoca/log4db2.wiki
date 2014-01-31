@@ -1,14 +1,14 @@
-This framework comes will some examples to show how can it be used. The examples are:
+This utility comes with some examples to show how can it be used inside the code. The examples are:
 
 * Bank operation simulation.
 * Resignal via logger.
 * Connection detection.
 
-These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in `src/examples/sql-pl`. 
+These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). 
 
-# Bank
+## Bank
 
-(`bank` directory)
+[`bank` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/bank)
 
 This is a set of scripts that creates and drops the functions, and executes the simulation.
 
@@ -24,7 +24,7 @@ In order to compare the execution, you can create the same stored procedures wit
 
 It is up to you to decide in which mode you are going to start, however, you should execute the whole simulation for both cases.
 
-## DemoBank Execution
+### DemoBank Execution
 
 The simulation creates accounts, realizes withdrawals and deposits, queries the balance and deletes the accounts. However, the order of these operation can be random or (semi)sequential.
 
@@ -38,26 +38,26 @@ For (semi)sequence operations:
 
 It was salled semi sequential, because the amounts of the transaction are random, thus the process in some cases could not be same. For example, you have in a account $100, and the next operation is a withdrawal of a random value, if it is less or equal than $100 the answer is different to a withdrawal of a value greater thatn $100.
 
-## DemoBank Drop
+### DemoBank Drop
 
 Once you have finished a simulation, you can drop the tables and stored procedures. This step is requiered to run after finishing a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
 
     db2 -tvf DemoBankDrop.sql
 
-# Connections
+## Connections
 
-(`connection` directory)
+[`connection` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/connection)
 
-Sometimes you wil want to know who is connecting to the database and some other information about that process of establishing a connection. DB2 provides a configuration parameter that calls a stored procedure once a connection has been established. However, you will want to deal with this information dinamically, and this example shows how to create a stored procedure, and log4db2 will take some environment information to write it in the logs.
+Sometimes you will want to know who is connecting to the database and some other information about that process of establishing a connection. DB2 provides a configuration parameter that calls a stored procedure once a connection has been established. However, you will want to deal with this information dynamically, and this example shows how to create a stored procedure, and log4db2 will take some environment information to write it in the logs.
 
 There are two files to use that, the first to create and configure DB2; the other removes the configuration done before
 
     db2 -tvf ExampleConnection.sql
     db2 -tvf UndoExample.sql
 
-# Resignal
+## Resignal
 
-(`resignal` directory)
+[`resignal` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/resignal)
 
 When you are developing stored procedures, sometimes you have signals raised from other part of the code. However, it is not always easy to deal with them, sometimes they are only a warning, or probably they really represent a problem. The best way is to write them down, and in order to do that, you use log4db2.
 
@@ -68,8 +68,8 @@ The code raises a division-by-zero error.
 ***
 # Wiki
 * [Features & characteristics](Features).
-* [Installing the framework](Install).
+* [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
-* [Using the framework from another application](Usage).
-* [Configuring the framework](Configuration).
+* [Using the utility from another application](Usage).
+* [Configuring the utility](Configuration).
 * [FAQs](FAQs).
