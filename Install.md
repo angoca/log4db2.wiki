@@ -1,14 +1,16 @@
-This page explains how to retrieve the necessary files and install them.
+This page explains how to retrieve the necessary files to install the utility in a database.
 
-## Retreive files
+## Retrieve files
 
-You first need to retrieve the distributable files. These files are part of the sources, but it does not contain the tests nor scripts required to run tests.
+First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests nor scripts required to run tests.
 
-You download the file, and extract in any place.
+The released are published at: http://code.google.com/p/log4db2
+
+You choose a release to download. Once it is on your computer, you can extract it in any place.
 
 ## Installing
 
-First you have to establish a connection to the database where the framework will be installed.
+Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed.
 
 Change to the _log4db2_ directory. Once you are there, you see several files with .sql extension. At the same time, you see some scripts with extension .bat and .sh. .bat are for Windows, and .sh for the other platforms (Mac, Linux, UNIX).
 
