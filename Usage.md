@@ -115,5 +115,6 @@ For a complete example, please check the source code `src/examples/sql-pl`. The 
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
 * [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
