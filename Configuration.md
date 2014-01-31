@@ -1,15 +1,15 @@
-The configuration of this utility is done via insert/update/delete on a set of tables. There are not properties files or similar things in log4db2, this is just because the utility is code only sql-pl.
+The configuration of this utility is done via insert/update/delete on a set of tables. There are not properties files or similar things in log4db2, this is just because the utility is coded in only sql-pl.
 
 Each table except LOGS has a role in the configuration.
 
 # CONFIGURATION
 
-This is a key value table.
+This is a key-value table.
 
-* defaultRootLevelId: When there is not a CONF_LOGGERS value for ROOT, this is the level for ROOT.
-* internalCache: The loggers could be stored in an associative array that reduces the time of retrieving a logger_id.
-* logInternals: This is for developing purposes. Some parts of the code of the utility write logs about their status.
-* secondsToRefresh: The configuration could be cached, and this parameter indicates the time necessary to check for new configuration.
+* defaultRootLevelId: This parameter defines the default level for the root logger. If a given logger does not have a defined level, and root logger is neither defined, this value will be taken into account. In other words, when there is not a CONF_LOGGERS value for ROOT, this is the level for ROOT.
+* internalCache: This value switches the cache on/off. The cache reduces the select operations (IOs) by querying an associative array where the logger configuration is stored, instead of querying the configuration in the table each time a call is issued. This improves the necessary time to retrieve the ID of a logger.
+* logInternals: Activates the utility internal logging. This is most used for debugging or developing purposes, when parts of the code write logs about their internal status.
+* secondsToRefresh: Determines the configuration refresh frequency in seconds. The configuration could be modified at any time, and it will be reloaded periodically. The configuration could also be cached, and this parameter indicates the time necessary to check for new configuration.
 
 # LEVELS
 
