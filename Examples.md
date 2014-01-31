@@ -69,5 +69,7 @@ The code raises a division-by-zero error.
 # Wiki
 * [Features & characteristics](Features).
 * [Installing the framework](Install).
+  * [Install the utility from the sources](Install from sources)
 * [Using the framework from another application](Usage).
 * [Configuring the framework](Configuration).
+* [FAQs](FAQs).
