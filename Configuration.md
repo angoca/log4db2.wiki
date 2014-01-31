@@ -70,5 +70,7 @@ They store the previous values after a modification. This allows to have a trace
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
 * [Using the utility from another application](Usage).
+* Configuring the utility
+  * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
