@@ -1,4 +1,4 @@
-The configuration of this utility is done via tables. There are not properties files or similar things, because this is a pure sql-pl application.
+The configuration of this utility is done via insert/update/delete on a set of tables. There are not properties files or similar things in log4db2, this is just because the utility is code only sql-pl.
 
 Each table except LOGS has a role in the configuration.
 
