@@ -6,9 +6,9 @@ First, you need to retrieve a release that contains the files for the installati
 
 The releases are published at: https://sourceforge.net/projects/log4db2/files/
 
-You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, you can extract it at any place.
+You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, remember where it was stored in order to extract it.
 
-Change to the _log4db2_ directory and you will see a list of files
+The package contains the following files and directories:
 
 * README.txt - Description of this utility.
 * COPYING.txt - Licenses.
@@ -21,7 +21,7 @@ The Windows files have the same names of the UNIX files.
 
 ## Installing from release
 
-Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
+Before beginning with the installation, you need to establish a connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
 
 In order to run the installation, it is necessary to indicate where the source is. For this, there are two variables that are necessary to set:
 
@@ -32,9 +32,20 @@ To ease this part, the _init_ script will set the value of these variables.
 
 In order to install the application, you only need to execute the install file, and optimally indicate some parameters.
 
-`install.bat`
+### UNIX like
 
-`sh ./install.sh`
+    tar -zxvf log4db2.tar.gz
+    cd log4db2
+    . ./init
+    . ./install
+
+### Windows
+
+_unzip the file log4db2.zip_
+
+    cd log4db2
+    init.bat
+    install.bat
 
 The optional parameters are:
 
