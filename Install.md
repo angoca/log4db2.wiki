@@ -89,5 +89,6 @@ If you want to uninstall the application you just call the 'uninstall' command w
   * [Install the utility from the sources](Install from sources)
 * [Using the utility from another application](Usage).
 * [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
