@@ -122,8 +122,8 @@ Las transacciones de escritura de logs son independientes de la transacción que
 # Wiki
 
 * [Installing the utility](Install).
-  * [Install the utility from the sources](wiki/Install from sources)
+  * [Install the utility from the sources](Install from sources)
 * [Using the utility from another application](Usage).
 * [Configuring the utility](Configuration).
 * [Running examples](Examples).
-* [FAQs](wiki/FAQs).
+* [FAQs](FAQs).
