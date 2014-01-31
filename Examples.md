@@ -4,7 +4,7 @@ This utility comes with some examples to show how can it be used inside the code
 * Resignal via logger.
 * Connection detection.
 
-These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). 
+These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). In order to install and use the utility from the sources, you need to follow the instruction to [install from sources](Install from sources).
 
 ## Bank
 
@@ -12,9 +12,9 @@ These scripts are not included in the distributable version, but they are part o
 
 This is a set of scripts that creates and drops the functions, and executes the simulation.
 
-## DemoBank Create
+### DemoBank Create
 
-Creates the tables for the simulation. The following instruction creates the stored procedures with logging capabilities, that allows you to see how the logging impact performance.
+Creates the tables for the simulation. The following instruction creates the stored procedures with logging capabilities, which allows you to see how the logging impacts the performance.
 
     db2 -tvf DemoBankCreate.sql
 
@@ -36,11 +36,11 @@ For (semi)sequence operations:
 
     db2 -tvf DemoBankSequential.sql
 
-It was salled semi sequential, because the amounts of the transaction are random, thus the process in some cases could not be same. For example, you have in a account $100, and the next operation is a withdrawal of a random value, if it is less or equal than $100 the answer is different to a withdrawal of a value greater thatn $100.
+It was called semi sequential, because the amounts of the transaction are random, thus the process in some cases could not be same. For example, you have in a account $100, and the next operation is a withdrawal of a random value, if it is less or equal than $100 the answer is different to a withdrawal of a value greater than $100.
 
 ### DemoBank Drop
 
-Once you have finished a simulation, you can drop the tables and stored procedures. This step is requiered to run after finishing a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
+Once you have finished the simulations, you can drop the tables and stored procedures. This step is required to run after having finished a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
 
     db2 -tvf DemoBankDrop.sql
 
@@ -48,9 +48,9 @@ Once you have finished a simulation, you can drop the tables and stored procedur
 
 [`connection` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/connection)
 
-Sometimes you will want to know who is connecting to the database and some other information about that process of establishing a connection. DB2 provides a configuration parameter that calls a stored procedure once a connection has been established. However, you will want to deal with this information dynamically, and this example shows how to create a stored procedure, and log4db2 will take some environment information to write it in the logs.
+Sometimes you will want to know, who is connecting to the database, and some other information about that process of establishing a connection. DB2 provides a configuration parameter that calls a stored procedure once a connection has been established. However, you will want to deal with this information dynamically. This example shows how to create a stored procedure for the connection, and log4db2 will take some environment information to write it in the logs.
 
-There are two files to use that, the first to create and configure DB2; the other removes the configuration done before
+There are two files in this example. The first creates and configures DB2; the other removes the configuration done before.
 
     db2 -tvf ExampleConnection.sql
     db2 -tvf UndoExample.sql
@@ -59,7 +59,7 @@ There are two files to use that, the first to create and configure DB2; the othe
 
 [`resignal` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/resignal)
 
-When you are developing stored procedures, sometimes you have signals raised from other part of the code. However, it is not always easy to deal with them, sometimes they are only a warning, or probably they really represent a problem. The best way is to write them down, and in order to do that, you use log4db2.
+When you develop stored procedures sometimes you have signals raised from other parts of the code, that you do not control. It is not always easy to deal with them, sometimes they only indicate a warning, or probably they really represent a problem. The best way is to write them down, and here log4db2 is used to write that information in the logs.
 
 The code raises a division-by-zero error.
 
