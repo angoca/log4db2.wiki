@@ -93,7 +93,7 @@ El funcionamiento de la utilidad no incurre en grandes cantidad de candados, sin
 
 # Wiki
 
-* [Installing the framework](../Install).
-* [Using the framework from another application](../Usage).
-* [Configuring the framework](../Configuration).
-* [Running examples](../Examples).
+* [Installing the framework](Install).
+* [Using the framework from another application](Usage).
+* [Configuring the framework](Configuration).
+* [Running examples](Examples).
