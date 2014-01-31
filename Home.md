@@ -14,7 +14,7 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
  * The wiki is at:
     https://github.com/angoca/log4db2/wiki
  * The last released version is published at:
-    http://code.google.com/p/log4db2
+    http://code.google.com/p/log4db2/downloads/list
  * The issue tracker is:
     https://github.com/angoca/log4db2/issues
 
