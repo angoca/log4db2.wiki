@@ -125,5 +125,6 @@ Las transacciones de escritura de logs son independientes de la transacción que
   * [Install the utility from the sources](Install from sources)
 * [Using the utility from another application](Usage).
 * [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
