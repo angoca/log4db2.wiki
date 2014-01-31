@@ -26,6 +26,7 @@ Here you can find the documentation of:
 
 * [Features & characteristics](wiki/Features).
 * [Installing the framework](wiki/Install).
+  * [Install the utility from the sources](wiki/Install from sources)
 * [Using the framework from another application](wiki/Usage).
 * [Configuring the framework](wiki/Configuration).
 * [Running examples](wiki/Examples).
