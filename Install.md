@@ -1,12 +1,12 @@
 This page explains how to retrieve the necessary files and install them.
 
-# Retreive files
+## Retreive files
 
 You first need to retrieve the distributable files. These files are part of the sources, but it does not contain the tests nor scripts required to run tests.
 
 You download the file, and extract in any place.
 
-# Installing
+## Installing
 
 First you have to establish a connection to the database where the framework will be installed.
 
@@ -34,7 +34,7 @@ The possible command lines are:
 
 The same for Linux.
 
-# Reinstalling
+## Reinstalling
 
 If you want to reinstall the application, you use the `reinstall` command (`reinstall.bat` or `reinstall.sh`) with the same parameters.
 
@@ -44,6 +44,14 @@ Each release of this framework will have its own schema, this allows to have mul
 
 Once you are sure, a given version of this framework is not longer used in your database, you could uninstall it.
 
-# Uninstalling
+## Uninstalling
 
 If you want to uninstall the application you just call the `uninstall` command without any parameter.
+
+***
+# Wiki
+* [Features & characteristics](wiki/Features).
+* [Installing the framework](wiki/Install).
+* [Using the framework from another application](wiki/Usage).
+* [Configuring the framework](wiki/Configuration).
+* [Running examples](wiki/Examples).
