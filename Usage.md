@@ -106,3 +106,10 @@ In a similar way for the other 5 levels (OFF does not have macro because it neve
     LOGGER.DEBUG(LOGGER_ID, 'The value ' || VALUE || ' is bigger that ' || MAX);
 
 For a complete example, please check the source code `src/examples/sql-pl`. The description of these examples is in the [Examples page](Examples).
+
+***
+# Wiki
+* [Features & characteristics](Features).
+* [Installing the framework](Install).
+* [Configuring the framework](Configuration).
+* [Running examples](Examples).
