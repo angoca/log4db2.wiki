@@ -53,3 +53,10 @@ They store the previous values after a modification. This allows to have a trace
 * CONF_APPENDER_HIST
 * CONF_LOGGER_HIST
 * LOG_HIST
+
+***
+# Wiki
+* [Features & characteristics](Features).
+* [Installing the framework](Install).
+* [Using the framework from another application](Usage).
+* [Running examples](Examples).
