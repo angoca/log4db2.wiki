@@ -1,3 +1,5 @@
+**NOTE**: Siempre que se haga un llamado a la aplicación para registrar un evento, se recomienda tener especial cuidado de no insertar datos sensibles, ya que la visibilidad de los datos en la tabla de logs es diferente a los datos de las tablas de negocio, y la información almacenada por medio de la aplicación se puede ver comprometida.
+
 In order to use log4db2 from your code, you only need to know two stored procedures:
 
 * GET_LOGGER.
