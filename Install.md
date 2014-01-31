@@ -4,13 +4,9 @@ This page explains how to retrieve the necessary files to install the utility in
 
 First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, nor scripts required to run tests.
 
-The released are published at: https://sourceforge.net/projects/log4db2/files/
+The releases are published at: https://sourceforge.net/projects/log4db2/files/
 
-You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, you can extract it in any place.
-
-## Installing from release
-
-Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
+You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, you can extract it at any place.
 
 Change to the _log4db2_ directory and you will see a list of files
 
@@ -22,6 +18,10 @@ Change to the _log4db2_ directory and you will see a list of files
 * sql-pl - The DDL / DML to create the utility in the database (source code)
 
 The Windows files have the same names of the UNIX files.
+
+## Installing from release
+
+Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
 
 In order to run the installation, it is necessary to indicate where the source is. For this, there are two variables that are necessary to set:
 
