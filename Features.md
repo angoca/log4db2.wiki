@@ -93,7 +93,6 @@ El funcionamiento de la utilidad no incurre en grandes cantidad de candados, sin
 
 # Wiki
 
-* [Features & characteristics](wiki/Features).
 * [Installing the framework](wiki/Install).
 * [Using the framework from another application](wiki/Usage).
 * [Configuring the framework](wiki/Configuration).
