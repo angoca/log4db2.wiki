@@ -88,3 +88,13 @@ Las transacciones de la utilidad se han disenado para que tengan una corta durac
 # Bajo nivel de generación de candados
 
 El funcionamiento de la utilidad no incurre en grandes cantidad de candados, sino que genera la menor cantidad de candados.
+
+***
+
+#Wiki
+
+* [Features & characteristics](wiki/Features).
+* [Installing the framework](wiki/Install).
+* [Using the framework from another application](wiki/Usage).
+* [Configuring the framework](wiki/Configuration).
+* [Running examples](wiki/Examples).
