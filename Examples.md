@@ -64,3 +64,10 @@ When you are developing stored procedures, sometimes you have signals raised fro
 The code raises a division-by-zero error.
 
     db2 -tvf ExampleResignal.sql
+
+***
+# Wiki
+* [Features & characteristics](Features).
+* [Installing the framework](Install).
+* [Using the framework from another application](Usage).
+* [Configuring the framework](Configuration).
