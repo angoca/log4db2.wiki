@@ -4,7 +4,7 @@ Log4db2 comes with some examples to show how can it be used inside the code. The
 * Resignal via logger.
 * Connection detection.
 
-These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). In order to install and use the utility from the sources, you need to follow the instruction to [install from sources](Install from sources).
+These scripts are not included in the distributable version, but they are part of the sources. You can find the required files in [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). Before continuing, you need to follow the instruction to [install from sources](Install from sources).
 
 ## Bank
 
