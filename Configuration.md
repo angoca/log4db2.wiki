@@ -58,5 +58,7 @@ They store the previous values after a modification. This allows to have a trace
 # Wiki
 * [Features & characteristics](Features).
 * [Installing the framework](Install).
+  * [Install the utility from the sources](Install from sources)
 * [Using the framework from another application](Usage).
 * [Running examples](Examples).
+* [FAQs](FAQs).
