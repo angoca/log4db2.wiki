@@ -1,6 +1,6 @@
 This page explains how to retrieve the necessary files to install the utility in a database.
 
-## Retrieve files
+## Retrieve installation files (release)
 
 First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests nor scripts required to run tests.
 
@@ -8,13 +8,13 @@ The released are published at: http://code.google.com/p/log4db2
 
 You choose a release to download. Once it is on your computer, you can extract it in any place.
 
-## Installing
+## Installing from release
 
-Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed.
+Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised, because DB2 does not know in which database the scripts will be run against.
 
 Change to the _log4db2_ directory. Once you are there, you see several files with .sql extension. At the same time, you see some scripts with extension .bat and .sh. .bat are for Windows, and .sh for the other platforms (Mac, Linux, UNIX).
 
-In order to install the application, you only need to execute the install file, and optinally indicate some parameters.
+In order to install the application, you only need to execute the install file, and optimally indicate some parameters.
 
 `install.bat`
 
@@ -22,8 +22,8 @@ In order to install the application, you only need to execute the install file, 
 
 The optional parameters are:
 
-* `-v9.7` to install a version with the functionallity for version 9.7. The version 10.1 features are removed.
-* `-v10.1` to install a version with the functionallity for version 10.1. This is the default one (for the moment).
+* `-v9.7` to install a version with the functionality for version 9.7. The version 10.1 features are removed.
+* `-v10.1` to install a version with the functionality for version 10.1. This is the default one (for the moment).
 * `t` activates the option to install the temporal capabilities. This is only available for version 10.1
 
 The possible command lines are:
