@@ -1,4 +1,4 @@
-The configuration of this framework is done via tables. There are not properties files or similar things, because this is a pure sql-pl application.
+The configuration of this utility is done via tables. There are not properties files or similar things, because this is a pure sql-pl application.
 
 Each table except LOGS has a role in the configuration.
 
@@ -8,7 +8,7 @@ This is a key value table.
 
 * defaultRootLevelId: When there is not a CONF_LOGGERS value for ROOT, this is the level for ROOT.
 * internalCache: The loggers could be stored in an associative array that reduces the time of retrieving a logger_id.
-* logInternals: This is for developing purposes. Some parts of the code of the framework write logs about their status.
+* logInternals: This is for developing purposes. Some parts of the code of the utility write logs about their status.
 * secondsToRefresh: The configuration could be cached, and this parameter indicates the time necessary to check for new configuration.
 
 # LEVELS
@@ -31,7 +31,7 @@ This indicates the level for a given logger. Before configure a specific level, 
 
 ## CONF_LOGGERS_EFFECTIVE
 
-This is an internal table for the framework. The user cannot modified it. The application itself modifies it according to the configuration.
+This is an internal table for the utility. The user cannot modified it. The application itself modifies it according to the configuration.
 
 # REFERENCES
 
@@ -57,8 +57,8 @@ They store the previous values after a modification. This allows to have a trace
 ***
 # Wiki
 * [Features & characteristics](Features).
-* [Installing the framework](Install).
+* [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
-* [Using the framework from another application](Usage).
+* [Using the utility from another application](Usage).
 * [Running examples](Examples).
 * [FAQs](FAQs).
