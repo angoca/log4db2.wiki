@@ -3,7 +3,7 @@ The utility uses a set of tables to store the messages and the configuration. Th
     First line: Table's name
     # Primary key (mandatory.)
     * Mandatory field.
-    o Optiontal field.
+    o Optional field.
 
           ++==============================---------------+
           ||                                             A
@@ -69,7 +69,7 @@ The utility uses a set of tables to store the messages and the configuration. Th
 
 Remember that the real names of the tables are in plural, but in a E/R diagram are in singular.
 
-All these tables except LOGS are in the LOGGER_SPACE tablespace. LOGS is in the LOG_DATA_SPACE that has different characteristic to improve performance while writing. The tablespace with 8KB page size was selected because it could contain minimum 29 rows (when the message uses the full capacity), and a
+All these tables except LOGS are in the LOGGER_SPACE tablespace. LOGS is in the LOG_DATA_SPACE tablespace that has different characteristics to improve the performance while writing. The tablespace with 8KB page size was selected because it could contain minimum 29 rows (when the message uses the full capacity), and a
 maximum of 255 when the messages are very short.
 
 The LOG_HIST table is created like LOGS, but at that time, two more columns are added in order to enable the temporal capabilities.
