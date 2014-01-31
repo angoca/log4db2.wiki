@@ -1,3 +1,7 @@
+El control de la utilida se realiza completamente desde la base de datos, ya que los objetos de los que se conforma son solo tablas, disparadores y módulos con funciones y procedimientos almacenados. Gracias a esta característica, la configuración de la seguridad se realiza únicamente desde la base de datos, y es en sólo esta; no hay necesidad que insertar archivos dentro del directorio de instalación de DB2, ni configurar elementos externos. (Esto aplica cuando se usa el appender Only Tables)
+
+Los eventos registrados por la aplicación son más seguros que si se usara otro sistema de registro de eventos, ya que estos no son transmitidos por la red, ni escritos en archivos planos, sino que son almacenados localmente (cuando se usa el appender Only Tables), por lo que le ofrece un nivel de protección mayor a la información registrada.
+
 ## Basado en la arquitectura de log4j
 
 La arquitectura de la utilidad esta basada en los sistemas estandar de logging para Java log4j / logback, por lo que es una arquitectura probada y conocida. Los desarrolladores conocen estos sistemas de logging, lo que reducira la curva de adopcion, ya que saben como funcionan estos sistemas.
