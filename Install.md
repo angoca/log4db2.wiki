@@ -50,8 +50,8 @@ If you want to uninstall the application you just call the `uninstall` command w
 
 ***
 # Wiki
-* [Features & characteristics](wiki/Features).
-* [Installing the framework](wiki/Install).
-* [Using the framework from another application](wiki/Usage).
-* [Configuring the framework](wiki/Configuration).
-* [Running examples](wiki/Examples).
+* [Features & characteristics](Features).
+* [Installing the framework](Install).
+* [Using the framework from another application](Usage).
+* [Configuring the framework](Configuration).
+* [Running examples](Examples).
