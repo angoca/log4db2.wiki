@@ -15,7 +15,7 @@ The package contains the following files and directories:
 * files.bat - Set of files for the Windows OS family.
 * files - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OS).
 * doc - A directory with documentation about the utility.
-* sql-pl - The DDL / DML to create the utility in the database (source code)
+* sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
 
 The Windows files have the same names of the UNIX files.
 
@@ -39,13 +39,19 @@ In order to install the application, you only need to execute the install file, 
     . ./init
     . ./install
 
+Make sure to put the dot before the command. This will 'source' the values and use the current connection.
+
 ### Windows
 
-_unzip the file log4db2.zip_
+_Unzip the file log4db2.zip_
 
     cd log4db2
     init.bat
     install.bat
+
+After the install script execution, all statements should have been successful.
+
+You can also [install the utility from the sources](Install from sources), not from a release.
 
 The optional parameters are:
 
@@ -84,3 +90,5 @@ If you want to uninstall the application you just call the `uninstall` command w
 * [Using the framework from another application](Usage).
 * [Configuring the framework](Configuration).
 * [Running examples](Examples).
+
+* [Install the utility from the sources](Install from sources)
