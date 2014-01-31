@@ -29,3 +29,4 @@ Here you can find the documentation of:
 * [Using the framework from another application](wiki/Usage).
 * [Configuring the framework](wiki/Configuration).
 * [Running examples](wiki/Examples).
+* [FAQs](wiki/FAQs).
