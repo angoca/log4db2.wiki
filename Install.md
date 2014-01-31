@@ -84,8 +84,8 @@ If you want to uninstall the application you just call the 'uninstall' command w
 ***
 # Wiki
 * [Features & characteristics](Features).
-* [Installing the framework](Install).
+* [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
-* [Using the framework from another application](Usage).
-* [Configuring the framework](Configuration).
+* [Using the utility from another application](Usage).
+* [Configuring the utility](Configuration).
 * [Running examples](Examples).
