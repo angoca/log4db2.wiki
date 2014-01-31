@@ -4,7 +4,7 @@ This page explains how to retrieve the necessary files to install the utility in
 
 First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests nor scripts required to run tests.
 
-The released are published at: http://code.google.com/p/log4db2/downloads/list
+The released are published at: https://sourceforge.net/projects/log4db2/files/
 
 You choose a release to download. Once it is on your computer, you can extract it in any place.
 
