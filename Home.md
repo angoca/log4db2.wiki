@@ -18,6 +18,10 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
  * The issue tracker is:
     https://github.com/angoca/log4db2/issues
 
+***
+
+# Wiki structure
+
 Here you can find the documentation of:
 
 * [Installing the framework](wiki/Install).
