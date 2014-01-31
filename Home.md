@@ -24,7 +24,7 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
 
 Here you can find the documentation of:
 
-* [Features & characteristics]
+* [Features & characteristics](wiki/Features).
 * [Installing the framework](wiki/Install).
 * [Using the framework from another application](wiki/Usage).
 * [Configuring the framework](wiki/Configuration).
