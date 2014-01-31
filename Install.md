@@ -83,6 +83,7 @@ If you want to uninstall the application you just call the 'uninstall' command w
 
 ***
 # Wiki
+
 * [Features & characteristics](Features).
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
