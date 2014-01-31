@@ -58,7 +58,7 @@ Specific configuration for the appenders. For each appender the configuration co
 
 ## Historical tables
 
-They store the previous values after a modification. This allows to have a trace of the changes of the configuration. This is only available in DB2 10.1 or more recent versions.
+They store the previous values after a modification. This allows to have a trace of the changes of the configuration. This is only available in DB2 10.1 or more recent versions. In these tables there is nothing to configure.
 
 * CONF_APPENDER_HIST
 * CONF_LOGGER_HIST
