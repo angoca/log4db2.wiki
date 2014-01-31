@@ -89,3 +89,4 @@ If you want to uninstall the application you just call the 'uninstall' command w
 * [Using the utility from another application](Usage).
 * [Configuring the utility](Configuration).
 * [Running examples](Examples).
+* [FAQs](FAQs).
