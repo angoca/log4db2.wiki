@@ -2,17 +2,33 @@ This page explains how to retrieve the necessary files to install the utility in
 
 ## Retrieve installation files (release)
 
-First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests nor scripts required to run tests.
+First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, nor scripts required to run tests.
 
 The released are published at: https://sourceforge.net/projects/log4db2/files/
 
-You choose a release to download. Once it is on your computer, you can extract it in any place.
+You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, you can extract it in any place.
 
 ## Installing from release
 
-Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised, because DB2 does not know in which database the scripts will be run against.
+Before beginning with the installation, you need to have a established connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
 
-Change to the _log4db2_ directory. Once you are there, you see several files with .sql extension. At the same time, you see some scripts with extension .bat and .sh. .bat are for Windows, and .sh for the other platforms (Mac, Linux, UNIX).
+Change to the _log4db2_ directory and you will see a list of files
+
+* README.txt - Description of this utility.
+* COPYING.txt - Licenses.
+* files.bat - Set of files for the Windows OS family.
+* files - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OS).
+* doc - A directory with documentation about the utility.
+* sql-pl - The DDL / DML to create the utility in the database (source code)
+
+The Windows files have the same names of the UNIX files.
+
+In order to run the installation, it is necessary to indicate where the source is. For this, there are two variables that are necessary to set:
+
+ * SRC_MAIN_CODE_PATH
+ * SRC_MAIN_SCRIPT_PATH
+
+To ease this part, the _init_ script will set the value of these variables.
 
 In order to install the application, you only need to execute the install file, and optimally indicate some parameters.
 
