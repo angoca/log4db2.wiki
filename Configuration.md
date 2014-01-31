@@ -26,7 +26,7 @@ The default ones are:
 
 For you own needs, you could eventually need a different set of levels, and you should modified them, except the 0 that as already said, it should always exist.
 
-# CONF_LOGGERS
+## CONF_LOGGERS
 
 This indicates the level for a given logger. `ROOT` should be defined before configure a specific logger/level.
 
