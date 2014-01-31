@@ -1,3 +1,7 @@
+## Basado en la arquitectura de log4j
+
+La arquitectura de la utilidad esta basada en los sistemas estandar de logging para Java log4j / logback, por lo que es una arquitectura probada y conocida. Los desarrolladores conocen estos sistemas de logging, lo que reducira la curva de adopcion, ya que saben como funcionan estos sistemas.
+
 ## Diferentes niveles de log
 
 La utilidad tiene diferentes nivels de logs lo que permite configurar qué niveles debe escribir y cuáles no. Esta configuración de permitir la escritura de ciertos niveles de log puede ser cambiada dinámicamente, por lo que todos los llamados a la utilidad para registrar un evento no siempre terminan escribiendo un mensajes. Esto es muy práctico ya que el codigo de una aplicación se desarrolla con el registro de varios mensajes de logs, que funcionan tanto en la etapa de desarrollo, como en pruebas y producción. Y sin modificar el código fuente, se cambia solamente la configuración de la utilidad de log, indicando el nivel y el nombre de logger que se desea sea escrita.
@@ -17,27 +21,19 @@ Estos pueden ser modificados para otras necesidades que requieran otros nombres 
 
 **NOTA**: La modificación de los niveles implica que los macros para escribir en cierto nivel de log no sean los adecuados. Se recomienda reecribir los macros de acuerdo a las necesidades, ya que los macros funcionan de acuerdo al id del nivel de logger, y no de acuerdo al nombre del nivel. Por ejemplo, si se modifica el nivel 1 como error, el macro FATAL escribirá en los logs como nivel 1, lo cual sería una asociación incorrecta entre el macro y la funcionalidad.
 
-## Appenders diferentes
-
-La utilidad de logs puede escribir los mensajes no solo a una tabla, sino que adicionalmente los puede enviar a otros medios, lo que permite integrar la utilidad de logs con otros sistemas ya centralizados.
-
 ## Configuración independiente para appenders
 
 Los appenders se pueden configurar de manera independiente, permitiendo escribir ciertos mensajes en un appender, y otros en otro appender. Además, permite tener varias configuraciones para un mismo tipo de appender.
 
-## Basado en la arquitectura de log4j
+## Appenders diferentes
 
-La arquitectura de la utilidad esta basada en los sistemas estandar de logging para Java log4j / logback, por lo que es una arquitectura probada y conocida. Los desarrolladores conocen estos sistemas de logging, lo que reducira la curva de adopcion, ya que saben como funcionan estos sistemas.
+La utilidad de logs puede escribir los mensajes no solo a una tabla, sino que adicionalmente los puede enviar a otros medios, lo que permite integrar la utilidad de logs con otros sistemas ya centralizados.
+
+**NOTA**: Esto implica usar procedimientos almacenados externos que requieren ciertos privilegios para poder ser instalados.
 
 ## Patrón configurable de mensaje
 
-Los mensajes que se generan y se envian a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexion, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables.
-
-## Bajo impacto cuando un logger no está activo
-
-Un logger puede esta configurado para no generar ningun tipo de mensaje, y por lo tanto cuando se hace un llamado para usarlo, este debe responder lo mas pronto posible sin hacer muchas operaciones ya que son innecesarias.
-
-La primera comprobación que se hace al entrar en el proceso de escritura del log, es verificar si el logger usado puede escribir, lo cual conlleva a reducir los ciclos de CPU evitando hacer operaciones innecesarias.
+Los mensajes que se generan y se envian a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexion, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables gracias a la flexibilidad de configuracion.
 
 ## Jerarquía de loggers para tener control de niveles de logs
 
@@ -55,9 +51,25 @@ La utilidad tiene una arquitectura que puede ser extendida para escribir los men
 
 La utilidad viene con varias opciones para escribir por medio de Java, o del sistema de log existente.
 
-## La informacion sensible no viaja en la red
+## Configuracion dentro de la base de datos
+
+La configuracion reposa en la misma base de datos, en un conjunto de tablas en donde es muy intuitivo su contenido. No es necesario lidiar con archivos de configuracion, formateando archivos XML ni nada por el estilo.
+
+La instalacion por defecto ya viene con una configuracion basica lista para funcionar.
+
+## Cambio de configuracion dinamica
+
+La configuracion de la utilidad se puede cambiar dinamicamente sin necesidad de reciclar la base de datos. Tan solo se necesitan cambiar los parametros de las tablas de configuracion, y la utilidad se encargara de tomarla en cuenta.
+
+## La informacion sensible no queda expuesta
 
 Los mensajes de log en ciertas ocasiones contienen informacion sensible, y dichos mensajes pueden viajar por la red sin ser cifrados o ser escritos en lugares de baja seguridad. Gracias a la naturaleza de la utilidad que esta dentro de la base de datos, los mensajes comparten el mismo esquema de seguridad de la base de datos, por lo que si los mensajes de log tienen informacion sensible, estos podran ser manipulados solamente por personas que tienen ciertos privilegios.
+
+## Bajo impacto cuando un logger no está activo
+
+Un logger puede esta configurado para no generar ningun tipo de mensaje, y por lo tanto cuando se hace un llamado para usarlo, este debe responder lo mas pronto posible sin hacer muchas operaciones ya que son innecesarias.
+
+La primera comprobación que se hace al entrar en el proceso de escritura del log, es verificar si el logger usado puede escribir, lo cual conlleva a reducir los ciclos de CPU evitando hacer operaciones innecesarias.
 
 ## Configuración almacenada en caché
 
