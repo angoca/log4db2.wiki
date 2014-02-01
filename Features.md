@@ -119,30 +119,30 @@ Las transacciones de escritura de logs son independientes de la transacción que
 
 ***
 
-## Comparison with DB2LOGGER
+## Comparison with _DB2LOGGER_
 
 There is another logging utility for DB2 that has a different approach. Let's see the similarities and differences between them:
 
 * Programming language:
-  * log4db2 is written completely in PL-SQL. However, it has a set of plugins (qppenders) that could be in other programming languages but they are not required for the installation.
-  * DB2LOGGER is written in C with external stored procedures.
+  * _log4db2_ is written completely in _PL-SQL_. However, it has a set of plugins (qppenders) that could be in other programming languages but they are not required for the installation.
+  * _DB2LOGGER_ is written in _C_ with external stored procedures.
 * Performance:
-  * log4db2 depends on the interpretation of the SQL-PL, because this is not a compiled language. This could lead to poor performance. However, to read the configuration it uses data cached in arrays in order to reduce the IOs.
-  * DB2LOGGER could have much better performance because it is compiled and runs in an independent process.
+  * _log4db2_ depends on the interpretation of the _SQL-PL_, because this is not a compiled language. This could lead to poor performance. However, to read the configuration it uses data cached in arrays in order to reduce the IOs.
+  * _DB2LOGGER_ could have much better performance because it is compiled and runs in an independent process.
 * Installation:
-  * log4db2 is very easy to install because you just have to have the necessary rights on the database to create objects (tablespaces, tables, modules).
-  * DB2LOGGER requires not only rights to create stored procedures in the database, but it is also required to access the DB2 binaries in order to install the unfenced routines.
+  * _log4db2_ is very easy to install because you just have to have the necessary rights on the database to create objects (tablespaces, tables, modules).
+  * _DB2LOGGER_ requires not only rights to create stored procedures in the database, but it is also required to access the _DB2_ binaries in order to install the unfenced routines.
 * Flexibility:
-  * log4db2 could be configured via a set of tables, and the configuration takes place automatically.
-  * DB2LOGGER does not have many ways to configure it.
+  * _log4db2_ could be configured via a set of tables, and the configuration takes place automatically.
+  * _DB2LOGGER_ does not have many ways to configure it.
 * Usability:
-  * log4db2 takes care about how the logs are written in tables or send to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known 'log4j' (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility.
-  * In order to use DB2LOGGER, you need to think about the file is behind this utility. I mean, you need to open the file, write, and then close the file.
+  * _log4db2_ takes care about how the logs are written in tables or send to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known _'log4j'_ (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility.
+  * In order to use _DB2LOGGER_, you need to think about the file is behind this utility. I mean, you need to open the file, write, and then close the file.
 * Source code:
-  * log4db2 source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a forge, where users can get the source code, the releases, check the wiki, create issues, etc.
-  * DB2LOGGER is published in DeveloperWorks and it does not have an open source license. There is not a forge for this code and there are not signals of evolution.
+  * _log4db2_ source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a forge, where users can get the source code, the releases, check the wiki, create issues, etc.
+  * _DB2LOGGER_ is published in IBM DeveloperWorks and it does not have an open source license. There is not a forge for this code and there are not signals of evolution.
 
-DB2LOGGER can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
+_DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
 
 ***
 
