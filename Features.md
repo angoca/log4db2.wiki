@@ -1,10 +1,6 @@
+## Based on the _log4j_ architecture
 
-
-
-
-## Basado en la arquitectura de log4j
-
-La arquitectura de la utilidad esta basada en los sistemas estandar de logging para Java log4j / logback, por lo que es una arquitectura probada y conocida. Los desarrolladores conocen estos sistemas de logging, lo que reducira la curva de adopcion, ya que saben como funcionan estos sistemas.
+The _log4db2_ architecture is based on the standard logging utility for Java called _log4j_. This is an architecture that has been proved that works very well in many conditions, and it is well-known in the development world. The developers know this kind of logging utility, and this reduces the time to adopt _log4db2_ in their developments.
 
 ## Diferentes niveles de log
 
