@@ -1,6 +1,6 @@
-El control de la utilida se realiza completamente desde la base de datos, ya que los objetos de los que se conforma son solo tablas, disparadores y módulos con funciones y procedimientos almacenados. Gracias a esta característica, la configuración de la seguridad se realiza únicamente desde la base de datos, y es en sólo esta; no hay necesidad que insertar archivos dentro del directorio de instalación de DB2, ni configurar elementos externos. (Esto aplica cuando se usa el appender Only Tables)
 
-Los eventos registrados por la aplicación son más seguros que si se usara otro sistema de registro de eventos, ya que estos no son transmitidos por la red, ni escritos en archivos planos, sino que son almacenados localmente (cuando se usa el appender Only Tables), por lo que le ofrece un nivel de protección mayor a la información registrada.
+
+
 
 ## Basado en la arquitectura de log4j
 
@@ -21,7 +21,7 @@ La utilidad trae por defecto 6 niveles:
 * fatal
 * off
 
-Estos pueden ser modificados para otras necesidades que requieran otros nombres o otros niveles en la jerarquia.
+Estos pueden ser modificados para otras necesidades que requieran otros nombres o otros niveles en la jerarquía.
 
 **NOTA**: La modificación de los niveles implica que los macros para escribir en cierto nivel de log no sean los adecuados. Se recomienda reecribir los macros de acuerdo a las necesidades, ya que los macros funcionan de acuerdo al id del nivel de logger, y no de acuerdo al nombre del nivel. Por ejemplo, si se modifica el nivel 1 como error, el macro FATAL escribirá en los logs como nivel 1, lo cual sería una asociación incorrecta entre el macro y la funcionalidad.
 
@@ -37,7 +37,7 @@ La utilidad de logs puede escribir los mensajes no solo a una tabla, sino que ad
 
 ## Patrón configurable de mensaje
 
-Los mensajes que se generan y se envian a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexion, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables gracias a la flexibilidad de configuracion.
+Los mensajes que se generan y se envían a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexión, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables gracias a la flexibilidad de configuración.
 
 ## Jerarquía de loggers para tener control de niveles de logs
 
@@ -69,11 +69,23 @@ La configuracion de la utilidad se puede cambiar dinamicamente sin necesidad de 
 
 Los mensajes de log en ciertas ocasiones contienen informacion sensible, y dichos mensajes pueden viajar por la red sin ser cifrados o ser escritos en lugares de baja seguridad. Gracias a la naturaleza de la utilidad que esta dentro de la base de datos, los mensajes comparten el mismo esquema de seguridad de la base de datos, por lo que si los mensajes de log tienen informacion sensible, estos podran ser manipulados solamente por personas que tienen ciertos privilegios.
 
+Los eventos registrados por la aplicación son más seguros que si se usara otro sistema de registro de eventos, ya que estos no son transmitidos por la red, ni escritos en archivos planos, sino que son almacenados localmente (cuando se usa el appender Only Tables), por lo que le ofrece un nivel de protección mayor a la información registrada.
+
+## Traffic network is zero
+
+The messages are generated from routines (stored procedures or functions) inside the database, and those messages do not go out of the server, they stay and are stored there. This implies that _log4db2_ does not generate an overhead on the traffic network.
+
 ## Bajo impacto cuando un logger no está activo
 
 Un logger puede esta configurado para no generar ningun tipo de mensaje, y por lo tanto cuando se hace un llamado para usarlo, este debe responder lo mas pronto posible sin hacer muchas operaciones ya que son innecesarias.
 
 La primera comprobación que se hace al entrar en el proceso de escritura del log, es verificar si el logger usado puede escribir, lo cual conlleva a reducir los ciclos de CPU evitando hacer operaciones innecesarias.
+
+## Easy administration
+
+The disk quote used by _log4db2_ you just need to check the database health, specifically the tablespace where the messages are written. But it is even easier with the more recent DB2 versions, because they expand the tablespaces automatically. Thus you just need to have enough disk space for the database. Also, you can delete all messages from the `LOGS` table, and that's all. You do not have to deal with external files that do not stop growing.
+
+The _log4db2_ configuration is done via a set of tables. You just need to execute a set of UPDATEs, or sometimes INSERTs/DELETEs depending on your requirements. But the global configuration is easy to do.
 
 ## Configuración almacenada en caché
 
@@ -89,7 +101,7 @@ Si se llega al limite de llamados anidados, la aplicacion tiene mecanismos para 
 
 Para instalar la funcionalidad basica utilidad en la base de datos solo se necesita del DDL que se puede descargar de la pagina de releases: http://code.google.com/p/log4db2/downloads/list
 
-No se requiere instalar ningun driver, ni aplicacion, ni tener permisos especiales sobre el sistema operativo o los directorios. Lo unico necesario es poder acceder a la base de datos desde donde se quiere ejecutar y lanzar el proceso.
+No se requiere instalar ningun driver, ni aplicacion, ni tener permisos especiales sobre el sistema operativo o los directorios del sistema de archivos. Lo único necesario es poder acceder a la base de datos desde donde se quiere ejecutar y lanzar el proceso.
 
 El esquema de seguridad de ejecucion y acceso a los datos (logs) depende del esquema de seguridad de la base de datos.
 
@@ -99,7 +111,7 @@ El esquema de seguridad de ejecucion y acceso a los datos (logs) depende del esq
 
 La funcionalidad basica de la utilidad esta escrita en SQL_PL. Esto trae muchas ventajas:
 
- * El codigo se puede acceder a partir de las tablas del catalogo.
+ * El codigo fuente se puede acceder a partir de las tablas del catalogo.
  * La instalacion es mas facil y no requiere permisos especiales sobre el directorio de instalacion de DB2.
  * Se puede modificar facilmente, de la misma manera que las actualizaciones se pueden aplicar facilmente.
  * No hay problemas de fuga de memoria.
@@ -141,6 +153,9 @@ There is another logging utility for DB2 that has a different approach. Let's se
 * Source code:
   * _log4db2_ source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a forge, where users can get the source code, the releases, check the wiki, create issues, etc.
   * _DB2LOGGER_ is published in IBM DeveloperWorks and it does not have an open source license. There is not a forge for this code and there are not signals of evolution.
+* Administration
+  * _log4db2_ uses tables for its configuration and to write the messages. Thus, you just need to care about the health of the whole database, not the database and the logger utility.
+  * _DB2LOGGER_ uses external files to write its logs. From times to times, you need to check the volume is using this file. Sometimes it could grow very fast and you do not get alerted.
 
 _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
 
