@@ -66,9 +66,9 @@ Specific configuration for the appenders. For each appender the configuration co
 
 They store the previous values after a modification. This allows to have a trace of the changes of the configuration. This is only available in _DB2 10.1_ or more recent versions. In these tables there is nothing to configure.
 
-* CONF_APPENDER_HIST
-* CONF_LOGGER_HIST
-* LOG_HIST
+* `CONF_APPENDER_HIST`
+* `CONF_LOGGER_HIST`
+* `LOG_HIST`
 
 ***
 # Wiki
