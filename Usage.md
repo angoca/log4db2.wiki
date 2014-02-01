@@ -1,4 +1,4 @@
-**NOTE**: Siempre que se haga un llamado a la aplicación para registrar un evento, se recomienda tener especial cuidado de no insertar datos sensibles, ya que la visibilidad de los datos en la tabla de logs es diferente a los datos de las tablas de negocio, y la información almacenada por medio de la aplicación se puede ver comprometida.
+**NOTE**: Each time you call _log4db2_ make sure the message you are passing does not contain sensitive information. The security for the business tables could not be the same for the logger table. Because of this reason, information in the `LOG` table could be exposed.
 
 In order to use log4db2 from your code, you only need to know two stored procedures:
 
