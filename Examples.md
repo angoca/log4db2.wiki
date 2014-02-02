@@ -20,11 +20,11 @@ This is a set of scripts that creates and drops the functions, and executes the 
 
 Creates the tables for the simulation. The following instruction creates the stored procedures with logging capabilities, which allows you to see how the logging impacts the performance.
 
-    db2 -tvf DemoBankCreate.sql
+    db2 -tvsf DemoBankCreate.sql
 
 In order to compare the execution, you can create the same stored procedures without logging capabilities.
 
-    db2 -tvf DemoBankCreateNoLogger.sql
+    db2 -tvsf DemoBankCreateNoLogger.sql
 
 It is up to you to decide in which mode you are going to start, however, you should execute the whole simulation for both cases.
 
@@ -58,7 +58,7 @@ Sometimes you will want to know, who is connecting to the database, and some oth
 There are two files in this example. The first creates and configures DB2; the other removes the configuration done before.
 
     cd connection
-    db2 -tvf ExampleConnection.sql
+    db2 -tvsf ExampleConnection.sql
     db2 -tvf UndoExample.sql
     cd ..
 
@@ -71,7 +71,7 @@ When you develop stored procedures sometimes you have signals raised from other 
 The code raises a division-by-zero error.
 
     cd resignal
-    db2 -tvf ExampleResignal.sql
+    db2 -tvsf ExampleResignal.sql
     cd ..
 
 ***
