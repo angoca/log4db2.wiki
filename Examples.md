@@ -38,7 +38,7 @@ For random operations:
 
 For (semi)sequence operations:
 
-    db2 -tvf DemoBankSequential.sql
+    db2 -td@ -vf DemoBankSequential.sql
 
 It was called semi sequential, because the amounts of the transaction are random, thus the process in some cases could not be same. For example, you have in a account $100, and the next operation is a withdrawal of a random value, if it is less or equal than $100 the answer is different to a withdrawal of a value greater than $100.
 
