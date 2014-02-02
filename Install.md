@@ -64,7 +64,7 @@ The possible command lines are:
     install                # Normal execution
     install -v10.1         # Normal execution
     install.bat -v10.1 t   # Temporal capabilities
-    install -9.7           # v10.1 feature disabled
+    install -v9.7           # v10.1 feature disabled
     install.bat t          # Temporal capabilities
 
 ## Reinstalling
