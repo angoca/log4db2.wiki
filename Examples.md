@@ -20,11 +20,11 @@ This is a set of scripts that creates and drops the functions, and executes the 
 
 Creates the tables for the simulation. The following instruction creates the stored procedures with logging capabilities, which allows you to see how the logging impacts the performance.
 
-    db2 -tvsf DemoBankCreate.sql
+    db2 -tsf DemoBankCreate.sql
 
 In order to compare the execution, you can create the same stored procedures without logging capabilities.
 
-    db2 -tvsf DemoBankCreateNoLogger.sql
+    db2 -tsf DemoBankCreateNoLogger.sql
 
 It is up to you to decide in which mode you are going to start, however, you should execute the whole simulation for both cases.
 
@@ -46,7 +46,7 @@ It was called semi sequential, because the amounts of the transaction are random
 
 Once you have finished the simulations, you can drop the tables and stored procedures. This step is required to run after having finished a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
 
-    db2 -tvf DemoBankDrop.sql
+    db2 -tf DemoBankDrop.sql
     cd ..
 
 ## Connections
