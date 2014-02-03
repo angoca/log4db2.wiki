@@ -1,4 +1,4 @@
-The configuration of this utility is done via insert/update/delete on a set of tables. There are not properties files or similar things in _log4db2_, this is just because the utility is coded in only _SQL-PL_.
+The configuration of this utility is done via insert/update/delete on a set of tables. There are not properties files or similar things in _log4db2_, this is just because the utility is coded only in _SQL-PL_.
 
 Each table except `LOGS` has a role in the configuration. Please follow the next link to see a [ER diagram](ER-diagram).
 
