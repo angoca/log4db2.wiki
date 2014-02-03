@@ -124,6 +124,30 @@ For a complete example, please check the source code `src/examples/sql-pl`. The 
 * Consultar la configuracion actual
 * Modificar la configuration actual -> configuracion
 
+LOGGER_1A                        ACTIVATE_CACHE
+LOGGER_1A                        DEACTIVATE_CACHE
+LOGGER_1A                        DEBUG
+LOGGER_1A                        DELETE_LOGGER_CACHE
+LOGGER_1A                        ERROR
+LOGGER_1A                        FATAL
+LOGGER_1A                        GET_LOGGER
+LOGGER_1A                        INFO
+LOGGER_1A                        LOG
+LOGGER_1A                        LOGS
+LOGGER_1A                        LOG_DB2DIAG
+LOGGER_1A                        LOG_DB2LOGGER
+LOGGER_1A                        LOG_JAVA
+LOGGER_1A                        LOG_SQL
+LOGGER_1A                        LOG_UTL_FILE
+LOGGER_1A                        MODIFY_DESCENDANTS
+LOGGER_1A                        REFRESH_CONF
+LOGGER_1A                        SHOW_CACHE
+LOGGER_1A                        SHOW_CONF
+LOGGER_1A                        SHOW_LOGGERS
+LOGGER_1A                        UNLOAD_CONF
+LOGGER_1A                        WARN
+
+
 ***
 # Wiki
 * [Features & characteristics](Features).
