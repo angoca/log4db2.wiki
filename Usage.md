@@ -147,6 +147,35 @@ LOGGER_1A                        SHOW_LOGGERS
 LOGGER_1A                        UNLOAD_CONF
 LOGGER_1A                        WARN
 
+ * Sends a message into the logger system. Before to log this message in an
+ * appender, this method verifies the logger level given if it is superior or
+ * or equal to the configured level. If not, it skips this process.
+ * After validating the level, it parses the message according to the pattern, 
+ * and then it checks all appenders to see in which it has to log the message.
+ * In the next table, the possible replacements in the parsing are described:
+ * 
+ * +-----------------+---------------------------------------------------------+
+ * | Conversion Word | Effect                                                  |
+ * +-----------------+---------------------------------------------------------+
+ * | p               | Inserts the level of the logging event.                 |
+ * +-----------------+---------------------------------------------------------+
+ * | c               | Inserts the name of the logger at the origin of the     |
+ * |                 | logging event.                                          |
+ * +-----------------+---------------------------------------------------------+
+ * | m               | Inserts the application-supplied message associated     |
+ * |                 | with the logging event.                                 |
+ * +-----------------+---------------------------------------------------------+
+ * | H               | Inserts the application handle.                         |
+ * +-----------------+---------------------------------------------------------+
+ * | N               | Inserts the application name.                           |
+ * +-----------------+---------------------------------------------------------+
+ * | I               | Inserts the application id.                             |
+ * +-----------------+---------------------------------------------------------+
+ * | S               | Inserts the session authorisation.                      |
+ * +-----------------+---------------------------------------------------------+
+ * | C               | Inserts the client hostname.                            |
+ * +-----------------+---------------------------------------------------------+
+
 
 ***
 # Wiki
