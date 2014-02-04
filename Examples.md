@@ -30,7 +30,7 @@ It is up to you to decide in which mode you are going to start, however, you sho
 
 ### DemoBank Execution
 
-The simulation creates accounts, realizes withdrawals and deposits, queries the balance and deletes the accounts. However, the order of these operation can be random or (semi)sequential.
+The simulation creates accounts, realizes withdrawals and deposits, queries the balance and deletes the accounts. However, the order of these operations can be random or (semi)sequential.
 
 For random operations:
 
@@ -40,7 +40,11 @@ For (semi)sequence operations:
 
     db2 -td@ -vf DemoBankSequential.sql
 
-It was called semi sequential, because the amounts of the transaction are random, thus the process in some cases could not be same. For example, you have in a account $100, and the next operation is a withdrawal of a random value, if it is less or equal than $100 the answer is different to a withdrawal of a value greater than $100.
+It was called semi sequential, because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be same. For example, let's suppose you have in a account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal than $100 the answer is different to a withdrawal of a value greater than $100 (invalid.)
+
+Finally, there is a simulation without logging calls. This is useful to test the impact of the logger.
+
+    db2 -td@ DemoBankSequentialNoLogger
 
 ### DemoBank Drop
 
