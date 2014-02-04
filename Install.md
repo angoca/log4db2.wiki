@@ -28,9 +28,9 @@ In order to run the installation, it is necessary to indicate where the installa
  * SRC_MAIN_CODE_PATH
  * SRC_MAIN_SCRIPT_PATH
 
-To ease this part, the _init_ script will set the value of these variables.
+To ease this part, the _init_ script will set the value of these variables, and they are set based on the `LOG4DB2_PATH` variable.
 
-In order to install the application, you only need to execute the install file, and optimally indicate some parameters.
+In order to install the application, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older.
 
 ### UNIX like
 
@@ -55,17 +55,17 @@ You can also [install the utility from the sources](Install from sources), not f
 
 The optional parameters are:
 
-* `-v9.7` to install a version with the functionality for version 9.7. The version 10.1 features are removed.
-* `-v10.1` to install a version with the functionality for version 10.1. This is the default behavior (for the moment).
+* `-v9.7` to install a version with the functionality for version 9.7 or older version. The version 10.1 features are removed.
+* `-v10.1` to install a version with the functionality for version 10.1 or more recent version. This is the default behavior (for the moment).
 * `t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version.
 
 The possible command lines are:
 
     install                # Normal execution
     install -v10.1         # Normal execution
-    install.bat -v10.1 t   # Temporal capabilities
+    install.bat -v10.1 t   # Temporal capabilities (in Windows)
     install -v9.7           # v10.1 feature disabled
-    install.bat t          # Temporal capabilities
+    install.bat t          # Temporal capabilities (in Windows)
 
 ## Reinstalling
 
