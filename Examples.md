@@ -1,4 +1,4 @@
-Log4db2 comes with some examples to show how can it be used inside the code. The examples are:
+_Log4db2_ comes with some examples to show how can it be used inside the code. The examples are:
 
 * Bank operation simulation.
 * Resignal via logger.
@@ -40,11 +40,13 @@ For (semi)sequence operations:
 
     db2 -td@ -vf DemoBankSequential.sql
 
-It was called semi sequential, because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be same. For example, let's suppose you have in a account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal than $100 the answer is different to a withdrawal of a value greater than $100 (invalid.)
+It was called semi sequential, because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be same. For example, let's suppose you have in a account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal than $100 the answer is different to a withdrawal of a value greater than $100 (invalid operation.)
 
-Finally, there is a simulation without logging calls. This is useful to test the impact of the logger.
+Finally, there is a simulation without logging calls. This is useful to test the impact of the logger. 
 
     db2 -td@ DemoBankSequentialNoLogger
+
+There is an article in ('Ideas for DB2' blog)[http://angocadb2.blogspot.fr/2014/02/tracing-log4db2-with-sqlpltrc.html] that tests the performance of _log4db2_ with all these examples. Take a look at the analyses to discover the low impact in the performance.
 
 ### DemoBank Drop
 
