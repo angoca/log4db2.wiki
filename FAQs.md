@@ -1,9 +1,8 @@
 ## Time travel
 
 * Context:
-
-_Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
-Time Travel is a DB2 feature that saves the previous values of a table.
+  * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
+  * Time Travel is a DB2 feature that saves the previous values of a table.
 
 * Question:
 
