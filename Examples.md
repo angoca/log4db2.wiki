@@ -59,14 +59,36 @@ Once you have finished the simulations, you can drop the tables and stored proce
 
 [`connection` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/connection)
 
-Sometimes you will want to know, who is connecting to the database, and some other information about that process of establishing a connection. DB2 provides a configuration parameter that calls a stored procedure once a connection has been established. However, you will want to deal with this information dynamically. This example shows how to create a stored procedure for the connection, and log4db2 will take some environment information to write it in the logs.
+Each time a connection is issued, you would probably want to know who got connected, from where, and get information about the environmental conditions of the connection. For this purpose, we will use the feature that DB2 provides via a configuration parameter that calls a stored procedure once a connection has been established.
+
+In this example, we will show how to log in _log4db2_ the information about the connection, and then you would have the possibility to exploit it dynamically.
 
 There are two files in this example. The first creates and configures DB2; the other removes the configuration done before.
 
+Let's suppose your database is called `log4db2`. It is recommended to use 2 terminal windows to run this example.
+
+Execute these command in terminal A.
+
     cd connection
-    db2 -tvsf ExampleConnection.sql
-    db2 -tvf UndoExample.sql
+    db2 connect to log4db2
+    db2 -tsf ExampleConnection.sql
+
+In terminal B: 
+
+    db2 connect to log4db2
+
+In terminal A check the logs:
+
+    db2 "select * from logdata.logs"
+
+At this moment, you will see an entry in the `LOGS` table with the information of the established connection.
+
+In terminal A, we clean the objects.
+
+    db2 -tf UndoExample.sql
     cd ..
+
+You can further extend this example by taking more context information, and log all of that. This [article](http://www.ibm.com/developerworks/data/library/techarticle/dm-1305db2access/) could give you more ideas.
 
 ## Resignal
 
