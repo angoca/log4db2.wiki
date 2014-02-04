@@ -28,23 +28,22 @@ For you own needs, you could eventually need a different set of levels. For this
 
 ## CONF_LOGGERS
 
-This indicates the level for a given logger. `ROOT` should be defined before configuring a specific logger/level.
+This indicates the level for a given logger. `ROOT` should be defined before configuring a specific logger/level, because all loggers are descendants from `ROOT`.
 
 ## CONF_LOGGERS_EFFECTIVE
 
-This is an internal table for the utility, and the user cannot modified it. The utility itself modifies it according to the configuration in the 'CONF_LOGGERS' table. The table contains the 'effective levels' for each logger, because some intermediate levels could not have been explicitly declared in the 'CONF_LOGGERS' table.
+This is an internal table for the utility, and the user cannot modified it. The utility itself modifies it according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger, because some intermediate levels could not have been explicitly declared in the `CONF_LOGGERS` table.
 
 ## REFERENCES
 
-Indicates which loggers are active to write the messages (to log).
-`ROOT` could not be always active, and you could want to log only a part of the hierarchy.
+Indicates which loggers are active to write the messages (to log) with which appenders. You could eventually want to log only a part of the hierarchy. `ROOT` could not be always active.
 
 ## APPENDERS
 
 In this table, the different types of appenders are defined. Each appender writes the events in different
 kind of mechanisms, and each one could have multiple configurations.
 
-There are 5 by default, but you could create your own appender.
+There are 5 by default, but you also could create your own appender.
 
 * **Pure SQL PL - Tables**: Writes the log messages directly in the `LOG` table. This is a pure _SQL PL_ implementation, and it works perfectly with the DB2 Express-C edition.
 * **db2diag.log**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
@@ -54,19 +53,19 @@ There are 5 by default, but you could create your own appender.
 
 ## CONF_APPENDERS
 
-Specific configuration for the appenders (instances of the appender.) For each appender there could be different types of configuration (each instance of the same appender has different configuration.) Each appender instance needs the ID of the related appender, the specific configuration that depending on the appender could be null, and the layout.
+Specific configuration for the appenders (instances of the appenders.) For each appender there could be different types of configuration (each instance of the same appender has different configuration.) Each appender instance needs the ID of the related appender, the specific configuration (depending on the appender it could be null), and the message layout.
 
 * Pure SQL PL - Tables: This appender does not have any configuration. The field is `NULL`.
-* db2diag.log: The configuration field should indicate the name of the external stored procedure (with the schema) to call that invoke the C routine to write in the `db2diag.log`.
+* db2diag.log: The configuration field must point to the name of the external stored procedure (with the schema) to call to invoke the C routine that writes in the `db2diag.log`.
 * UTL_FILE: The configuration field indicates the name of the file where the logs are to be written.
-* DB2 logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger.
+* DB2 logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger. TODO There are two methods in _DB2LOGGER_, which one will be called.
 * Java logger: The configuration field indicates the name of the external stored procedure (with the schema) to call. The Java stored procedure has to deal with the message (write it to a file, send in a socket, etc.)
 
 ### Layout
 
-The layout specifies how the messages are written. Depending on the appender, it could take or not into account this configuration.
+The layout specifies how messages are written. Depending on the appender, it could take or not into account this configuration.
 
-This is the possible conversion, and they must be preceded by a percentage sign.
+The possible conversion is the following, and each symbol must be preceded by a percentage sign.
 
 Conversion Word | Effect                                                  
 ----------------|---------------------------------------------------------
@@ -79,7 +78,7 @@ I               | Inserts the application id.
 S               | Inserts the session authorization.
 C               | Inserts the client hostname.
 
-The default layout for the 'Pure SQL-PL - Tables' appender, called 'DB2 tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name that should be routine's name in the logger hierarchy, and finally the message.
+The default layout for the 'Pure SQL-PL - Tables' appender, called 'DB2 tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name (it should be routine's name in the logger hierarchy), and finally the message.
 
 ## Historical tables
 
