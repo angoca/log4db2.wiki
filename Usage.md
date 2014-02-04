@@ -147,7 +147,7 @@ LOGGER_1A                        SHOW_LOGGERS
 LOGGER_1A                        UNLOAD_CONF
 LOGGER_1A                        WARN
 
-The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration) section.
+The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration#wiki-layout) section.
 
 ***
 # Wiki
