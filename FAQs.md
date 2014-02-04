@@ -13,7 +13,7 @@ If _log4db2_ is configured inside a trigger, in a way that the utility records e
 
 The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
-_Log4db2_ allows to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. _Log4db2_ could record only context information.
+With _log4db2_ is possible to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. But also _log4db2_ could configured to record only context information.
 
 In addition, the data written by Time Travel - System Time persist on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered as deletable if necessary; this means that if they are removed they will not impact the business.
 
