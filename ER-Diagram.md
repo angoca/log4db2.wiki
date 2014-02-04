@@ -71,6 +71,6 @@ Remember that the real names of the tables are in plural, but in a E/R diagram a
 
 All these tables except `LOGS` are in the `LOGGER_SPACE` tablespace. `LOGS` is in the `LOG_DATA_SPACE` tablespace that has different characteristics to improve the performance while writing. The tablespace with 8KB page size was selected because it could contain minimum 29 rows (when the message uses the full capacity), and a maximum of 255 when the messages are very short (Without compression, in row-store, in regular tablespace)
 
-The `LOG_HIST` table is created like `LOGS`, but at that time, two more columns are added in order to enable the temporal capabilities.
+The `LOG_HIST` table is created like `LOG`, but at that time, two more columns are added in order to enable the temporal capabilities.
 
-In a similar way, the `CONF_LOGGER_HIST` is created like `CONF_LOGGERS`, but the extra columns are added when the temporal capabilities are enabled.
+In a similar way, `CONF_LOGGER_HIST` and `CONF_APPENDER_HIST` are created like `CONF_LOGGERS`, but the extra columns are added when the temporal capabilities are enabled.
