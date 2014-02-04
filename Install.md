@@ -17,7 +17,7 @@ The package contains the following files and directories:
 * doc - A directory with documentation about the utility.
 * sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
 
-The Windows files have the same names of the UNIX files.
+The Windows files have the same names of the UNIX files; the only difference is that Windows files have extensions.
 
 ## Installing from release
 
