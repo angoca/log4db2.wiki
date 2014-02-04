@@ -13,7 +13,7 @@ The package contains the following files and directories:
 * README.txt - Description of this utility.
 * COPYING.txt - Licenses.
 * files.bat - Set of files for the Windows OS family.
-* files - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OS).
+* files - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
 * doc - A directory with documentation about the utility.
 * sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
 
