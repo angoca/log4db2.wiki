@@ -94,12 +94,15 @@ You can further extend this example by taking more context information, and log 
 
 [`resignal` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/resignal)
 
-When you develop stored procedures sometimes you have signals raised from other parts of the code, that you do not control. It is not always easy to deal with them, sometimes they only indicate a warning, or probably they really represent a problem. The best way is to write them down, and here log4db2 is used to write that information in the logs.
+When you develop stored procedures sometimes you have signals raised from other parts of the code, that you do not control. It is not always easy to deal with them, sometimes they only indicate a warning, or probably they really represent a problem. The best way is to write them down, and here _log4db2_ is used to write that information in the logs.
+
+Take a look at the code to understand what it is doing: https://github.com/angoca/log4db2/blob/master/src/examples/sql-pl/resignal/ExampleResignal.sql
 
 The code raises a division-by-zero error.
 
     cd resignal
     db2 -tvsf ExampleResignal.sql
+    db2 "select * from logdata.logs"
     cd ..
 
 ***
