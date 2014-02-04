@@ -46,7 +46,7 @@ Finally, there is a simulation without logging calls. This is useful to test the
 
     db2 -td@ DemoBankSequentialNoLogger
 
-There is an article in ('Ideas for DB2' blog)[http://angocadb2.blogspot.fr/2014/02/tracing-log4db2-with-sqlpltrc.html] that tests the performance of _log4db2_ with all these examples. Take a look at the analyses to discover the low impact in the performance.
+There is an article in ['Ideas for DB2' blog](http://angocadb2.blogspot.fr/2014/02/tracing-log4db2-with-sqlpltrc.html) that tests the performance of _log4db2_ with all these examples. Take a look at the analyses to discover the low impact in the performance.
 
 ### DemoBank Drop
 
