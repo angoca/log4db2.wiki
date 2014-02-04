@@ -1,21 +1,34 @@
 ## Time travel
 
-* Contexto:
+* Context:
 
-La aplicación permite tener un control de los cambios que se realicen en los datos de las tablas.
+_Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
+Time Travel is a DB2 feature that saves the previous values of a table.
 
-* Pregunta:
+* Question:
 
-Si se configura el sistema dentro de un trigger, de manera que registre las inserciones, actualizaciones y modificaciones, qué ventajas me trae con respecto al uso de Time Travel.
+If _log4db2_ is configured inside a trigger, in a way that the utility records every change on the table (inserts, updates, deletes), what is the advantage of using _log4db2_ instead of Time Travel?
 
-* Respuesta:
+* Answer:
 
-Los datos temporales, especialmente cuando se usa System Time, registra los cambios hechos en el registro, pero no almacena valores del ambiente.
+The temporal data (not temporary), especially when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
-La aplicación de logging permite registrar no solo el cambio de valores, sino que también (o únicamente esto) valores de quién lo hizo, desde qué máquina, etc.
+_Log4db2_ allows to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. _Log4db2_ could record only context information.
 
-Adicionalmente, los datos registrados por medio de System Time persisten en tablas "importante", en cambio cuando los datos se almacenan por medio de Logs, estos se pueden borrar sin afectar tablas de negocio, y su borrado no tiene las mismas implicaciones que si se borran otros datos en la tabla de negocio. En otras palabras los datos almacenados como logs se pueden considerar desechables.
+In addition, the data written by Time Travel - System Time persist on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered as deletable if necessary; this means that if they are removed they will not impact the business.
 
-Lo mejor es usar ambos, Time Travel + logs, ya que la privacidad de los datos se mantendría en las tablas, pero el contexto de la modificación se almacena en los logs.
+The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, the information retrieved could be sensitive and it is better that this information is stored in specific tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
 
 ***
+
+## Wiki structure
+
+Here you can find the documentation of:
+
+* [Features & characteristics](Features).
+* [Installing the utility](Install).
+  * [Install the utility from the sources](Install from sources)
+* [Using the utility from another application](Usage).
+* [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
+* [Running examples](Examples).
