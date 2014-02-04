@@ -21,7 +21,7 @@ The Windows files have the same names of the UNIX files; the only difference is 
 
 ## Installing from release
 
-Before beginning with the installation, you need to establish a connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not a established connection.
+Before beginning with the installation, you need to establish a connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not an established connection.
 
 In order to run the installation, it is necessary to indicate where the source is. For this, there are two variables that are necessary to set:
 
