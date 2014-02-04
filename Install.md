@@ -2,7 +2,7 @@ This page explains how to retrieve the necessary files to install the utility in
 
 ## Retrieve installation files (release)
 
-First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, nor scripts required to run tests.
+First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, not the examples.
 
 The releases are published at: https://sourceforge.net/projects/log4db2/files/
 
