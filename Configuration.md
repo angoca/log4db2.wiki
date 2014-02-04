@@ -64,7 +64,22 @@ Specific configuration for the appenders (instances of the appender.) For each a
 
 ### Layout
 
-The layout is how the messages are written. TODO
+The layout specifies how the messages are written. Depending on the appender, it could take or not into account this configuration.
+
+This is the possible conversion, and they must be preceded by a percentage sign.
+
+Conversion Word | Effect                                                  
+----------------|---------------------------------------------------------
+p               | Inserts the level of the logging event.
+c               | Inserts the name of the logger that calls the utility.
+m               | Inserts the application-supplied message.
+H               | Inserts the application handle.
+N               | Inserts the application name.
+I               | Inserts the application id.
+S               | Inserts the session authorization.
+C               | Inserts the client hostname.
+
+The default layout for the 'Pure SQL-PL - Tables' appender, called 'DB2 tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name that should be routine's name in the logger hierarchy, and finally the message.
 
 ## Historical tables
 
