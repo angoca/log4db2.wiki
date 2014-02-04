@@ -15,9 +15,9 @@ The temporal data feature, specifically when using Time Travel - System Time, wr
 
 With _log4db2_ is possible to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. But also _log4db2_ could configured to record only context information.
 
-In addition, the data written by Time Travel - System Time persist on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered as deletable if necessary; this means that if they are removed they will not impact the business.
+In addition, the data written by Time Travel - System Time persists on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered as deletable if necessary; this means that if they are removed they will not impact the business history.
 
-The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, the information retrieved could be sensitive and it is better that this information is stored in specific tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
+The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, thus it is better that this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
 
 ***
 
