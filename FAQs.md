@@ -3,6 +3,7 @@
 * Context:
   * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
   * Time Travel is a DB2 feature that saves the previous values of a table.
+  * How to deal with temporal data (not temporary.)
 
 * Question:
 
@@ -10,7 +11,7 @@ If _log4db2_ is configured inside a trigger, in a way that the utility records e
 
 * Answer:
 
-The temporal data (not temporary), specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
+The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
 _Log4db2_ allows to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. _Log4db2_ could record only context information.
 
