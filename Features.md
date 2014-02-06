@@ -91,9 +91,9 @@ The configuration parameters are used in each call made to the utility, however 
 
 ## Maximum 3 levels of cascade calls
 
-La utilidad usa un maximo de 3 llamados en cascada, lo cual no impacta la cantidad de llamados anidados. Hay que recordar que en DB2 esta cantidad esta limitada a 16 llamados anidados. Por lo tanto, el uso de 3 llamados no es mucho.
+The utility uses a maximum of 3 cascade levels, which does not impact the quantity of nested calls. Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).) Because of this, the usage of 3 nested calls is not that much.
 
-Si se llega al limite de llamados anidados, la aplicacion tiene mecanismos para escribir los mensajes sin pasar por ciertas caracteristicas, por lo que la escritura no tendra en cuenta la configuracion.
+If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
 
 ## Installation is done with just the DDL / DML file
 
