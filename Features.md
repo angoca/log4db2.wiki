@@ -6,7 +6,7 @@ The _log4db2_ architecture is based on the standard logging utility for Java cal
 
 The utility has different log levels that allows to configure which levels should be written and which not. This feature allows to change dynamically the possibility to write for certain log levels, this means that some calls to the utility do not end with a message written in the `LOG` table or similar mechanism. This is very useful because an application could be developed with many log messages with different log levels, and the application will run exactly the same in different environments, DEV, TEST and PROD. And the best is the applications will not be modified to put it on Production; the only thing to do when changing the environment is to change the _log4db2_ configuration, in order to register the lower levels (WARN, ERROR, FATAL) for the loggers that should be registered.
 
-Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flag could be rewritten again, and this is a heavy process. With _log4db2_, you just write the messages, and according to the configuration, the messages will be or will not be writte.
+Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flag could be rewritten again, and this is a heavy process. With _log4db2_, you just write the messages, and according to the configuration, the messages will be or will not be written.
 
 ## Configurable logger levels
 
@@ -67,9 +67,7 @@ The configuration can be changed dynamically without recycling the database (dis
 
 The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this tool that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personal will have access to the sensitive information that could be eventually found in the logs.
 
-The registered events by the application are more secured
-
-Los eventos registrados por la aplicación son más seguros que si se usara otro sistema de registro de eventos, ya que estos no son transmitidos por la red, ni escritos en archivos planos, sino que son almacenados localmente (cuando se usa el appender Only Tables), por lo que le ofrece un nivel de protección mayor a la información registrada.
+This application ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
 ## Traffic network is zero
 
@@ -77,9 +75,9 @@ The messages are generated from routines (stored procedures or functions) inside
 
 ## Very low performance impact when a logger is not active
 
-Un logger puede esta configurado para no generar ningun tipo de mensaje, y por lo tanto cuando se hace un llamado para usarlo, este debe responder lo mas pronto posible sin hacer muchas operaciones ya que son innecesarias.
+A logger can be configured to not write any message, and when the application calls the utility that uses this logger, it should return the control as fast as possible, without performing unnecessary operations.
 
-La primera comprobación que se hace al entrar en el proceso de escritura del log, es verificar si el logger usado puede escribir, lo cual conlleva a reducir los ciclos de CPU evitando hacer operaciones innecesarias.
+When the `LOG` procedure is call, the first operation done is to check if the logger is configured to write. If it is configured, then the whole process to write the log is performed. Instead, if the logger is configured to not write, the utility should not do any more things, just return the control to the caller.
 
 ## Easy administration
 
