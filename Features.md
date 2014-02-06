@@ -87,7 +87,7 @@ The _log4db2_ configuration is done via a set of tables. You just need to execut
 
 ## Configuration is stored in a memory cache
 
-Los parámetros de configuración son usados en cada llamado que se haga a uno de los procedimientos almacenados de la utilidad, pero esto **no** implica que sean leídos de la tabla de configuración en cada llamado. Ellos son almacenados en un caché interno, que permite mantener en memoria los valores, reduciendo la cantidad de operaciones de entrada / salida (IO). Los parámetros de configuración se releen cada cierto tiempo, releyendo los valores y refrescando el caché.
+The configuration parameters are used in each call made to the utility, however this does **not** imply that the configuration table is read in each call. The configuration parameters are stored in an internal cache (array) and this allows to keep the values in memory, reducing the quantity of IO operations. The configuration parameters are refreshed from time to time, by reading the values from the table.
 
 ## Maximum 3 levels of cascade calls
 
