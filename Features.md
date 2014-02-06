@@ -65,7 +65,9 @@ The configuration can be changed dynamically without recycling the database (dis
 
 ## Sensitive information is not exposed
 
-Los mensajes de log en ciertas ocasiones contienen informacion sensible, y dichos mensajes pueden viajar por la red sin ser cifrados o ser escritos en lugares de baja seguridad. Gracias a la naturaleza de la utilidad que esta dentro de la base de datos, los mensajes comparten el mismo esquema de seguridad de la base de datos, por lo que si los mensajes de log tienen informacion sensible, estos podran ser manipulados solamente por personas que tienen ciertos privilegios.
+The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this tool that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personal will have access to the sensitive information that could be eventually found in the logs.
+
+The registered events by the application are more secured
 
 Los eventos registrados por la aplicación son más seguros que si se usara otro sistema de registro de eventos, ya que estos no son transmitidos por la red, ni escritos en archivos planos, sino que son almacenados localmente (cuando se usa el appender Only Tables), por lo que le ofrece un nivel de protección mayor a la información registrada.
 
@@ -107,25 +109,25 @@ El esquema de seguridad de ejecucion y acceso a los datos (logs) depende del esq
 
 ## Written completely in SQL-PL
 
-La funcionalidad basica de la utilidad esta escrita en SQL_PL. Esto trae muchas ventajas:
+The basic functionality of this tool is completely written in SQL-PL. This brings us the following advantages:
 
- * El codigo fuente se puede acceder a partir de las tablas del catalogo.
- * La instalacion es mas facil y no requiere permisos especiales sobre el directorio de instalacion de DB2.
- * Se puede modificar facilmente, de la misma manera que las actualizaciones se pueden aplicar facilmente.
- * No hay problemas de fuga de memoria.
- * La seguridad de la base de datos no se ve impactada por la utilidad, sino por el contrario utiliza el mismo esquema.
+ * The source code can be acceded / read / analyzed from the catalog tables.
+ * The installation is easier and it does not require special permission on the DB2 installation directory.
+ * It can be modified easily, and in the same way, new releases can be applied easily.
+ * There is not memory leaks (It depends on the PVM.)
+ * The utility does not impact the database security. In contrast, the utility uses the same security schema.
 
 ## Transactions of short duration
 
-Las transacciones de la utilidad se han disenado para que tengan una corta duracion y no incurran en grandes consumos de archivos de logs. De la misma manera, si una aplicacion realiza un rollback, la cantidad de operaciones a deshacer por parte del sistema de logging sera poca.
+The transactions of the utility has been designed to last the minimum, with few CPU cycles, and without using big quantities of transaction logs. In the same way, if the application that calls the utility incurs into a rollback, the quantity of operations to undo is few.
 
 ## Low quantity of lock generation
 
-El funcionamiento de la utilidad no incurre en grandes cantidad de candados, sino que genera la menor cantidad de candados.
+The utility functionality does not incur in the usage of big quantity of locks. It is the opposite, as the application tries to use as less as possible locks for its transactions.
 
 ## Commit independent
 
-Las transacciones de escritura de logs son independientes de la transacción que llama la utilidad (aplicacion). Esto quiere decir que si hay un rollback en la aplicación, log4db2 de todas formas escribe de manera persistente los mensajes, lo que indica que el sistema de logs no hace parte de la transaccion. Esta caracteristica es muy util para detectar problemas.
+The Units of Work write the log messages independently as the transactions for the application. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` and they will not be part of the rollback. That means that log message are always written, and this feature is quite useful in order to detect problems.
 
 ***
 
