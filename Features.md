@@ -29,13 +29,13 @@ The appenders could be configured independently one from another, allowing to wr
 
 ## Different type of appenders
 
-La utilidad de logs puede escribir los mensajes no solo a una tabla, sino que adicionalmente los puede enviar a otros medios, lo que permite integrar la utilidad de logs con otros sistemas ya centralizados.
+The utility can not only message to a table, but also they can be sent to other mechanism. This permits to integrate _log4db2_ with other logging systems.
 
-**NOTA**: Esto implica usar procedimientos almacenados externos que requieren ciertos privilegios para poder ser instalados.
+**NOTE**: This implies the usage of external stored procedures that requires extra privilege to be installed.
 
 ## Message pattern layout is configurable
 
-Los mensajes que se generan y se envían a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexión, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables gracias a la flexibilidad de configuración.
+The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility.
 
 ## Logger's hierachy to control the logger's level
 
