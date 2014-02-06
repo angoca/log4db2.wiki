@@ -23,21 +23,21 @@ However, these levels can be modified for your own requirements in case you need
 
 **NOTE**: The levels modification implies that the macros to write in a specific log level could not be appropriate. It is recommended to rewrite the macros according to your own requirements, because the macros works with the logger level ID, but not according to the macro name. For example, if a new hierarchy is: OFF-0, ERROR-1, TRACE-2, the level 1 is modified to write 'error' messages, but the existent `FATAL` macro will write the log messages in the level 1, and the `ERROR` macro will write in the level 2, which is incorrect according the new hierarchy.
 
-## Configuración independiente para appenders
+## Independent configuration for appenders
 
-Los appenders se pueden configurar de manera independiente, permitiendo escribir ciertos mensajes en un appender, y otros en otro appender. Además, permite tener varias configuraciones para un mismo tipo de appender.
+The appenders could be configured independently one from another, allowing to write certain messages with one appender, and another messages with another appender. This also allows to have multiple configurations for the same appender (i.e. different layouts for different loggers in the hierarchy.)
 
-## Appenders diferentes
+## Different type of appenders
 
 La utilidad de logs puede escribir los mensajes no solo a una tabla, sino que adicionalmente los puede enviar a otros medios, lo que permite integrar la utilidad de logs con otros sistemas ya centralizados.
 
 **NOTA**: Esto implica usar procedimientos almacenados externos que requieren ciertos privilegios para poder ser instalados.
 
-## Patrón configurable de mensaje
+## Message pattern layout is configurable
 
 Los mensajes que se generan y se envían a la utilidad pueden contener informacion del contexto de ejecucion. Los mensajes pueden incluir el nombre del usuario que establecio la conexión, el nombre del servidor, la hora de la base de datos, entre otros. Todos estos valores son parametrables gracias a la flexibilidad de configuración.
 
-## Jerarquía de loggers para tener control de niveles de logs
+## Logger's hierachy to control the logger's level
 
 La jerarquía se basa en una cadena separada por puntos (como los paquetes de Java) lo que permite configurar cada nivel de log de manera independiente y tener una mayor granulidad del funcionamiento de la utilidad. 
 
@@ -47,23 +47,23 @@ La jerarquía se basa en una cadena separada por puntos (como los paquetes de Ja
 
 De la misma manera, esto permite agrupar elementos para que compartan la misma configuración.
 
-## Sistema de plugins para appenders adicionales
+## Plugins system to create additional appenders
 
 La utilidad tiene una arquitectura que puede ser extendida para escribir los mensajes de log en otros lugares.
 
 La utilidad viene con varias opciones para escribir por medio de Java, o del sistema de log existente.
 
-## Configuracion dentro de la base de datos
+## Completely configurable from the database
 
 La configuracion reposa en la misma base de datos, en un conjunto de tablas en donde es muy intuitivo su contenido. No es necesario lidiar con archivos de configuracion, formateando archivos XML ni nada por el estilo.
 
 La instalacion por defecto ya viene con una configuracion basica lista para funcionar.
 
-## Cambio de configuracion dinamica
+## Configuration is changed dynamically
 
 La configuracion de la utilidad se puede cambiar dinamicamente sin necesidad de reciclar la base de datos. Tan solo se necesitan cambiar los parametros de las tablas de configuracion, y la utilidad se encargara de tomarla en cuenta.
 
-## La informacion sensible no queda expuesta
+## Sensitive information is not exposed
 
 Los mensajes de log en ciertas ocasiones contienen informacion sensible, y dichos mensajes pueden viajar por la red sin ser cifrados o ser escritos en lugares de baja seguridad. Gracias a la naturaleza de la utilidad que esta dentro de la base de datos, los mensajes comparten el mismo esquema de seguridad de la base de datos, por lo que si los mensajes de log tienen informacion sensible, estos podran ser manipulados solamente por personas que tienen ciertos privilegios.
 
@@ -73,7 +73,7 @@ Los eventos registrados por la aplicación son más seguros que si se usara otro
 
 The messages are generated from routines (stored procedures or functions) inside the database, and those messages do not go out of the server, they stay and are stored there. This implies that _log4db2_ does not generate an overhead on the traffic network.
 
-## Bajo impacto cuando un logger no está activo
+## Very low performance impact when a logger is not active
 
 Un logger puede esta configurado para no generar ningun tipo de mensaje, y por lo tanto cuando se hace un llamado para usarlo, este debe responder lo mas pronto posible sin hacer muchas operaciones ya que son innecesarias.
 
@@ -85,17 +85,17 @@ The disk quote used by _log4db2_ you just need to check the database health, spe
 
 The _log4db2_ configuration is done via a set of tables. You just need to execute a set of UPDATEs, or sometimes INSERTs/DELETEs depending on your requirements. But the global configuration is easy to do.
 
-## Configuración almacenada en caché
+## Configuration is stored in a memory cache
 
 Los parámetros de configuración son usados en cada llamado que se haga a uno de los procedimientos almacenados de la utilidad, pero esto **no** implica que sean leídos de la tabla de configuración en cada llamado. Ellos son almacenados en un caché interno, que permite mantener en memoria los valores, reduciendo la cantidad de operaciones de entrada / salida (IO). Los parámetros de configuración se releen cada cierto tiempo, releyendo los valores y refrescando el caché.
 
-## Máximo 3 niveles de llamados en cascada
+## Maximum 3 levels of cascade calls
 
 La utilidad usa un maximo de 3 llamados en cascada, lo cual no impacta la cantidad de llamados anidados. Hay que recordar que en DB2 esta cantidad esta limitada a 16 llamados anidados. Por lo tanto, el uso de 3 llamados no es mucho.
 
 Si se llega al limite de llamados anidados, la aplicacion tiene mecanismos para escribir los mensajes sin pasar por ciertas caracteristicas, por lo que la escritura no tendra en cuenta la configuracion.
 
-## Instalación básica con solo el archivo DDL / DML de la utilidad
+## Installation is done with just the DDL / DML file
 
 Para instalar la funcionalidad basica utilidad en la base de datos solo se necesita del DDL que se puede descargar de la pagina de releases: http://code.google.com/p/log4db2/downloads/list
 
@@ -105,7 +105,7 @@ El esquema de seguridad de ejecucion y acceso a los datos (logs) depende del esq
 
 **NOTA**: Hay appenders especiales que requieren adicionar archivos al directorio de instalacion de DB2.
 
-## Escrito en puramente en SQL PL
+## Written completely in SQL-PL
 
 La funcionalidad basica de la utilidad esta escrita en SQL_PL. Esto trae muchas ventajas:
 
@@ -115,15 +115,15 @@ La funcionalidad basica de la utilidad esta escrita en SQL_PL. Esto trae muchas 
  * No hay problemas de fuga de memoria.
  * La seguridad de la base de datos no se ve impactada por la utilidad, sino por el contrario utiliza el mismo esquema.
 
-## Transacciones de corta duración
+## Transactions of short duration
 
 Las transacciones de la utilidad se han disenado para que tengan una corta duracion y no incurran en grandes consumos de archivos de logs. De la misma manera, si una aplicacion realiza un rollback, la cantidad de operaciones a deshacer por parte del sistema de logging sera poca.
 
-## Bajo nivel de generación de candados
+## Low quantity of lock generation
 
 El funcionamiento de la utilidad no incurre en grandes cantidad de candados, sino que genera la menor cantidad de candados.
 
-## Sistema de commit independiente
+## Commit independent
 
 Las transacciones de escritura de logs son independientes de la transacción que llama la utilidad (aplicacion). Esto quiere decir que si hay un rollback en la aplicación, log4db2 de todas formas escribe de manera persistente los mensajes, lo que indica que el sistema de logs no hace parte de la transaccion. Esta caracteristica es muy util para detectar problemas.
 
