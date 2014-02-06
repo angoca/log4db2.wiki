@@ -37,31 +37,31 @@ The utility can not only message to a table, but also they can be sent to other 
 
 The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility.
 
-## Logger's hierachy to control the logger's level
+## Logger's hierarchy to control the logger's level
 
-La jerarquía se basa en una cadena separada por puntos (como los paquetes de Java) lo que permite configurar cada nivel de log de manera independiente y tener una mayor granulidad del funcionamiento de la utilidad. 
+The logger hierarchy is based on a dot-separated string (like the Java packages) that allows to configure each log level independently and to have a bigger granularity of how the utility works.
 
     foo
     foo.bar
     foo.toto
 
-De la misma manera, esto permite agrupar elementos para que compartan la misma configuración.
+In the same way, this allows to group elements that share the same configuration.
 
-## Plugins system to create additional appenders
+## Plug-ins system to create additional appenders
 
-La utilidad tiene una arquitectura que puede ser extendida para escribir los mensajes de log en otros lugares.
+The utility has a architecture that can be easily extended to write log message in other mechanisms.
 
-La utilidad viene con varias opciones para escribir por medio de Java, o del sistema de log existente.
+The utility already comes with several options to write via Java, or another logging utility already existent.
 
 ## Completely configurable from the database
 
-La configuracion reposa en la misma base de datos, en un conjunto de tablas en donde es muy intuitivo su contenido. No es necesario lidiar con archivos de configuracion, formateando archivos XML ni nada por el estilo.
+The configuration is stored in a set of tables in the same database, where the relations between the tables is very easy to understand. It is not necessary to deal with configuration files, formatting XML files, or similar things. You just need to perform DML (insert / update / delete) operation in a very small set of tables.
 
-La instalacion por defecto ya viene con una configuracion basica lista para funcionar.
+The default installation comes with a basic configuration ready to use.
 
 ## Configuration is changed dynamically
 
-La configuracion de la utilidad se puede cambiar dinamicamente sin necesidad de reciclar la base de datos. Tan solo se necesitan cambiar los parametros de las tablas de configuracion, y la utilidad se encargara de tomarla en cuenta.
+The configuration can be changed dynamically without recycling the database (disconnect all users and deactivate.) You just need to put the required configuration in the tables, and the utility automatically will reload the values.
 
 ## Sensitive information is not exposed
 
