@@ -97,13 +97,13 @@ If it happens to arrive to the limit of nested calls, the utility has a mechanis
 
 ## Installation is done with just the DDL / DML file
 
-Para instalar la funcionalidad basica utilidad en la base de datos solo se necesita del DDL que se puede descargar de la pagina de releases: http://code.google.com/p/log4db2/downloads/list
+In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: http://code.google.com/p/log4db2/downloads/list
 
-No se requiere instalar ningun driver, ni aplicacion, ni tener permisos especiales sobre el sistema operativo o los directorios del sistema de archivos. Lo único necesario es poder acceder a la base de datos desde donde se quiere ejecutar y lanzar el proceso.
+It is not necessary to install a driver, nor to have a specific application, nor to have special permission on the operative system or file system. The only necessary thing is to have access to the database where the utility will be installed, and have the enough privileges to execute the process.
 
-El esquema de seguridad de ejecucion y acceso a los datos (logs) depende del esquema de seguridad de la base de datos.
+The execution and access to the generated data depends on the security schema of the database.
 
-**NOTA**: Hay appenders especiales que requieren adicionar archivos al directorio de instalacion de DB2.
+**NOTE**: There are special appenders that require the addition of certain files to the DB2 installation directory.
 
 ## Written completely in SQL-PL
 
