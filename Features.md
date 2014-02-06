@@ -29,7 +29,7 @@ The appenders could be configured independently one from another, allowing to wr
 
 ## Different type of appenders
 
-The utility can not only message to a table, but also they can be sent to other mechanism. This permits to integrate _log4db2_ with other logging systems.
+The utility can not only send messages to a table, but also they can be sent to other mechanism. This permits to integrate _log4db2_ with other logging systems.
 
 **NOTE**: This implies the usage of external stored procedures that requires extra privilege to be installed.
 
