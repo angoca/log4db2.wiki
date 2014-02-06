@@ -2,24 +2,26 @@
 
 The _log4db2_ architecture is based on the standard logging utility for Java called _log4j_. This is an architecture that has been proved that works very well in many conditions, and it is well-known in the development world. The developers know this kind of logging utility, and this reduces the time to adopt _log4db2_ in their developments.
 
-## Diferentes niveles de log
+## Different Log levels
 
-La utilidad tiene diferentes nivels de logs lo que permite configurar qué niveles debe escribir y cuáles no. Esta configuración de permitir la escritura de ciertos niveles de log puede ser cambiada dinámicamente, por lo que todos los llamados a la utilidad para registrar un evento no siempre terminan escribiendo un mensajes. Esto es muy práctico ya que el codigo de una aplicación se desarrolla con el registro de varios mensajes de logs, que funcionan tanto en la etapa de desarrollo, como en pruebas y producción. Y sin modificar el código fuente, se cambia solamente la configuración de la utilidad de log, indicando el nivel y el nombre de logger que se desea sea escrita.
+The utility has different log levels that allows to configure which levels should be written and which not. This feature allows to change dynamically the possibility to write for certain log levels, this means that some calls to the utility do not end with a message written in the `LOG` table or similar mechanism. This is very useful because an application could be developed with many log messages with different log levels, and the application will run exactly the same in different environments, DEV, TEST and PROD. And the best is the applications will not be modified to put it on Production; the only thing to do when changing the environment is to change the _log4db2_ configuration, in order to register the lower levels (WARN, ERROR, FATAL) for the loggers that should be registered.
 
-## Niveles de log configurables
+Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flag could be rewritten again, and this is a heavy process. With _log4db2_, you just write the messages, and according to the configuration, the messages will be or will not be writte.
 
-La utilidad trae por defecto 6 niveles: 
+## Configurable logger levels
 
-* debug
-* info
-* warn
-* error
-* fatal
-* off
+The utility brings 6 levels by default:
 
-Estos pueden ser modificados para otras necesidades que requieran otros nombres o otros niveles en la jerarquía.
+* `OFF`
+* `FATAL`
+* `ERROR`
+* `WARN`
+* `INFO`
+* `DEBUG`
 
-**NOTA**: La modificación de los niveles implica que los macros para escribir en cierto nivel de log no sean los adecuados. Se recomienda reecribir los macros de acuerdo a las necesidades, ya que los macros funcionan de acuerdo al id del nivel de logger, y no de acuerdo al nombre del nivel. Por ejemplo, si se modifica el nivel 1 como error, el macro FATAL escribirá en los logs como nivel 1, lo cual sería una asociación incorrecta entre el macro y la funcionalidad.
+However, these levels can be modified for your own requirements in case you need other names, or other levels in the hierarchy.
+
+**NOTE**: The levels modification implies that the macros to write in a specific log level could not be appropriate. It is recommended to rewrite the macros according to your own requirements, because the macros works with the logger level ID, but not according to the macro name. For example, if a new hierarchy is: OFF-0, ERROR-1, TRACE-2, the level 1 is modified to write 'error' messages, but the existent `FATAL` macro will write the log messages in the level 1, and the `ERROR` macro will write in the level 2, which is incorrect according the new hierarchy.
 
 ## Configuración independiente para appenders
 
