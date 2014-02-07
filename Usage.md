@@ -160,10 +160,10 @@ For a complete example, please check the source code [`src/examples/sql-pl`](htt
 
 ## Administration
 
-* Describir los stored procedures para buscar un logger, y todos los otros que he hecho.
-* Consultar la tabla de logs
-* Consultar la configuracion actual
-* Modificar la configuration actual -> configuracion
+The usage of this utility implies:
+
+* Consult the generated logs.
+* Consult and modify the current configuration.
 
 The utility has a set of stored procedures for different tasks.
 
@@ -175,11 +175,11 @@ Routine name | Type | Description
 -------------|------|------------
 ACTIVATE_CACHE | Proc | Activates the cache.
 DEACTIVATE_CACHE | Proc | Cleans the cache and deactivates it.
-DELETE_LOGGER_CACHE | Proc | Deletes a give logger from the cache.
-GET_DEFINED_PARENT_LOGGER | Func | Returns the closer ascendancy with a defined logger level for a given logger. 
-LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters, and just the hour (not the whole timestamp), 
+DELETE_LOGGER_CACHE | Proc | Deletes a given logger from the cache.
+GET_DEFINED_PARENT_LOGGER | Func | For a given logger, returns the closer ascendancy that has a defined logger level. 
+LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp), 
 LOG_MESSAGES | View | Retrieves the log messages with the date, the logger level name and the whole logger name.
-MODIFY_DESCENDANTS | Proc | Modify the logger level to a descendancy of a given logger.
+MODIFY_DESCENDANTS | Proc | Modify the logger level of a logger with all its descendancy.
 REFRESH_CONF | Proc | Refreshes the cache configuration immediately.
 SHOW_CACHE   | Proc | Shows the content of the logger cache if it is currently used.
 SHOW_CONF    | Proc | Shows the current content of the configuration cache, and information about its refreshness.
@@ -188,7 +188,7 @@ UNLOAD_CONF  | Proc | Unloads the configuration from caches. This is for utility
 
 **Appenders**
 
-List of appenders
+This is the list of appenders. They are never called directly from the code.
 
 Routine name  | Type | Description
 --------------|------|--------------------------------------------------
