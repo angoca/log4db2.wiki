@@ -7,7 +7,7 @@ In order to use `log4db2` from your code, you only need to know two stored proce
 * GET_LOGGER.
 * LOG with the macros.
 
-### GET_LOGGER
+### GET_LOGGER Procedure
 
 First, a logger could be consider like a stored procedure or function, or a set of them that generate logs.
 
@@ -73,7 +73,7 @@ However, you could say that you are going to register them with only 'maths', an
       ...
     END@
 
-### LOG
+### LOG Procedure
 
 This is a stored procedure that actually invokes the utility to register an event (log), but it depends on the current configuration if the log is really stored or just by-passed.
 
