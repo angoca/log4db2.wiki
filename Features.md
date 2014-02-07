@@ -159,7 +159,7 @@ _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library
 
 ***
 
-# Wiki
+# [Wiki](home)
 
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
