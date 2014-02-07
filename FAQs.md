@@ -21,9 +21,7 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 
 ***
 
-## Wiki structure
-
-Here you can find the documentation of:
+## [Wiki](home)
 
 * [Features & characteristics](Features).
 * [Installing the utility](Install).
