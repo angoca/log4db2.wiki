@@ -127,18 +127,20 @@ For a complete example, please check the source code `src/examples/sql-pl`. The 
 The utility has a set of stored procedures for different tasks.
 
 **Development**
+
 Routine name | Type | Description
 -------------|------|------------
-DEBUG        | Proc | Macro to log messages in 'DEBUG' level.
-ERROR        | Proc | Macro to log messages in 'ERROR' level.
-FATAL        | Proc | Macro to log messages in 'FATAL' level.
+DEBUG        | Proc | Macro to log messages in 'DEBUG'-5 level.
+ERROR        | Proc | Macro to log messages in 'ERROR'-2 level.
+FATAL        | Proc | Macro to log messages in 'FATAL'-1 level.
 GET_LOGGER   | Proc | Registers the name of a logger and returns the ID for that logger.
 GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
-INFO         | Proc | Macro to log messages in 'INFO' level.
+INFO         | Proc | Macro to log messages in 'INFO'-4 level.
 LOG          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
-WARN         | Proc | Macro to log messages in 'WARN' level.
+WARN         | Proc | Macro to log messages in 'WARN'-3 level.
 
 **Administration**
+
 Routine name | Type | Description
 -------------|------|------------
 LOGGER_1A.ACTIVATE_CACHE | |
@@ -155,6 +157,7 @@ LOGGER_1A.SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the 
 LOGGER_1A.UNLOAD_CONF | |
 
 **Appenders**
+
 Routine name  | Type | Description
 --------------|------|--------------------------------------------------
 LOG_DB2DIAG   | Proc | Sends the log message to the db2diag.log file.
