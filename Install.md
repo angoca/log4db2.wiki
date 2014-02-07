@@ -82,7 +82,8 @@ Once you are sure a given version of this utility is not longer used in your dat
 If you want to uninstall the application you just call the 'uninstall' command without any parameter.
 
 ***
-# Wiki
+
+# [Wiki](home)
 
 * [Features & characteristics](Features).
 * Installing the utility.
