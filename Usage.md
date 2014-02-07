@@ -124,30 +124,45 @@ For a complete example, please check the source code `src/examples/sql-pl`. The 
 * Consultar la configuracion actual
 * Modificar la configuration actual -> configuracion
 
+The utility has a set of stored procedures for different tasks.
+
+**Development**
+Routine name | Type | Description
+-------------|------|------------
+DEBUG        | Proc | Macro to log messages in 'DEBUG' level.
+ERROR        | Proc | Macro to log messages in 'ERROR' level.
+FATAL        | Proc | Macro to log messages in 'FATAL' level.
+GET_LOGGER   | Proc | Registers the name of a logger and returns the ID for that logger.
+GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
+INFO         | Proc | Macro to log messages in 'INFO' level.
+LOG          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
+WARN         | Proc | Macro to log messages in 'WARN' level.
+
+**Administration**
 Routine name | Type | Description
 -------------|------|------------
 LOGGER_1A.ACTIVATE_CACHE | |
 LOGGER_1A.DEACTIVATE_CACHE | |
-LOGGER_1A.DEBUG | |
 LOGGER_1A.DELETE_LOGGER_CACHE | |
-LOGGER_1A.ERROR | |
-LOGGER_1A.FATAL | |
-LOGGER_1A.GET_LOGGER | |
-LOGGER_1A.INFO | |
-LOGGER_1A.LOG | |
-LOGGER_1A.LOGS | |
-LOGGER_1A.LOG_DB2DIAG | |
-LOGGER_1A.LOG_DB2LOGGER | |
-LOGGER_1A.LOG_JAVA | |
-LOGGER_1A.LOG_SQL | |
-LOGGER_1A.LOG_UTL_FILE | |
-LOGGER_1A.MODIFY_DESCENDANTS | |
+GET_DEFINED_PARENT_LOGGER | Func | Returns the closer ascendancy with a defined logger level for a given logger. 
+LOGGER_1A.LOGS | Proc | Shows the last 100 log messages truncated to 72 characters, and just the hour (not the whole timestamp), 
+LOG_MESSAGES | View | Retrieves the log messages with the date, the logger level name and the whole logger name.
+LOGGER_1A.MODIFY_DESCENDANTS | Proc | Modify the logger level to a descendancy of a given logger.
 LOGGER_1A.REFRESH_CONF | |
 LOGGER_1A.SHOW_CACHE | |
 LOGGER_1A.SHOW_CONF | |
-LOGGER_1A.SHOW_LOGGERS | |
+LOGGER_1A.SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
 LOGGER_1A.UNLOAD_CONF | |
-LOGGER_1A.WARN | |
+
+**Appenders**
+Routine name  | Type | Description
+--------------|------|--------------------------------------------------
+LOG_DB2DIAG   | Proc | Sends the log message to the db2diag.log file.
+LOG_DB2LOGGER | Proc | Sends the log message to the DB2LOGGER utility.
+LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.
+LOG_SQL       | Proc | Writes the log message to a table.
+LOG_UTL_FILE  | Proc | Writes the log message to an external file.
+
 
 The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration#wiki-layout) section.
 
