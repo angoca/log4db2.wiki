@@ -26,7 +26,9 @@ In order to compare the execution, you can create the same stored procedures wit
 
     db2 -tsf DemoBankCreateNoLogger.sql
 
-It is up to you to decide in which mode you are going to start, however, you should execute the whole simulation for both cases.
+It is up to you to decide in which mode you are going to start, however, you should execute the whole simulation for both cases. You could see that both files have the same business logic, and they differ only in the logs.
+
+    diff DemoBankCreate.sql DemoBankCreateNoLogger.sql
 
 ### DemoBank Execution
 
