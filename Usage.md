@@ -7,6 +7,8 @@ In order to use `log4db2` from your code, you only need to know two stored proce
 * GET_LOGGER.
 * LOG with the macros.
 
+The following table shows the objects used when developing an application.
+
 Object name | Type | Description
 -------------|------|------------
 DEBUG        | Proc | Macro to log messages in 'DEBUG'-5 level.
@@ -138,10 +140,9 @@ For a complete example, please check the source code `src/examples/sql-pl`. The 
 
 The utility has a set of stored procedures for different tasks.
 
-**Development**
-
-
 **Administration**
+
+The following table shows the objects to be used to administrate the generated logs.
 
 Routine name | Type | Description
 -------------|------|------------
@@ -159,6 +160,8 @@ SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
 UNLOAD_CONF  | Proc | Unloads the configuration from caches. This is for utility testing purposes.
 
 **Appenders**
+
+List of appenders
 
 Routine name  | Type | Description
 --------------|------|--------------------------------------------------
