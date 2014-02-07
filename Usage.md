@@ -173,15 +173,15 @@ The following table shows the objects to be used to administrate the generated l
 
 Routine name | Type | Description
 -------------|------|------------
-ACTIVATE_CACHE | Proc | Activates the cache.
-DEACTIVATE_CACHE | Proc | Cleans the cache and deactivates it.
-DELETE_LOGGER_CACHE | Proc | Deletes a given logger from the cache.
+ACTIVATE_CACHE* | Proc | Activates the cache.
+DEACTIVATE_CACHE* | Proc | Cleans the cache and deactivates it.
+DELETE_LOGGER_CACHE | Proc | Deletes a given logger from the cache. For testing purposes.
 GET_DEFINED_PARENT_LOGGER | Func | For a given logger, returns the closer ascendancy that has a defined logger level. 
 LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp), 
 LOG_MESSAGES | View | Retrieves the log messages with the date, the logger level name and the whole logger name.
 MODIFY_DESCENDANTS | Proc | Modify the logger level of a logger with all its descendancy.
 REFRESH_CONF | Proc | Refreshes the cache configuration immediately.
-SHOW_CACHE   | Proc | Shows the content of the logger cache if it is currently used.
+SHOW_CACHE*  | Proc | Shows the content of the logger cache if it is currently used.
 SHOW_CONF    | Proc | Shows the current content of the configuration cache, and information about its refreshness.
 SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
 UNLOAD_CONF  | Proc | Unloads the configuration from caches. This is for utility testing purposes.
@@ -198,8 +198,67 @@ LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.
 LOG_SQL       | Proc | Writes the log message to a table.
 LOG_UTL_FILE  | Proc | Writes the log message to an external file.
 
-
 The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration#wiki-layout) section.
+
+### Query the logs
+
+You can query the logs in different ways:
+
+* Directly from the `LOGDATA.LOGS`. However, there are some hidden columns, and the logged level and logger are givens as IDs. Thus, you have to do the joins between tables.
+* Using the view `LOGDATA.LOG_MESSAGES`. This view executes the underlying query to join the tables, and you get information that can be easily read.
+* With the `LOGGER.LOGS` procedure. It returns the 100 more recent rows of the table, with the messages truncated to 72 characters, and the hour (no date.)
+
+`select * from logs;
+select * from lodata.log_messages;
+call logger.logs()`
+
+### Modify the logger hierarchy
+
+**General configuration*
+
+First, to check the current configuration, you can use the `SHOW_CONF` stored procedure.
+
+    call logger.show_conf();
+
+To change the configuration, you just modify the configuration table
+
+    update logger_X.configuration
+      set value = Y
+      where key = Z;
+
+Where X is the _log4db2_ version, Y the value to use, and Z the name of the configuration parameter.
+
+If you want to force the configuration reload, please execute:
+
+    call logger.refresh_conf();
+
+**Loggers configuration**
+
+First, to see the current configuration you can obtain a list of registered loggers by executing:
+
+    call logger.show_loggers();
+
+If you want to modify you one level, you issue the DML directly on the database
+
+    update logger_X.conf_loggers
+      set level_id = Y
+      where logger_id = Z;
+
+Where X is the _log4db2_ version, Y is the level Id to insert, Z is the logger ID.
+
+For the logger_id, you can obtain it by:
+
+    call logger.get_logger(W);
+
+Where W is the logger name.
+
+If you want to modify a given logger and all its descendants, then use the following stored procedure:
+
+    call logger.modify_descendants(X, Y);
+
+Where X is the logger ID and Y is the level ID.
+
+(*) Cache operations will be removed. This will be the default option.
 
 ***
 
