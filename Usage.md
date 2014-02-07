@@ -205,12 +205,12 @@ The layout of a message is defined in `CONF_APPENDERS`. For more information abo
 You can query the logs in different ways:
 
 * Directly from the `LOGDATA.LOGS`. However, there are some hidden columns, and the logged level and logger are givens as IDs. Thus, you have to do the joins between tables.
-* Using the view `LOGDATA.LOG_MESSAGES`. This view executes the underlying query to join the tables, and you get information that can be easily read.
+* Using the view `LOGGER_X.LOG_MESSAGES`. This view executes the underlying query to join the tables, and you get information that can be easily read. `X` is the _log4db2_ version.
 * With the `LOGGER.LOGS` procedure. It returns the 100 more recent rows of the table, with the messages truncated to 72 characters, and the hour (no date.)
 
-`select * from logs;
-select * from lodata.log_messages;
-call logger.logs()`
+    select * from logs;
+    select * from logger_X.log_messages;
+    call logger.logs()`
 
 ### Modify the logger hierarchy
 
