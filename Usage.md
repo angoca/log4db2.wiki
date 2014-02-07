@@ -152,7 +152,9 @@ LOGGER_1A.WARN | |
 The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration#wiki-layout) section.
 
 ***
-# Wiki
+
+# [Wiki](home)
+
 * [Features & characteristics](Features).
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
