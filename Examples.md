@@ -106,7 +106,9 @@ The code raises a division-by-zero error.
     cd ..
 
 ***
-# Wiki
+
+# [Wiki](home)
+
 * [Features & characteristics](Features).
 * [Installing the utility](Install).
   * [Install the utility from the sources](Install from sources)
