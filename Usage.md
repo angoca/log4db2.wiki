@@ -7,6 +7,18 @@ In order to use `log4db2` from your code, you only need to know two stored proce
 * GET_LOGGER.
 * LOG with the macros.
 
+Object name | Type | Description
+-------------|------|------------
+DEBUG        | Proc | Macro to log messages in 'DEBUG'-5 level.
+ERROR        | Proc | Macro to log messages in 'ERROR'-2 level.
+FATAL        | Proc | Macro to log messages in 'FATAL'-1 level.
+GET_LOGGER   | Proc | Registers the name of a logger and returns the ID for that logger.
+GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
+INFO         | Proc | Macro to log messages in 'INFO'-4 level.
+LOG          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
+LOG          | Tabl | This table contains the log messages. This table is in the `LOGDATA` schema, but it has a public alias that allows to access the table without the schema.
+WARN         | Proc | Macro to log messages in 'WARN'-3 level.
+
 ### GET_LOGGER Procedure
 
 First, a logger could be consider like a stored procedure or function, or a set of them that generate logs.
@@ -128,16 +140,6 @@ The utility has a set of stored procedures for different tasks.
 
 **Development**
 
-Routine name | Type | Description
--------------|------|------------
-DEBUG        | Proc | Macro to log messages in 'DEBUG'-5 level.
-ERROR        | Proc | Macro to log messages in 'ERROR'-2 level.
-FATAL        | Proc | Macro to log messages in 'FATAL'-1 level.
-GET_LOGGER   | Proc | Registers the name of a logger and returns the ID for that logger.
-GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
-INFO         | Proc | Macro to log messages in 'INFO'-4 level.
-LOG          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
-WARN         | Proc | Macro to log messages in 'WARN'-3 level.
 
 **Administration**
 
