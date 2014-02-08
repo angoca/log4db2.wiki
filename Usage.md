@@ -208,13 +208,15 @@ You can query the logs in different ways:
 * Using the view `LOGGER_X.LOG_MESSAGES`. This view executes the underlying query to join the tables, and you get information that can be easily read. `X` is the _log4db2_ version.
 * With the `LOGADMIN.LOGS` procedure. It returns the 100 more recent rows of the table, with the messages truncated to 72 characters, and the hour (no date.)
 
-    select * from logs;
-    select * from logger_X.log_messages;
-    call logadmin.logs()`
+Here some examples:
+
+    select 1 from logs;
+    select 1 from logger_X.log_messages;
+    call logadmin.logs()
 
 ### Modify the logger hierarchy
 
-**General configuration*
+**General configuration**
 
 First, to check the current configuration, you can use the `SHOW_CONF` stored procedure.
 
