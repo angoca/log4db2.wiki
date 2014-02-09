@@ -114,6 +114,7 @@ The basic functionality of this tool is completely written in SQL-PL. This bring
  * It can be modified easily, and in the same way, new releases can be applied easily.
  * There is not memory leaks (It depends on the PVM.)
  * The utility does not impact the database security. In contrast, the utility uses the same security schema.
+ * Ready to use after restoring the database in a new environment.
 
 ## Transactions of short duration
 
