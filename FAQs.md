@@ -30,3 +30,7 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 * [Configuring the utility](Configuration).
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
+
+## Performance - Deterministic
+
+You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are indicated in the code. 
