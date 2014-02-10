@@ -19,18 +19,6 @@ In addition, the data written by Time Travel - System Time persists on "importan
 
 The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, thus it is better that this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
 
-***
-
-## [Wiki](home)
-
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-
 ## Performance - Deterministic
 
 You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are indicated in the code.
@@ -44,3 +32,15 @@ For Oracle
 * http://log4plsql.sourceforge.net/
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
+
+***
+
+## [Wiki](home)
+
+* [Features & characteristics](Features).
+* [Installing the utility](Install).
+  * [Install the utility from the sources](Install from sources)
+* [Using the utility from another application](Usage).
+* [Configuring the utility](Configuration).
+  * [ER diagram] (ER-Diagram)
+* [Running examples](Examples).
