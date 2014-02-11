@@ -61,9 +61,9 @@ It is not possible to update any value in this table (only `LEVEL_ID` is possibl
 
 ###LG0C3###
 
-There could be only one ROOT logger
+There could be only one `ROOT` logger
 
-* Trying to insert a second ROOT logger with values (`ID` = 0, `PARENT` = NULL), however it already exists in the table.
+* Trying to insert a second `ROOT` logger with values (`ID` = 0, `PARENT` = NULL), however it already exists in the table.
 * This operation is not permitted, insert other levels different to `ROOT`.
 
 
