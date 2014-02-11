@@ -88,7 +88,7 @@ It is not possible to update any value in this table (only `LEVEL_ID` is  possib
 It is not possible to update the `LEVEL_ID` manually.
 
 * The `LEVEL_ID` is updated when the associated configuration in the `CONF_LOGGERS` table is modified. However, this value cannot be modified manually, and it should match the established value in the configuration table.
-* Update the LEVEL_ID to the same level defined in the `CONF_LOGGERS` table.
+* Update the `LEVEL_ID` to the same level defined in the `CONF_LOGGERS` table.
 
 ###LG0E4###
 
@@ -130,7 +130,9 @@ Invalid parameter.
 
 * The call has arrive to the limit in cascade call and the log could had not be written correctly. It was written as `ROOT` logger and returned an error to the application.
 This message wraps the SQL Code SQL0724, SQLState 54038.
-* Control this error in the application, in order to continue the execution:
+* Control this error in the application.
+
+In order to continue the execution:
 
     DECLARE CONITNUE HANDLER FOR SQLSTATE 'LG001' DO_SOMETHING;
 
@@ -139,7 +141,9 @@ This message wraps the SQL Code SQL0724, SQLState 54038.
 Invalid configuration state
 
 * The loggers cache is trying to be activated or deactivated, but the configuration is the opposite of the requested function. This behavior should never be an issue for the user, because the procedures used (`ACTIVATE_CACHE` and `DEACTIVATE_CACHE`) are called by triggers.
-* Reissue the command with the appropriated function according to the configuration:
+* Reissue the command with the appropriated function according to the configuration.
+
+For example:
 
     ACTIVATE_CACHE -> internalCache = true
     DEACTIVATE_CACHE -> internalCache = false
