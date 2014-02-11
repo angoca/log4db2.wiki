@@ -273,4 +273,5 @@ Where X is the logger ID and Y is the level ID.
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
+* [Error codes](Error-codes).
 * [Change log](Change-log).
