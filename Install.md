@@ -93,3 +93,4 @@ If you want to uninstall the application you just call the 'uninstall' command w
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
+* [Change log](Change-log).
