@@ -169,4 +169,5 @@ _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
+* [Error codes](Error-codes).
 * [Change log](Change-log).
