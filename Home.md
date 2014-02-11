@@ -34,4 +34,5 @@ Here you can find the documentation of:
   * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](wiki/Examples).
 * [FAQs and other stuff](wiki/FAQs).
+* [Error codes](wiki/Error-codes).
 * [Change log](wiki/Change-log).
