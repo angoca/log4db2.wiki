@@ -33,4 +33,5 @@ Here you can find the documentation of:
 * [Configuring the utility](wiki/Configuration).
   * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](wiki/Examples).
-* [FAQs](wiki/FAQs).
+* [FAQs and other stuff](wiki/FAQs).
+* [Change log](wiki/Change-log).
