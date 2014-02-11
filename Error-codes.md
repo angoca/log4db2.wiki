@@ -1,12 +1,13 @@
 These are the possible error codes raised by log4db2
 
+**Conventions**
 
 ### ERROR CODE ###
 
 Descriptive message
 
-* DESCRIPTION
-  * USER RESPONSE
+* Error description.
+  * User response.
 
 ## LEVELS TABLE ##
 
