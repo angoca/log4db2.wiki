@@ -118,4 +118,5 @@ The code raises a division-by-zero error.
 * [Configuring the utility](Configuration).
   * [ER diagram] (ER-Diagram)
 * [FAQs](FAQs).
+* [Error codes](Error-codes).
 * [Change log](Change-log).
