@@ -1,0 +1,33 @@
+This page explains a fast start with _log4db2_
+
+## 1. Write the code ##
+
+This could be the structure of your code.
+
+    CREATE ... HELLO_WORLD ()
+     BEGIN
+      DECLARE LOGGER_ID SMALLINT;
+      ... Your declarations
+
+      LOGGER.GET_LOGGER('Your.Hierarchy', LOGGER_ID);
+      ... Your code
+      LOGGER.INFO(LOGGER_ID, 'Your message');
+      ... Your code
+     END@
+
+## 2. Invoke the code ##
+
+You invoke your code (if it a stores procedure or a function.)
+
+    CALL HELLO_WORLD();
+    VALUES HELLO_WORLD();
+
+## 3. Check the results ##
+
+This is the easiest way to check the log messages.
+
+    call logadmin.logs();
+
+    db2 "call logadmin.logs()"
+
+Check the [Usage section](Usage) for more information about the levels, how to access the messages and configure the utility.
