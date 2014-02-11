@@ -13,4 +13,5 @@ This version contains the first set of features. For this reason this section is
 * [Configuring the utility](Configuration).
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
+* [Error codes](Error-codes).
 * [FAQs](FAQs).
