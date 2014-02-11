@@ -44,4 +44,5 @@ For Oracle
 * [Configuring the utility](Configuration).
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
+* [Error codes](Error-codes).
 * [Change log](Change-log).
