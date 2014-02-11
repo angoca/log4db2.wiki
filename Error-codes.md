@@ -63,7 +63,7 @@ It is not possible to update any value in this table (only `LEVEL_ID` is possibl
 
 There could be only one `ROOT` logger
 
-* Trying to insert a second `ROOT` logger with values (`ID` = 0, `PARENT` = NULL), however it already exists in the table.
+* Trying to insert a second `ROOT` logger with values (`ID` = 0, `PARENT` = `NULL`), however it already exists in the table.
 * This operation is not permitted, insert other levels different to `ROOT`.
 
 
@@ -108,7 +108,7 @@ Inserting a duplicate logger.
 
 ###LG0A1###
 
-`APPENDER_ID" for appenders should be greater or equal to zero.
+`APPENDER_ID` for appenders should be greater or equal to zero.
 
 * Any `APPENDER_ID` should be greater or equal to zero, and the statement is issuing a negative value.
 * Reissue the statement with a positive or zero value.
