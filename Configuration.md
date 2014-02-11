@@ -98,3 +98,4 @@ They store the previous values after a modification. This set of tables allows t
   * [ER diagram] (ER-Diagram)
 * [Running examples](Examples).
 * [FAQs](FAQs).
+* [Change log](Change-log).
