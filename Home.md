@@ -33,6 +33,7 @@ Here you can find the documentation of:
 * [Configuring the utility](wiki/Configuration).
   * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](wiki/Examples).
+  * [Hello World exple](wiki/HelloWorld)
 * [FAQs and other stuff](wiki/FAQs).
 * [Error codes](wiki/Error-codes).
 * [Change log](wiki/Change-log).
