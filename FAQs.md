@@ -15,6 +15,8 @@ For example, if using HADR, that table is not replicated, but in the case of a t
 
 The same occurs when doing a restore+rollforward, the table will not be accessible.
 
+For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html
+
 ## Time travel
 
 * Context:
