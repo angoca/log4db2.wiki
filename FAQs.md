@@ -1,3 +1,20 @@
+## Transaction logging ##
+
+* Context:
+  * The content of `LOGS` table is not important when a rollback is done.
+
+* Question:
+
+How can I improve the performance of writing messages in the `LOGS` table?
+
+* Answer:
+
+You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
+
+For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. You should be prepared to recreate the table in the old standby-new primary in order to use it.
+
+The same occurs when doing a restore+rollforward, the table will not be accessible.
+
 ## Time travel
 
 * Context:
