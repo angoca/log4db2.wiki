@@ -118,9 +118,9 @@ More information:
 
 ## Sensitive information is not exposed
 
-The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this tool that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personal will have access to the sensitive information that could be eventually found in the logs.
+The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personal will have access to the sensitive information that could be eventually found in the logs.
 
-This application ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
+This utility ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
 ## Traffic network is zero
 
@@ -128,7 +128,7 @@ The messages are generated from routines (stored procedures or functions) inside
 
 ## Very low performance impact when a logger is not active
 
-A logger can be configured to not write any message, and when the application calls the utility that uses this logger, it should return the control as fast as possible, without performing unnecessary operations.
+A logger can be configured to not write any message, and when the application calls the utility that uses this logger, it returns the control as fast as possible, without performing unnecessary operations.
 
 When the `LOG` procedure is call, the first operation done is to check if the logger is configured to write. If it is configured, then the whole process to write the log is performed. Instead, if the logger is configured to not write, the utility should not do any more things, just return the control to the caller.
 
@@ -180,7 +180,7 @@ More information:
 
 ## Written completely in SQL-PL
 
-The basic functionality of this tool is completely written in SQL-PL. This brings us the following advantages:
+The basic functionality of this utility is completely written in SQL-PL. This brings us the following advantages:
 
  * The source code can be acceded / read / analyzed from the catalog tables.
  * The installation is easier and it does not require special permission on the DB2 installation directory.
@@ -195,7 +195,7 @@ More information:
 
 ## Transactions of short duration
 
-The transactions of the utility has been designed to last the minimum, with few CPU cycles, and without using big quantities of transaction logs. In the same way, if the application that calls the utility incurs into a rollback, the quantity of operations to undo is few.
+The transactions of the utility have been designed to last the minimum, with few CPU cycles, and without using big quantities of transaction logs. In the same way, if the application that calls the utility incurs into a rollback, the quantity of operations to undo is few.
 
 More information:
 
@@ -203,7 +203,7 @@ More information:
 
 ## Low quantity of lock generation
 
-The utility functionality does not incur in the usage of big quantity of locks. It is the opposite, as the application tries to use as less as possible locks for its transactions.
+The utility functionality does not incur in the usage of big quantity of locks. It is the opposite, the utility tries to use as less as possible locks for its transactions.
 
 More information:
 
