@@ -30,7 +30,7 @@ In order to run the installation, it is necessary to indicate where the installa
 
 To ease this part, the _init_ script will set the value of these variables, and they are set based on the `LOG4DB2_PATH` variable.
 
-In order to install the application, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older.
+In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older.
 
 ### UNIX like
 
@@ -79,7 +79,7 @@ Once you are sure a given version of this utility is not longer used in your dat
 
 ## Uninstalling
 
-If you want to uninstall the application you just call the 'uninstall' command without any parameter.
+If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
 
 ***
 
