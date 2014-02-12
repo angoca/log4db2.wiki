@@ -51,6 +51,8 @@ For Oracle
 * http://log4plsql.sourceforge.net/
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
+* http://log4tsql.codeplex.com/
+* http://log4sql.sourceforge.net/
 
 ***
 
