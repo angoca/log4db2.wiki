@@ -21,10 +21,10 @@ If you do not have any of those tools, you have to change to the src/test/script
 
 4 variables need to the specified in order to run the install and test scripts.
 
-* SRC_MAIN_CODE_PATH
-* SRC_MAIN_SCRIPT_PATH
-* SRC_TEST_CODE_PATH
-* SRC_TEST_SCRIPT_PATH
+* `SRC_MAIN_CODE_PATH`
+* `SRC_MAIN_SCRIPT_PATH`
+* `SRC_TEST_CODE_PATH`
+* `SRC_TEST_SCRIPT_PATH`
 
 These variables are initialized via the init-dev script. However, they are set based on the `LOG4DB2_PATH` variable. If the directory is not standard, you just need to set this values, and the other variables will be set correctly.
 
