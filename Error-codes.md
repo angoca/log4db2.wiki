@@ -77,14 +77,14 @@ There could be only one `ROOT` logger
 
 The only logger without parent is `ROOT`.
 
-* All loggers should have a parent. The only one that do not have ascendancy is `ROOT`. Remember that this table is managed by the application, this means that the users do not have to modify it directly.
+* All loggers should have a parent. The only one that do not have ascendancy is `ROOT`. Remember that this table is managed by the utility, this means that the users do not have to modify it directly.
   * Assign a parent to the provided logger. Probably, its parent will be `ROOT` (0).
 
 ###LG0E2###
 
 It is not possible to update any value in this table (only `LEVEL_ID` is  possible).
 
-* Once a logger has been created, most of its properties cannot be changed. The `LOGGER_ID` helps to uniquely identify it. `NAME` is a unique value in the hierarchy. `PARENT_ID` indicates its ancestry. Remember that this table is managed by the application, this means that the users do not have to modify it directly.
+* Once a logger has been created, most of its properties cannot be changed. The `LOGGER_ID` helps to uniquely identify it. `NAME` is a unique value in the hierarchy. `PARENT_ID` indicates its ancestry. Remember that this table is managed by the utility, this means that the users do not have to modify it directly.
   * Do not try to modify the values of a logger. If a logger was mis-defined, create a new one (new `LOGGER_ID`, correct `NAME`, probably same `PARENT_ID`).
 
 ###LG0E3 (LGAE3, LGBE3)###
@@ -132,7 +132,7 @@ Invalid parameter.
 
 <No message>
 
-* The call has arrive to the limit in cascade call and the log could had not be written correctly. It was written as `ROOT` logger and returned an error to the application.
+* The call has arrive to the limit in cascade call and the log could had not be written correctly. It was written as `ROOT` logger and an error was returned to the caller application.
 This message wraps the SQL Code SQL0724, SQLState 54038.
   * Control this error in the application.
 
