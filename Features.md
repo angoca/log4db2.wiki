@@ -9,11 +9,20 @@ This utility allows the logging and tacking of major events in the execution of 
 
 The _log4db2_ architecture is based on the standard logging utility for Java called _log4j_. This is an architecture that has been proved that works very well in many conditions, and it is well-known in the development world. The developers know this kind of logging utility, and this reduces the time to adopt _log4db2_ in their developments.
 
+More information: 
+
+* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl (GET_LOGGER, LOG)
+
 ## Different Log levels
 
 The utility has different log levels that allows to configure which levels should be written and which not. This feature allows to change dynamically the possibility to write for certain log levels, this means that some calls to the utility do not end with a message written in the `LOG` table or similar mechanism. This is very useful because an application could be developed with many log messages with different log levels, and the application will run exactly the same in different environments, DEV, TEST and PROD. And the best is the applications will not be modified to put it on Production; the only thing to do when changing the environment is to change the _log4db2_ configuration, in order to register the lower levels (WARN, ERROR, FATAL) for the loggers that should be registered.
 
 Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flag could be rewritten again, and this is a heavy process. With _log4db2_, you just write the messages, and according to the configuration, the messages will be or will not be written.
+
+More information:
+
+* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
 
 ## Configurable logger levels
 
@@ -30,9 +39,17 @@ However, these levels can be modified for your own requirements in case you need
 
 **NOTE**: The levels modification implies that the macros to write in a specific log level could not be appropriate. It is recommended to rewrite the macros according to your own requirements, because the macros works with the logger level ID, but not according to the macro name. For example, if a new hierarchy is: OFF-0, ERROR-1, TRACE-2, the level 1 is modified to write 'error' messages, but the existent `FATAL` macro will write the log messages in the level 1, and the `ERROR` macro will write in the level 2, which is incorrect according the new hierarchy.
 
+More information:
+
+* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+
 ## Independent configuration for appenders
 
 The appenders could be configured independently one from another, allowing to write certain messages with one appender, and another messages with another appender. This also allows to have multiple configurations for the same appender (i.e. different layouts for different loggers in the hierarchy.)
+
+More information:
+
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
 
 ## Different type of appenders
 
@@ -40,9 +57,17 @@ The utility can not only send messages to a table, but also they can be sent to 
 
 **NOTE**: This implies the usage of external stored procedures that requires extra privilege to be installed.
 
+More information:
+
+* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+
 ## Message pattern layout is configurable
 
 The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility.
+
+More information:
+
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
 
 ## Logger's hierarchy to control the logger's level
 
@@ -54,11 +79,21 @@ The logger hierarchy is based on a dot-separated string (like the Java packages)
 
 In the same way, this allows to group elements that share the same configuration.
 
+More information:
+
+* CONF_LOGGERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+
 ## Plug-ins system to create additional appenders
 
 The utility has a architecture that can be easily extended to write log message in other mechanisms.
 
 The utility already comes with several options to write via Java, or another logging utility already existent.
+
+More information:
+
+* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
+* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
 
 ## Completely configurable from the database
 
@@ -66,9 +101,20 @@ The configuration is stored in a set of tables in the same database, where the r
 
 The default installation comes with a basic configuration ready to use.
 
+More information:
+
+* Tables - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
+
 ## Configuration is changed dynamically
 
 The configuration can be changed dynamically without recycling the database (disconnect all users and deactivate.) You just need to put the required configuration in the tables, and the utility automatically will reload the values.
+
+More information:
+
+* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
+* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsBody.sql
+* Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Trigger.sql
 
 ## Sensitive information is not exposed
 
@@ -86,21 +132,37 @@ A logger can be configured to not write any message, and when the application ca
 
 When the `LOG` procedure is call, the first operation done is to check if the logger is configured to write. If it is configured, then the whole process to write the log is performed. Instead, if the logger is configured to not write, the utility should not do any more things, just return the control to the caller.
 
+More information:
+
+* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+
 ## Easy administration
 
 The disk quote used by _log4db2_ you just need to check the database health, specifically the tablespace where the messages are written. But it is even easier with the more recent DB2 versions, because they expand the tablespaces automatically. Thus you just need to have enough disk space for the database. Also, you can delete all messages from the `LOGS` table, and that's all. You do not have to deal with external files that do not stop growing.
 
 The _log4db2_ configuration is done via a set of tables. You just need to execute a set of UPDATEs, or sometimes INSERTs/DELETEs depending on your requirements. But the global configuration is easy to do.
 
+More information:
+
+* Administration routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/AdminHeader.sql
+
 ## Configuration is stored in a memory cache
 
 The configuration parameters are used in each call made to the utility, however this does **not** imply that the configuration table is read in each call. The configuration parameters are stored in an internal cache (array) and this allows to keep the values in memory, reducing the quantity of IO operations. The configuration parameters are refreshed from time to time, by reading the values from the table.
+
+More information:
+
+* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsBody.sql
 
 ## Maximum 3 levels of cascade calls
 
 The utility uses a maximum of 3 cascade levels, which does not impact the quantity of nested calls. Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).) Because of this, the usage of 3 nested calls is not that much.
 
 If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
+
+More information:
+
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql (SQLState 54038)
 
 ## Installation is done with just the DDL / DML file
 
@@ -111,6 +173,10 @@ It is not necessary to install a driver, nor to have a specific application, nor
 The execution and access to the generated data depends on the security schema of the database.
 
 **NOTE**: There are special appenders that require the addition of certain files to the DB2 installation directory.
+
+More information:
+
+* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
 
 ## Written completely in SQL-PL
 
@@ -123,13 +189,25 @@ The basic functionality of this tool is completely written in SQL-PL. This bring
  * The utility does not impact the database security. In contrast, the utility uses the same security schema.
  * Ready to use after restoring the database in a new environment.
 
+More information:
+
+* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl
+
 ## Transactions of short duration
 
 The transactions of the utility has been designed to last the minimum, with few CPU cycles, and without using big quantities of transaction logs. In the same way, if the application that calls the utility incurs into a rollback, the quantity of operations to undo is few.
 
+More information:
+
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+
 ## Low quantity of lock generation
 
 The utility functionality does not incur in the usage of big quantity of locks. It is the opposite, as the application tries to use as less as possible locks for its transactions.
+
+More information:
+
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
 
 ## Commit independent
 
