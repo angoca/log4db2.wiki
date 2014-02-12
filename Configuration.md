@@ -13,7 +13,7 @@ This is a key-value table.
 
 ## LEVELS
 
-These are the levels of the application. 0 - `OFF` should always exists, and it means that logs are not going to be written. Any other level should be bigger that 0 and consecutive to the previous number (0, 1, 2, ..., no gaps.)
+These are the levels in the utility. 0 - `OFF` should always exists, and it means that logs are not going to be written. Any other level should be bigger that 0 and consecutive to the previous number (0, 1, 2, ..., no gaps.)
 
 The default ones are:
 
