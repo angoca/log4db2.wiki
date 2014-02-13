@@ -52,7 +52,13 @@ For Oracle
 * http://log4plsql.sourceforge.net/
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
+
+For Sybase and SQL Server
+
 * http://log4tsql.codeplex.com/
+
+Generic database
+
 * http://log4sql.sourceforge.net/
 
 ***
