@@ -48,6 +48,7 @@ For Oracle
 
 * https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
 * https://code.google.com/p/log4ora/
+* http://code.google.com/p/log4oracle-plsql/
 * http://log4plsql.sourceforge.net/
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
