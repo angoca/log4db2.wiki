@@ -60,6 +60,7 @@ For Sybase and SQL Server
 Generic database
 
 * http://log4sql.sourceforge.net/
+* http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables
 
 ***
 
