@@ -213,6 +213,12 @@ More information:
 
 The Units of Work write the log messages independently as the transactions for the application. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` and they will not be part of the rollback. That means that log message are always written, and this feature is quite useful in order to detect problems.
 
+## Open source
+
+The sources are open for the community, everyone can see the code, but also modify it, improved it, changed it or redistribute id. The code is licensed under BSD license, and the documentation (this documentation) is licensed under FreeBSD Documentation license.
+
+This allows to DBAs and developers to see and analyze the code before using in their environments (prod.) They can modify it for their owns requirements and share the modifications with the community.
+
 ***
 
 ## Comparison with _DB2LOGGER_
