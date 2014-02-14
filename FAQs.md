@@ -1,3 +1,17 @@
+## Uninstall the utility ##
+
+* Context:
+ * The utility is already installed in the database3
+
+* Question:
+ * How can I uninstall the utility once it is installed on the database, and I do not have the sources on the server.
+
+* Answer:
+ * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
+ * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the uninstall the script.
+ * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
+ * Finally, you can try to drop the utility schemas, and then check the dependencies.
+
 ## Transaction logging ##
 
 * Context:
