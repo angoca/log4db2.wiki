@@ -1,0 +1,27 @@
+## Logging without logger
+
+You can still write a log without specifying any logger. Sometimes, you just want to write a message to the `LOGS` table and you do not care about the hierarchy or similar things. This can be done by using `ROOT` logger, that is always defined in the `CONF_LOGGER_EFFECTIVE`. However, the associated logger level or appender could be configure to not log `ROOT`.
+
+    call logger.error(0, 'My own message without logger');
+    call logger.log(0, 3, 'My other message without logger');
+
+By doing this, you do not take advantage of the hierarchy feature, but it is a fast way to use the logging system.
+
+## Hierarchy ##
+
+The process to define a hierarchy could be difficult when you start to use this utility. However, you have to understand why it is useful and how your existent stored procedures are organized.
+
+If your stored procedures are organized by schemas and/or modules, you can define the logger hierarchy based on this current structure.
+
+    DB distribution   |  log4db2 hierarchy
+    schema.SP        --> level1.level2 (level1: schema, level2: SP1)
+    schema.module.SP --> level1.level2.level3 (level1: schema, level2: module, level3: SP1)
+
+However, your current schemas or modules could not reflect the internal organization of the database. In this case, you need to group the stored procedure and functions by their nature. For example, all routines associated with sells in a level, all from marketing in another. Once you have done that, you can group those already-grouped routines in more specific levels to have a second level in the hierarchy.
+
+    sells
+    sells.local
+    sells.global
+    marketing
+
+Once you have defined this hierarchy, it could change, it should not be rigid but flexible for new levels. Make sure that new developments use this hierarchy.
