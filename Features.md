@@ -262,6 +262,34 @@ _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library
 
 ***
 
+## DB2 features used ##
+
+These are the DB2 features used to develop this utility
+
+* Schemas.
+* Modules.
+* Stored procedures.
+* External stored procedures.
+* Local and global variables.
+* Arrays and associative arrays.
+* Cursors.
+* Dynamic SQL.
+* Anchored data types.
+* Triggers.
+* Auto generated columns.
+* Hidden columns.
+* XML columns.
+* TimeTravel (Temporal tables)
+* Bufferpools.
+* Tablespaces (automatic storage)
+* Different page sizes.
+* Sequences.
+* Views.
+* Alias.
+* Comments.
+
+***
+
 # [Wiki](home)
 
 * [Installing the utility](Install).
