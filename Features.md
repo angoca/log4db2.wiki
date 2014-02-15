@@ -193,6 +193,17 @@ More information:
 
 * Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl
 
+## Multiple utility versions are allowed
+
+In a single database, there could be multiple version of this utility. This leverage the impact of updating this utility, and only new routines or updated routines will use the newer version. Old routines will continue to use old versions of this utility.
+
+Each release changes the schema where the utility is created, and you can use the most recent version or any other version in parallel.
+
+For more information:
+
+* Serge Rielau blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/appupgrade?lang=en
+* Routine's schema - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/UtilityHeader.sql
+
 ## Transactions of short duration
 
 The transactions of the utility have been designed to last the minimum, with few CPU cycles, and without using big quantities of transaction logs. In the same way, if the application that calls the utility incurs into a rollback, the quantity of operations to undo is few.
