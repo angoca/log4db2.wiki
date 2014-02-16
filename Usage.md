@@ -218,8 +218,8 @@ You can query the logs in different ways:
 
 Here some examples:
 
-    select 1 from logs;
-    select 1 from logger_X.log_messages;
+    select * from logs;
+    select * from logger_X.log_messages;
     call logadmin.logs()
 
 ### Modify the logger hierarchy
