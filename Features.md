@@ -270,6 +270,7 @@ These are the DB2 features used to develop this utility
 * Modules.
 * Stored procedures.
 * External stored procedures.
+* Internal stored procedures.
 * Local and global variables.
 * Arrays and associative arrays.
 * Cursors.
