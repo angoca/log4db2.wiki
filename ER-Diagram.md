@@ -6,6 +6,7 @@ The utility uses a set of tables to store the messages and the configuration. Th
     o Optional field.
 
           ++==============================---------------+
+          ||                                             '
           ||                                             A
     +------------+             +-------------+  +-----------------------+
     | LEVEL      |             | CONF_LOGGER |  | CONF_LOGGER_EFFECTIVE |
@@ -14,9 +15,9 @@ The utility uses a set of tables to store the messages and the configuration. Th
     +------------+        + - <| o PARENT_ID |  | o PARENT_ID           |
                           '    | o LEVEL_ID  |  | * LEVEL_ID            |> - +
                           '    +-------------+  +-----------------------+    '
-                          '     ||    ||                           ||        '
-                          '     ||    ||                           ||        '
-                          +=====++    '                            ++========+ 
+                          '     ||    ||  ||                -'-    ||        '
+                          '     ||    ||  ||                 '     ||        '
+                          +=====++    '   ++======-----------+     ++========+ 
                                       '
                                      -A-
                                +-------------------+
@@ -25,8 +26,8 @@ The utility uses a set of tables to store the messages and the configuration. Th
                                | # APPENDER_REF_ID |
                                +-------------------+
                                      -V-
-                                      ''
-                                      ''
+                                      '
+                                      '
                                       ||
                                       ||
                               +-----------------+
