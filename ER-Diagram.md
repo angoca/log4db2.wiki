@@ -11,13 +11,13 @@ The utility uses a set of tables to store the messages and the configuration. Th
     +------------+             +-------------+  +-----------------------+
     | LEVEL      |             | CONF_LOGGER |  | CONF_LOGGER_EFFECTIVE |
     | # LEVEL_ID |======- - - <| # LOGGER_ID |  | # LOGGER_ID           |
-    | * NAME     |             | * NAME      |  | * NAME                |
-    +------------+        + - <| o PARENT_ID |  | o PARENT_ID           |
-                          '    | o LEVEL_ID  |  | * LEVEL_ID            |> - +
-                          '    +-------------+  +-----------------------+    '
-                          '     ||    ||  ||                -'-    ||        '
-                          '     ||    ||  ||                 '     ||        '
-                          +=====++    '   ++======-----------+     ++========+ 
+    | * NAME     |             | * NAME      |  | * LEVEL_ID            |
+    +------------+        + - <| o PARENT_ID |  | * HIERARCHY           |
+                          '    | o LEVEL_ID  |  +-----------------------+ 
+                          '    +-------------+              -'-
+                          '     ||    ||  ||                 '
+                          '     ||    ||  ||                 '
+                          +=====++    '   ++======-----------+
                                       '
                                      -A-
                                +-------------------+
