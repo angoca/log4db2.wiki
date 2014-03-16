@@ -26,7 +26,10 @@ If you do not have any of those tools, you have to change to the src/test/script
 * `SRC_TEST_CODE_PATH`
 * `SRC_TEST_SCRIPT_PATH`
 
-These variables are initialized via the init-dev script. However, they are set based on the `LOG4DB2_PATH` variable. If the directory is not standard, you just need to set this values, and the other variables will be set correctly.
+These variables are initialized via the init-dev script. However, they are set based on the `LOG4DB2_PATH` variable. If the directory is not standard, you just need to set this value, and the other variables will be set correctly.
+
+    export LOG4DB2_PATH=/home/db2inst1/log4db2/src/main
+    set LOG4DB2_PATH="C:\log4db2\src\main"
 
 Before installing the scripts in a database, a connection to it has to be established. If not, an error will be raised.
 
