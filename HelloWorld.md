@@ -17,7 +17,7 @@ This could be the structure of your code.
 
 ## 2. Invoke the code ##
 
-You invoke your code (if it a stores procedure or a function.)
+You invoke your code (if it is a stored procedure or a function.)
 
     CALL HELLO_WORLD();
     VALUES HELLO_WORLD();
