@@ -23,12 +23,11 @@ The Windows files have the same names of the UNIX files; the only difference is 
 
 Before beginning with the installation, you need to establish a connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not an established connection.
 
-In order to run the installation, it is necessary to indicate where the installation code is (sources.) For this, there are two variables that are necessary to set:
+In order to run the installation, it is necessary to indicate where the installation code is (sources.) For this, there is a variable that is necessary to set:
 
  * SRC_MAIN_CODE_PATH
- * SRC_MAIN_SCRIPT_PATH
 
-To ease this part, the _init_ script will set the value of these variables, and they are set based on the `LOG4DB2_PATH` variable.
+To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
 
 In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older.
 
