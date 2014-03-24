@@ -19,10 +19,9 @@ If you have **M2 (Maven plugin) in Eclipse**, you only need to go to your bin di
 
 If you do not have any of those tools, you have to change to the src/test/scripts directory.
 
-4 variables need to the specified in order to run the install and test scripts.
+3 variables need to the specified in order to run the install and test scripts.
 
 * `SRC_MAIN_CODE_PATH`
-* `SRC_MAIN_SCRIPT_PATH`
 * `SRC_TEST_CODE_PATH`
 * `SRC_TEST_SCRIPT_PATH`
 
