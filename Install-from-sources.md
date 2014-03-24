@@ -13,7 +13,7 @@ If you have **Maven**, you can build the project and execute the scripts from th
     mvn
     cd target/log4db2
 
-If you use **Eclipse** or **DataStudio** you can import the sources in an Eclipse project. You have to include the source directory as build path (src/main/sql-pl, src/main/scripts, src/test/sql-pl, src/test/scripts) and then go to the build directory.
+If you use **Eclipse** or **DataStudio** you can import the sources in an Eclipse project. You have to include the source directory as build path (`src/main/sql-pl`, `src/main/scripts`, `src/test/sql-pl`, `src/test/scripts`) and then go to the build directory.
 
 If you have **M2 (Maven plugin) in Eclipse**, you only need to go to your bin directory.
 
