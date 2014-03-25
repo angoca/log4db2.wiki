@@ -69,14 +69,15 @@ The possible conversion is the following, and each symbol must be preceded by a 
 
 Conversion Word | Effect                                                  
 ----------------|---------------------------------------------------------
-p               | Inserts the level of the logging event.
 c               | Inserts the name of the logger that calls the utility.
 m               | Inserts the application-supplied message.
-H               | Inserts the application handle.
-N               | Inserts the application name.
-I               | Inserts the application id.
-S               | Inserts the session authorization.
+p               | Inserts the level of the logging event.
 C               | Inserts the client hostname.
+H               | Inserts the application handle.
+I               | Inserts the application id.
+L               | Inserts the nesting level.
+N               | Inserts the application name.
+S               | Inserts the session authorization.
 
 The default layout for the 'Pure SQL-PL - Tables' appender, called 'DB2 tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name (it should be routine's name in the logger hierarchy), and finally the message.
 
