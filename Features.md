@@ -7,7 +7,7 @@ This utility allows the logging and tacking of major events in the execution of 
 
 ## Based on the _log4j_ architecture
 
-The _log4db2_ architecture is based on the standard logging utility for Java called _log4j_. This is an architecture that has been proved that works very well in many conditions, and it is well-known in the development world. The developers know this kind of logging utility, and this reduces the time to adopt _log4db2_ in their developments.
+The _log4db2_ architecture is based on the standard logging utility for Java called _log4j_. This is an architecture that has been proved that works very well in many conditions, and it is well-known in the development world. Normally, the developers know this kind of logging utility, and this reduces the learning curve and the time to adopt _log4db2_ in their developments.
 
 More information: 
 
