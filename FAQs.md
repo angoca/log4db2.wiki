@@ -1,29 +1,27 @@
 ## Uninstall the utility ##
 
 * Context:
- * The utility is already installed in the database3
+ * The utility is already installed in the database.
 
 * Question:
  * How can I uninstall the utility once it is installed on the database, and I do not have the sources on the server.
 
 * Answer:
  * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
- * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the uninstall the script.
+ * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
  * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
- * Finally, you can try to drop the utility schemas, and then check the dependencies.
+ * Finally, you can try to drop the utility schemas (`logdata`, `logger_X`), and then check the dependencies.
 
 ## Transaction logging ##
 
 * Context:
-  * The content of `LOGS` table is not important when a rollback is done.
+ * The content of `LOGS` table is not important when a rollback is done.
 
 * Question:
-
-How can I improve the performance of writing messages in the `LOGS` table?
+ * How can I improve the performance of writing messages in the `LOGS` table?
 
 * Answer:
-
-You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
+ * You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
 
 For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. You should be prepared to recreate the table in the old standby-new primary in order to use it.
 
@@ -34,17 +32,15 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
 ## Time travel
 
 * Context:
-  * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
-  * Time Travel is a DB2 feature that saves the previous values of a table.
-  * How to deal with temporal data (not temporary.)
+ * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
+ * Time Travel is a DB2 feature that saves the previous values of a table.
+ * How to deal with temporal data (not temporary.)
 
 * Question:
-
-If _log4db2_ is configured inside a trigger, in a way that the utility records every change on the table (inserts, updates, deletes), what is the advantage of using _log4db2_ instead of Time Travel?
+ * If _log4db2_ is configured inside a trigger, in a way that the utility records every change on the table (inserts, updates, deletes), what is the advantage of using _log4db2_ instead of Time Travel?
 
 * Answer:
-
-The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
+ * The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
 With _log4db2_ is possible to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. But also _log4db2_ could configured to record only context information.
 
@@ -54,7 +50,7 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 
 ## Performance - Deterministic
 
-You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are indicated in the code.
+You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
 
 ## Similar projects
 
