@@ -275,16 +275,17 @@ These are the DB2 features used to develop this utility
 * Arrays and associative arrays.
 * Cursors.
 * Dynamic SQL.
+* Get diagnostics.
 * Anchored data types.
 * Triggers.
 * Auto generated columns.
 * Hidden columns.
 * XML columns.
+* Runstats.
 * TimeTravel (Temporal tables)
 * Bufferpools.
 * Tablespaces (automatic storage)
 * Different page sizes.
-* Sequences.
 * Views.
 * Alias.
 * Comments.
