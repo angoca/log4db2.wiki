@@ -10,7 +10,7 @@
  * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
  * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
  * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
- * Finally, you can try to drop the utility schemas (`logdata`, `logger_X`), and then check the dependencies.
+ * Finally, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
 
 ## Transaction logging ##
 
