@@ -24,7 +24,7 @@ The default ones are:
 * 4 - `INFO`.
 * 5 - `DEBUG`.
 
-For you own needs, you could eventually need a different set of levels. For this purpose, you can modify them, except the 0, that as already said, it should always exist.
+For you own needs, you could eventually need a different set of levels. For this purpose, you can modify them, except the 0, as already said, it should always exist. Please use only letter for the level names, and try to not use characters, specially the percentage sign '%'.
 
 ## CONF_LOGGERS
 
