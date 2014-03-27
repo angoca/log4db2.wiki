@@ -32,18 +32,24 @@ These variables are initialized via the `init-dev` script. However, they are set
 
 Before installing the scripts in a database, a connection to it has to be established. If not, an error will be raised.
 
-### Linux/UNIX:
+### Linux/UNIX/Mac OS:
 
     cd src/main/scripts
     . ./init-dev
     . ./install
 
-### Windows:
+Make sure to put the dot before the command. This will 'source' the values and use the current connection.
+
+### Windows (CMD.exe - db2clp):
 
     cd src\main\scripts
     init-dev.bat
     install.bat
 
-Make sure to put the dot before the command. This will 'source' the values and use the current connection.
+### Windows PowerShell
+
+    cd src\main\scripts
+    init-dev.ps1
+    install.ps1
 
 After the install, all statements should have been successful.
