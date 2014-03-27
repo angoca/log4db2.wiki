@@ -178,6 +178,20 @@ More information:
 
 * Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
 
+## Installation scripts in multiple platforms
+
+The installation scripts are in multiple platforms
+
+ * Linux - UNIX - MacOS
+ * Windows terminal (CMD)
+ * Windows PowerShell
+
+With different types of scripts, the user could choose any platform to work with and integrate _log4db2_ within his job.
+
+More information:
+
+* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
+
 ## Written completely in SQL-PL
 
 The basic functionality of this utility is completely written in SQL-PL. This brings us the following advantages:
