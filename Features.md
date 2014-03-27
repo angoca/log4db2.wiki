@@ -1,6 +1,6 @@
 ## Increases the instrumentation for SQL-PL code ##
 
-This utility allows the logging and tacking of major events in the execution of an application.
+This utility allows the logging and tracking of major events in the execution of an application.
 
 * [Instrumentation (Wikipedia)](http://en.wikipedia.org/wiki/Instrumentation_%28computer_programming%29).
 * [Data logging](http://en.wikipedia.org/wiki/Computer_data_logging).
@@ -46,6 +46,14 @@ More information:
 ## Independent configuration for appenders
 
 The appenders could be configured independently one from another, allowing to write certain messages with one appender, and another messages with another appender. This also allows to have multiple configurations for the same appender (i.e. different layouts for different loggers in the hierarchy.)
+
+More information:
+
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+
+## Appender usage according to log level
+
+Not all messages should be sent to all appenders. This allows to configure some appender to receive only low level messages, like the most important. For example, when an error message arrives, it could be logged in the table as the other messages, but also sent by email (SMTPAppender), for example.
 
 More information:
 
