@@ -12,8 +12,9 @@ The package contains the following files and directories:
 
 * README.txt - Description of this utility.
 * COPYING.txt - Licenses.
-* files.bat - Set of files for the Windows OS family.
-* files - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
+* _files_.bat - Set of files for the Windows OS family terminal (CMD.exe).
+* _files_.ps1 - Set of files for the PowerShell in Windows OS.
+* _files_ - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
 * doc - A directory with documentation about the utility.
 * sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
 
@@ -40,13 +41,21 @@ In order to install the utility, you only need to execute the install file. For 
 
 Make sure to put the dot before the command. This will 'source' the values and use the current connection.
 
-### Windows
+### Windows terminal (CMD.exe - db2clp)
 
 _Unzip the file log4db2.zip_
 
     cd log4db2
     init.bat
     install.bat
+
+### Windows PowerShell
+
+_Unzip the file log4db2.zip_
+
+    cd log4db2
+    .\init.ps1
+    .\install.ps1
 
 After the install script execution, all statements should have been successful.
 
@@ -64,7 +73,7 @@ The possible command lines are:
     install -v10.1         # Normal execution
     install.bat -v10.1 t   # Temporal capabilities (in Windows)
     install -v9.7           # v10.1 feature disabled
-    install.bat t          # Temporal capabilities (in Windows)
+    install.ps1 t          # Temporal capabilities (in Windows PowerShell)
 
 ## Reinstalling
 
