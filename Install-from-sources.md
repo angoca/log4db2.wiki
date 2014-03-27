@@ -49,7 +49,7 @@ Make sure to put the dot before the command. This will 'source' the values and u
 ### Windows PowerShell
 
     cd src\main\scripts
-    init-dev.ps1
-    install.ps1
+    .\init-dev.ps1
+    .\install.ps1
 
 After the install, all statements should have been successful.
