@@ -57,7 +57,24 @@ _Unzip the file log4db2.zip_
     .\init.ps1
     .\install.ps1
 
-After the install script execution, all statements should have been successful.
+### CLPPlus
+
+You do not need to use scripts, you just need to execute the SQL files directly.
+
+    cd log4db2
+    cd sql-pl
+    clpplus -nw username@localhost/log4db2
+    @Tables.sql
+    @UtilityHeader.sql
+    @UtilityBody.sql
+    @AdminHeader.sql
+    @AdminBody.sql
+    @Appenders.sql
+    @LOG.sql
+    @GET_LOGGER.sql
+    @Trigger.sql
+
+After the execution of install scripts, all statements should have been successful.
 
 You can also [install the utility from the sources](Install from sources), not from a release.
 
