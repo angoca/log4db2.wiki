@@ -66,6 +66,7 @@ For Oracle
 For Sybase and SQL Server
 
 * http://log4tsql.codeplex.com/
+* http://sourceforge.net/projects/log4tsql/
 
 Generic database
 
