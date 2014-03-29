@@ -200,6 +200,14 @@ More information:
 
 * Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
 
+## Unit tests TDD focus
+
+Most parts of the code have been developed following an TDD (Test Driven Development) approach. This means that each new feature comes with a set of unit test to validate its behaviour. This has allowed to test the code, find problems in development phase and have an utility more stable. The tests has the structure of a jUnit suite, however using internal mechanisms.
+
+More information:
+
+* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/test/sql-pl
+
 ## Written completely in SQL-PL
 
 The basic functionality of this utility is completely written in SQL-PL. This brings us the following advantages:
