@@ -54,6 +54,10 @@ You can improve the performance of the utility if many of the functions are chan
 
 ## Similar projects
 
+For DB2
+
+* http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
+
 For Oracle
 
 * https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
