@@ -27,3 +27,10 @@ However, your current schemas or modules could not reflect the internal organiza
 Once you have defined this hierarchy, it could change, it should not be rigid but flexible for new levels. Make sure that new developments use this hierarchy.
 
 It is highly recommended to name a given logger with only letters and numbers. Try to not use the percentage sign '%' as part of the name, specially followed by an m (%m).
+
+When using recursion in stored procedures, it is highly recommended to control the exception SQL0724 when the maximum nested levels has been reached. This prevent the stored procedure to finish abruptly and recover the process smoothly
+
+    DECLARE CONTINUE HANDLER FOR SQLSTATE '54038'
+      BEGIN
+       -- Do something
+      END;
