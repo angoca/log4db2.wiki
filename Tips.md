@@ -5,6 +5,11 @@ You can still write a log without specifying any logger. Sometimes, you just wan
     call logger.error(0, 'My own message without logger');
     call logger.log(0, 3, 'My other message without logger');
 
+You can could also call the procedures without all necessary parameters:
+
+    call logger.log('My own message without logger');
+    call logger.log('My other message without logger', lev_id => 2);
+
 By doing this, you do not take advantage of the hierarchy feature, but it is a fast way to use the logging system.
 
 ## Hierarchy ##
