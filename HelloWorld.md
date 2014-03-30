@@ -32,4 +32,4 @@ This is the easiest way to check the log messages.
 
 Check the [Usage section](Usage) for more information about the levels, how to access the messages and configure the utility.
 
-For more advises about how to use _log4db2_ please visit the [Tips](Tips section).
+For more advises about how to use _log4db2_ please visit the [Tips section](Tips).
