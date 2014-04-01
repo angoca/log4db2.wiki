@@ -29,6 +29,7 @@ These variables are initialized via the `init-dev` script. However, they are set
 
     export LOG4DB2_PATH=/home/db2inst1/log4db2/src/main
     set LOG4DB2_PATH="C:\log4db2\src\main"
+    ${LOG4DB2_PATH}="C:\Users\angoca\Documents\GitHub\log4db2\
 
 Before installing the scripts in a database, a connection to it has to be established. If not, an error will be raised.
 
