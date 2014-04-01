@@ -278,26 +278,38 @@ This allows to DBAs and developers to see and analyze the code before using in t
 There is another logging utility for DB2 that has a different approach. Let's see the similarities and differences between them:
 
 * Programming language:
-  * _log4db2_ is written completely in _PL-SQL_. However, it has a set of plugins (qppenders) that could be in other programming languages but they are not required for the installation.
-  * _DB2LOGGER_ is written in _C_ with external stored procedures.
+  * _log4db2_ is written completely in _PL-SQL_. However, it has a set of plugins (appenders) that could be in other programming languages but they are not required for the installation.
+  * _DB2LOGGER_ is written with external stored procedures in _C_.
 * Performance:
-  * _log4db2_ depends on the interpretation of the _SQL-PL_, because this is not a compiled language. This could lead to poor performance. However, to read the configuration it uses data cached in arrays in order to reduce the IOs.
-  * _DB2LOGGER_ could have much better performance because it is compiled and runs in an independent process.
+  * _log4db2_ depends on the interpretation of the _SQL-PL_, because this is not a compiled language, but an interpreted language with a Virtual Machine behind. This could lead to poor performance. However, many operations use data cached in arrays in order to reduce the IOs.
+  * _DB2LOGGER_ could have much better performance because it is compiled and runs directly in the instance process or in an independent process (fenced).
 * Installation:
   * _log4db2_ is very easy to install because you just have to have the necessary rights on the database to create objects (tablespaces, tables, modules).
-  * _DB2LOGGER_ requires not only rights to create stored procedures in the database, but it is also required to access the _DB2_ binaries in order to install the unfenced routines.
+  * _DB2LOGGER_ requires not only rights to create stored procedures in the database, but it also requires to access the _DB2_ binaries in order to install the fenced or unfenced routines. For this operation, the person that install the utility should have a high knowledge in DB2 routines and compilation in C. The installation process throws many messages, most of them warning and you should know if you can ignore them. A normal DBA could have problems to understand all this process, because the installation process lacks of detailed descriptions.
+* Dependencies:
+  * _log4db2_ just need a DB2 database and a user with the necessary rights to install.
+  * _DB2LOGGER_ needs a Linux/UNIX machine with KSH. It does not work in Windows, and it is attached to KSH for the scripts.
 * Flexibility:
-  * _log4db2_ could be configured via a set of tables, and the configuration takes place automatically.
-  * _DB2LOGGER_ does not have many ways to configure it.
+  * _log4db2_ could be configured via a set of tables, and the configuration takes place automatically.  Many components are highly configurable: appenders (Appenders, conf_appenders with the layout, and references), loggers, quantity of levels and a global configuration.
+  * _DB2LOGGER_ does not have many ways to configure it, just activate or deactivate a logger.
+* Dynamicity
+  * Both utilities has mechanism to update the configuration dynamically.
+  * _log4db2_ update dynamically the logger levels and the global configuration.
+  *  _DB2LOGGER_ changes the logger configuration in shared memory instantly.
 * Usability:
-  * _log4db2_ takes care about how the logs are written in tables or send to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known _'log4j'_ (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility.
-  * In order to use _DB2LOGGER_, you need to think about the file is behind this utility. I mean, you need to open the file, write, and then close the file.
+  * _log4db2_ takes care about how the logs are written in tables or send to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known _'log4j'_ (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility reducing the learning curve.
+  * In order to use _DB2LOGGER_, you need to think about the file behind this utility. I mean, you need to open the file, write, and then close the file.
 * Source code:
   * _log4db2_ source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a forge, where users can get the source code, the releases, check the wiki, create issues, etc.
-  * _DB2LOGGER_ is published in IBM DeveloperWorks and it does not have an open source license. There is not a forge for this code and there are not signals of evolution.
+  * _DB2LOGGER_ is published in IBM DeveloperWorks and it does not have an open source license (IBM holds the rights). There is not a forge for this code and there are not signals of evolution (The last modification was in 2008).
+* Documentation
+  * _log4db2_ has this wiki that continually grows with along the new features and new requirements.
+  * _DB2LOGGER_ has an excellent article in IBM DeveloperWorks that describe everything. In addition, there is an article in the author's blog where more details are described.
 * Administration
-  * _log4db2_ uses tables for its configuration and to write the messages. Thus, you just need to care about the health of the whole database, not the database and the logger utility.
-  * _DB2LOGGER_ uses external files to write its logs. From times to times, you need to check the volume is using this file. Sometimes it could grow very fast and you do not get alerted.
+  * _log4db2_ uses tables for its configuration and to write the messages. Thus, you just need to care about the health of the whole database, not the database AND the logger utility.
+  * _DB2LOGGER_ uses external files to write its logs. From times to times, you need to check the volume is using this file. Sometimes it could grow very fast and you do not get alerted by database alerts.
+
+Additionally, _DB2LOGGER_ shows the time elapsed between two calls to the utility from the same agent. This helps to see the time of each step. In _log4db2_, this feature does not exists, however that calculation could be done by analyzing the output messages.
 
 _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
 
