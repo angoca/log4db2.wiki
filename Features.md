@@ -256,9 +256,14 @@ More information:
 
 * Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
 
-## Commit independent
+## Commit independent - Autonomous transactions
 
 The Units of Work write the log messages independently as the transactions for the application. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` and they will not be part of the rollback. That means that log message are always written, and this feature is quite useful in order to detect problems.
+
+More information>
+
+* https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
 
 ## Open source
 
