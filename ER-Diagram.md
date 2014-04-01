@@ -13,23 +13,23 @@ The utility uses a set of tables to store the messages and the configuration. Th
     | # LEVEL_ID |======- - - <| # LOGGER_ID |  | # LOGGER_ID           |
     | * NAME     |             | * NAME      |  | * LEVEL_ID            |
     +------------+        + - <| o PARENT_ID |  | * HIERARCHY           |
-                          '    | o LEVEL_ID  |  +-----------------------+ 
-                          '    +-------------+              -'-
-                          '     ||    ||  ||                 '
-                          '     ||    ||  ||                 '
-                          +=====++    '   ++======-----------+
-                                      '
-                                     -A-
-                               +-------------------+
-                               | REFERENCE         |
-                               | # LOGGER_ID       |
-                               | # APPENDER_REF_ID |
-                               +-------------------+
-                                     -V-
-                                      '
-                                      '
-                                      ||
-                                      ||
+         ||               '    | o LEVEL_ID  |  +-----------------------+ 
+         ||               '    +-------------+              -'-
+         ||               '     ||    ||  ||                 '
+         ||               '     ||    ||  ||                 '
+         ||               +=====++    '   ++======-----------+
+         ||                           '
+         ||                          -A-
+         '                     +-------------------+
+         '                     | REFERENCE         |
+         '                     | # LOGGER_ID       |
+         '                     | # APPENDER_REF_ID |
+         '                     +-------------------+
+         '                              -V-
+         '                               '
+         +-----------------------+       '
+                                 '       ||
+                                 '       ||
                               +-----------------+
     +---------------+         | CONF_APPENDER   |
     | APPENDER      |         | # REF_ID        |
