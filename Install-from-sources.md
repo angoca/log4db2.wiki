@@ -11,7 +11,7 @@ If you have **Maven**, you can build the project and execute the scripts from th
 
     cd log4db2
     mvn
-    cd target/log4db2
+    cd target/log4db2/log4db2
 
 If you use **Eclipse** or **DataStudio** you can import the sources in an Eclipse project. You have to include the source directory as build path (`src/main/sql-pl`, `src/main/scripts`, `src/test/sql-pl`, `src/test/scripts`) and then go to the build directory.
 
@@ -54,3 +54,19 @@ Make sure to put the dot before the command. This will 'source' the values and u
     .\install.ps1
 
 After the install, all statements should have been successful.
+
+## Run test
+
+Once you have installed the program, you can execute the test to verify the tool. You just need to call the `allTests` (with the corresponding extension for your environment.)
+
+    . ./allTest
+
+Once execute, it will call every single test suite and you can see the output. You have to press enter between calls.
+
+If you want to run one specific test suite, you use the `test` script
+
+    . ./test ${SRC_TEST_CODE_PATH}/TestLogs.sql
+
+## Examples
+
+In a similar way to the tests, you can execute the examples. For more information, please visit the [Running examples](wiki/Examples) section.
