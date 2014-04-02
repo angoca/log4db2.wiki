@@ -3,7 +3,8 @@
 These are the steps to add your own appender into the utility.
 
 1. Create the stored procedure for the appender.
-2.
+2. Integrate the appender in LOG procedure.
+3. Change the configuration to declare the appender and use it.
 
 # Stored Procedure
 
