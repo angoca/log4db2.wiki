@@ -48,7 +48,7 @@ There are 5 by default, but you also could create your own appender.
 * **Pure SQL PL - Tables**: Writes the log messages directly in the `LOG` table. This is a pure _SQL PL_ implementation, and it works perfectly with the DB2 Express-C edition.
 * **db2diag.log**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
 * **UTL_FILE**: The log messages are written in an external file. This uses the built-in functions with the same name. This does not work when using DB2 Express-C edition. **TODO** This feature has not been yet implemented.
-* **DB2 logger**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it. **TODO** This feature has not been yet implemented.
+* **DB2LOGGER**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it.
 * **Java logger**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism. **TODO** This feature has not been yet implemented.
 
 ## CONF_APPENDERS
