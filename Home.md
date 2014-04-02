@@ -31,6 +31,7 @@ Here you can find the documentation of:
   * [Install the utility from the sources](wiki/Install from sources)
 * [Using the utility from another application](wiki/Usage).
   * [Tips & tricks](wiki/Tips)
+  * [Writing appenders](wiki/WrittingAppender)
 * [Configuring the utility](wiki/Configuration).
   * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](wiki/Examples).
