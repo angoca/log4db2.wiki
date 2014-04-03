@@ -39,3 +39,10 @@ When using recursion in stored procedures, it is highly recommended to control t
       BEGIN
        -- Do something
       END;
+
+## Performance
+
+The utility performance can be improve by changing some properties of the DDL. However, these changes has implications and you should understand them.
+
+ * Many routines have comments indicating which part of the code can be commented out. These parts will reduce some operations that normally are not used and by commenting them, it will reduce the CPU processes.
+ * When using LOGS table to write the messages, this table can be configured with NOT LOGGED INITIALLY. However, when you put a table with this feature, the commit could be longer and there are some HARD issues: [InfoCenter](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html).
