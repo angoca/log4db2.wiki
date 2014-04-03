@@ -29,7 +29,7 @@ The utility uses a set of tables to store the messages and the configuration. Th
          '                               '
          +-----------------------+       '
                                  '       ||
-                                 '       ||
+                                 A       ||
                               +-----------------+
     +---------------+         | CONF_APPENDER   |
     | APPENDER      |         | # REF_ID        |
