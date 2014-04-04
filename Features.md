@@ -91,6 +91,15 @@ More information:
 
 * CONF_LOGGERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
 
+## Set of error codes
+
+The utility uses its own set of error codes. They are describe in the section Error codes, and they explain the reason of the errors and what the user can do.
+
+More information:
+
+* [Error codes](Error-codes) Section.
+* Error codes in the code - https://github.com/angoca/log4db2/blob/master/doc/ErrorCodes.txt
+
 ## Plug-ins system to create additional appenders
 
 The utility has a architecture that can be easily extended to write log message in other mechanisms.
@@ -351,6 +360,8 @@ These are the DB2 features used to develop this utility
 * Views.
 * Alias.
 * Comments.
+* Signal.
+* Resignal.
 * db2clp.
 * CLPPlus.
 
