@@ -172,6 +172,14 @@ More information:
 
 * Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql (SQLState 54038)
 
+## All objects types are anchored to a few ones
+
+Stored procedure and functions uses data types that are anchored to tables or some global defined data types. It helps to change the values of those elements, in a way that you just need to replace in one place, and everything will use the new data type.
+ 
+More information:
+
+* Code - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/
+
 ## Installation is done with just the DDL / DML file
 
 In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: http://code.google.com/p/log4db2/downloads/list
@@ -334,6 +342,7 @@ These are the DB2 features used to develop this utility
 * Auto generated columns.
 * Hidden columns.
 * XML columns.
+* Anchor data types.
 * Runstats.
 * TimeTravel (Temporal tables)
 * Bufferpools.
@@ -342,6 +351,8 @@ These are the DB2 features used to develop this utility
 * Views.
 * Alias.
 * Comments.
+* db2clp.
+* CLPPlus.
 
 ***
 
