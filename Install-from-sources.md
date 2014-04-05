@@ -37,8 +37,7 @@ Before installing the scripts in a database, a connection to it has to be establ
 
     cd src/test/scripts
     . ./init-dev
-    cd ../../main/scripts
-    . ./install
+    . ../../main/scripts/install
 
 Make sure to put the dot before the command. This will 'source' the values and use the current connection.
 
@@ -46,15 +45,13 @@ Make sure to put the dot before the command. This will 'source' the values and u
 
     cd src\test\scripts
     init-dev.bat
-    cd ..\..\main\scripts
-    install.bat
+    ..\..\main\scripts\install.bat
 
 ### Windows PowerShell
 
     cd src\test\scripts
     .\init-dev.ps1
-    cd ..\..\main\scripts
-    .\install.ps1
+    ..\..\main\scripts\install.ps1
 
 After the install, all statements should have been successful.
 
@@ -64,6 +61,7 @@ Once you have installed the program, you can execute the test to verify the tool
 
     . ./allTest  -- Linux
     allTest      -- Windows
+    .\allTest    -- Windows PowerShell
 
 Once execute, it will call every single test suite and you can see the output. You have to press enter between calls.
 
@@ -71,6 +69,7 @@ If you want to run one specific test suite, you use the `test` script
 
     . ./test ../sql-pl/TestLogs.sql  -- Linux
     test ..\sql-pl\TestLogs.sql      -- Windows
+    .\test ..\sql-pl\TestLogs.sql    -- Windows PowerShell
 
 ## Examples
 
