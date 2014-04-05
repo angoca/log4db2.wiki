@@ -33,7 +33,7 @@ Here you can find the documentation of:
   * [Tips & tricks](wiki/Tips).
   * [Writing appenders](wiki/WrittingAppender).
 * [Configuring the utility](wiki/Configuration).
-  * [ER diagram] (wiki/ER-Diagram)
+  * [ER diagram] (wiki/ER-Diagram).
 * [Running examples](wiki/Examples).
   * [Hello World example](wiki/HelloWorld).
 * [FAQs and other stuff](wiki/FAQs).
