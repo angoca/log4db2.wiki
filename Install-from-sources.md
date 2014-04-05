@@ -5,7 +5,10 @@ These instructions describe how to install the application from the source code.
 First you have to retrieve the code from GitHub: https://github.com/angoca/log4db2
 
 * Via a Clone in Desktop (zip file download)
-* Via a git clone https://github.com/angoca/log4db2
+* Via a `git clone https://github.com/angoca/log4db2`
+* If you are using an IDE like Eclipse, you can use the Git plugin (egit) and put the previous URL.
+
+Once the sources in the computer, there are many different ways to work with and to build a release.
 
 If you have **Maven**, you can build the project and execute the scripts from there:
 
@@ -13,13 +16,13 @@ If you have **Maven**, you can build the project and execute the scripts from th
     mvn
     cd target/log4db2/log4db2
 
-If you use **Eclipse** or **DataStudio** you can import the sources in an Eclipse project. You have to include the source directory as build path (`src/main/sql-pl`, `src/main/scripts`, `src/test/sql-pl`, `src/test/scripts`) and then go to the build directory.
+If you use **Eclipse** or **DataStudio** you can import the sources in an Eclipse project (Java perspective). You have to include the source directory as build path (`src/main/sql-pl`, `src/main/scripts`, `src/test/sql-pl`, `src/test/scripts`) and then go to the `bin` directory in the shell to execute them.
 
-If you have **M2 (Maven plugin) in Eclipse**, you only need to go to your bin directory.
+If you have **M2 (Maven plugin) in Eclipse**, then configure the project by importing a Maven project. Finally, you only need to go to your bin directory to use the scripts.
 
-If you do not have any of those tools, you have to change to the src/test/scripts directory.
+If you do not have any of those tools, you have to change to the `src/test/scripts` directory.
 
-3 variables need to the specified in order to run the install and test scripts.
+Once you have decided a way to use the sources, 3 variables need to be defined in order to run the install, example and test scripts.
 
 * `SRC_MAIN_CODE_PATH`
 * `SRC_TEST_CODE_PATH`
