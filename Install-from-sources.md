@@ -25,6 +25,7 @@ If you do not have any of those tools, you have to change to the `src/test/scrip
 Once you have decided a way to use the sources, 3 variables need to be defined in order to run the install, example and test scripts.
 
 * `SRC_MAIN_CODE_PATH`
+* `SRC_MAIN_SCRIPT_PATH`
 * `SRC_TEST_CODE_PATH`
 * `SRC_TEST_SCRIPT_PATH`
 
