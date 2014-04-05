@@ -28,15 +28,15 @@ Here you can find the documentation of:
 
 * [Features & characteristics](wiki/Features).
 * [Installing the utility](wiki/Install).
-  * [Install the utility from the sources](wiki/Install from sources)
+  * [Install the utility from the sources](wiki/Install from sources).
 * [Using the utility from another application](wiki/Usage).
-  * [Tips & tricks](wiki/Tips)
-  * [Writing appenders](wiki/WrittingAppender)
+  * [Tips & tricks](wiki/Tips).
+  * [Writing appenders](wiki/WrittingAppender).
 * [Configuring the utility](wiki/Configuration).
   * [ER diagram] (wiki/ER-Diagram)
 * [Running examples](wiki/Examples).
-  * [Hello World example](wiki/HelloWorld)
+  * [Hello World example](wiki/HelloWorld).
 * [FAQs and other stuff](wiki/FAQs).
-  * [History](wiki/History-and-other-stuff)
+  * [History](wiki/History-and-other-stuff).
 * [Error codes](wiki/Error-codes).
 * [Change log](wiki/Change-log).
