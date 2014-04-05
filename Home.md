@@ -37,5 +37,6 @@ Here you can find the documentation of:
 * [Running examples](wiki/Examples).
   * [Hello World example](wiki/HelloWorld)
 * [FAQs and other stuff](wiki/FAQs).
+  * [History](wiki/History-and-other-stuff)
 * [Error codes](wiki/Error-codes).
 * [Change log](wiki/Change-log).
