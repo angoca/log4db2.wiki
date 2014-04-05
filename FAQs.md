@@ -61,6 +61,7 @@ For DB2
 For Oracle
 
 * https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
+* http://sourceforge.net/projects/oraclelog/
 * https://code.google.com/p/log4ora/
 * http://code.google.com/p/log4oracle-plsql/
 * http://log4plsql.sourceforge.net/
