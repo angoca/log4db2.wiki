@@ -28,32 +28,31 @@ Once you have decided a way to use the sources, 3 variables need to be defined i
 * `SRC_TEST_CODE_PATH`
 * `SRC_TEST_SCRIPT_PATH`
 
-These variables are initialized via the `init-dev` script. However, they are set based on the `LOG4DB2_PATH` variable. If the directory is not standard, you just need to set this value, and the other variables will be set correctly.
-
-    export LOG4DB2_PATH=/home/db2inst1/log4db2/src/main
-    set LOG4DB2_PATH="C:\log4db2\src\main"
-    ${LOG4DB2_PATH}="C:\Users\angoca\Documents\GitHub\log4db2\
+These variables are initialized via the `init-dev` script. However, they are always set based on the `LOG4DB2_PATH` variable according to the current position, thus you have to change the current directory where the tests scripts are located.
 
 Before installing the scripts in a database, a connection to it has to be established. If not, an error will be raised.
 
 ### Linux/UNIX/Mac OS:
 
-    cd src/main/scripts
+    cd src/test/scripts
     . ./init-dev
+    cd ../../main/scripts
     . ./install
 
 Make sure to put the dot before the command. This will 'source' the values and use the current connection.
 
 ### Windows (CMD.exe - db2clp):
 
-    cd src\main\scripts
+    cd src\test\scripts
     init-dev.bat
+    cd ..\..\main\scripts
     install.bat
 
 ### Windows PowerShell
 
-    cd src\main\scripts
+    cd src\test\scripts
     .\init-dev.ps1
+    cd ..\..\main\scripts
     .\install.ps1
 
 After the install, all statements should have been successful.
@@ -62,13 +61,15 @@ After the install, all statements should have been successful.
 
 Once you have installed the program, you can execute the test to verify the tool. You just need to call the `allTests` (with the corresponding extension for your environment.)
 
-    . ./allTest
+    . ./allTest  -- Linux
+    allTest      -- Windows
 
 Once execute, it will call every single test suite and you can see the output. You have to press enter between calls.
 
 If you want to run one specific test suite, you use the `test` script
 
-    . ./test ${SRC_TEST_CODE_PATH}/TestLogs.sql
+    . ./test ../sql-pl/TestLogs.sql  -- Linux
+    test ..\sql-pl\TestLogs.sql      -- Windows
 
 ## Examples
 
