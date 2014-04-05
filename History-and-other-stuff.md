@@ -1,0 +1,30 @@
+# History
+
+I am Andres Gomez Casanova (AngocA) and I designed and develop this utility. I had the idea some time ago, when I was with a client that was developing stored procedures, but he had problems on the business logic, and it was a very hard task to find the problem.
+
+To get with the problem, I created a table, and I inserted some messages on that table from the stored procedure. When the stored Procedure was called, I was able to see the progress in another terminal by performing a query with UR. It was the solution and I could helped to find the problem.
+
+On the other hand, I love Java, and I have been developing on it for a long time. I like to check the new features, and to know the more important frameworks. One of them is the well-known log4j and its successor logback/slf4j, which are very simple and very powerful.
+
+With these two things in mind, I said that there should be a logging utility for db2, because I cannot the first person with that problem. I did a research to see what exist, and I found that there are many frameworks for Oracle, and one for DB2. I took a look at that for DB2, and I saw that it was not what I was exactly looking for. So, I take the decision to create my own framework, by porting log4j to DB2 by writing it on SQL PL routines and tables.
+
+First I published an article in my blog, because I did not have too much time to develop it. Some months after, I had the same problem of hunting an error in a stored procedure, and then, I decided to start to code. This has been a long and dedicated adventure, but I have written a nice tool and at the same time I have learnt a lot at the same time.
+
+Because I am convinced that this problem has arrived to other persons, I want to share it with all of you, and that's is why the project is Open Source. You are invited to use it, and give me some feedback about it, or improve it by adding new features.
+
+# The name
+
+This is a difficult part, because this is the way the people will identify the project. I always say that the name of a project is like the name of a son, you have to be comfortable with it. Thus, I take the decision to call him like the other projects ported from log4j: log4db2.
+
+The description is also difficult, because in DB2, the word logging has a specific meaning about transaction logging. If it is not that word, it also has the meaning about the messages in the db2diag file. But, like the similar tools for other databases they call them like logging utility (Wikipedia calls log4j like that.) However it could be called like:
+
+ * log4db2: a logging framework written in SQL-PL for DB2 LUW.
+ * log4db2: a logging library written in SQL-PL for DB2 LUW.
+ * log4db2: a logging utility written in SQL-PL for DB2 LUW.
+ * log4db2: a logging engine written in SQL-PL for DB2 LUW.
+ * log4db2: a logging facility written in SQL-PL for DB2 LUW.
+ * log4db2: a logging system written in SQL-PL for DB2 LUW.
+ * log4db2: a logging software written in SQL-PL for DB2 LUW.
+ * log4db2: a logging tool written in SQL-PL for DB2 LUW.
+
+What do you prefer?
