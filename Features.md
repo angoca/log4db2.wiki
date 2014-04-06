@@ -111,6 +111,7 @@ More information:
 * APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
 * Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
 * LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* [Writing appenders](WrittingAppender).
 
 ## Completely configurable from the database
 
@@ -219,9 +220,20 @@ More information:
 
 ## Optional administration scripts
 
-There are some script to administer the utility, and they are installed by default, however they could be not installed, and the rest (the core) of the utility works perfectly without them
+There are some script to administer the utility, and they are installed by default. However they could be not installed, and the rest (the core) of the utility works perfectly without them
+
+More information:
 
 * Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
+
+## Very well documented code
+
+The code is completely documented. Each routine (Stored procedure and function) describe the purpose and their parameters. The objects are described complete including comments for each element.
+
+More information:
+
+* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl
+* Ohloh analyzes - https://www.ohloh.net/p/log4db2
 
 ## Unit tests TDD focus
 
@@ -277,9 +289,9 @@ More information:
 
 The Units of Work write the log messages independently as the transactions for the application. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` and they will not be part of the rollback. That means that log message are always written, and this feature is quite useful in order to detect problems.
 
-More information>
+More information:
 
-* https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
+* Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
 * Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
 
 ## Open source
@@ -287,6 +299,11 @@ More information>
 The sources are open for the community, everyone can see the code, but also modify it, improved it, changed it or redistribute id. The code is licensed under BSD license, and the documentation (this documentation) is licensed under FreeBSD Documentation license.
 
 This allows to DBAs and developers to see and analyze the code before using in their environments (prod.) They can modify it for their owns requirements and share the modifications with the community.
+
+More information:
+
+* Code lincese - https://github.com/angoca/log4db2/blob/master/COPYING.txt
+* Documentation lincese - https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt
 
 ***
 
