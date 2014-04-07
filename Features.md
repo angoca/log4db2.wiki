@@ -239,6 +239,8 @@ More information:
 
 Most parts of the code have been developed following an TDD (Test Driven Development) approach. This means that each new feature comes with a set of unit test to validate its behaviour. This has allowed to test the code, find problems in development phase and have an utility more stable. The tests has the structure of a jUnit suite, however using internal mechanisms.
 
+Currently, the utility has more than 300 tests for different parts of the code.
+
 More information:
 
 * Installation scripts - https://github.com/angoca/log4db2/tree/master/src/test/sql-pl
