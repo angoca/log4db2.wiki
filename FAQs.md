@@ -1,3 +1,23 @@
+## Why do not use `DBMS_OUTPUT` ##
+
+* Context:
+ * The routines exist with output messages.
+
+* Question:
+ * Why do I need _log4db2_ instead of continue using `DBMS_OUTPUT`?
+
+* Answer:
+ * When you use `DBMS_OUTPUT` you are only writing the message to the system output.
+ * With `DBMS_OUTPUT`, you do not have control when the messages are going to be written in Sysout.
+ * With `DBMS_OUTPUT`, you do not have other options to write message (persistence, for example).
+ * When using `DBMS_OUTPUT`, the configuration does not have a very low granularity, you just active all output, or nothing.
+ * When using `DBMS_OUTPUT` you depend on a non-Express-C edition.
+ * You need an interactive session to use `DBMS_OUTPUT`. With _log4db2_, you can use from any type of client.
+ * `DBMS_OUTPUT` could contaminate real important Sysout messages.
+ * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress.
+
+This is a good article about what a logging framework should be (focused for Oracle): http://radiofreetooting.blogspot.fr/2005/06/oracle-logging-in-plsql.html
+
 ## Uninstall the utility ##
 
 * Context:
@@ -29,7 +49,7 @@ The same occurs when doing a restore+rollforward, the table will not be accessib
 
 For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html
 
-## Hide _log4db2_ calls for installing but still working.
+## Hide _log4db2_ calls for installing but still working. ##
 
 * Context:
  * You have a set of routines and you want to include log some messages.
@@ -43,7 +63,7 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
 
 The overhead in production (when installing) is just to check a global variable.
 
-## Time travel
+## Time travel ##
 
 * Context:
  * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
@@ -62,11 +82,11 @@ In addition, the data written by Time Travel - System Time persists on "importan
 
 The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, thus it is better that this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
 
-## Performance - Deterministic
+## Performance - Deterministic ##
 
 You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
 
-## Similar projects
+# Similar projects #
 
 For DB2
 
