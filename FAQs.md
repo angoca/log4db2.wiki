@@ -29,6 +29,20 @@ The same occurs when doing a restore+rollforward, the table will not be accessib
 
 For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html
 
+## Hide _log4db2_ calls for installing but still working.
+
+* Context:
+ * You have a set of routines and you want to include log some messages.
+ * When installing, your routines cannot increases the dependencies to other frameworks.
+
+* Question:
+ * Can I use _log4db2_ without including this as a dependency?
+
+* Answer:
+ * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically. For example, you can create a global variable in your set of routines that indicates if the logger system is used. In production is FALSE, in development is TRUE. Once the routine passed the TRUE, it will call dynamically _log4db2_ and this will register the messages according your configuration.
+
+The overhead in production (when installing) is just to check a global variable.
+
 ## Time travel
 
 * Context:
