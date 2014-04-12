@@ -71,6 +71,21 @@ If you want to run one specific test suite, you use the `test` script
     test ..\sql-pl\TestLogs.sql      -- Windows
     .\test ..\sql-pl\TestLogs.sql    -- Windows PowerShell
 
+### No pauses between tests
+
+There is the `-np` option that omits the pauses between each set of tests. This option also gives a summary of the execution time. Here some results from different environments:
+
+    14-16 seconds  DB2 10.1 FP 0  Express-c         MacOSX Mavericks 64 bits
+                   MacBook Pro i7 Quad Prod  16 GB SSD disk
+    26 seconds     DB2 10.1 FP 2  Express-c         Ubuntu Precise 12.04 64 bits
+                   Virtual 1 CPU             4 GB hosted on previous MAC
+    29 seconds     DB2 10.1 FP 2  Enterprise trial  Suse Enterprise 11 64 bits
+                   Virtual 1 CPU             4 GB hosted on previous MAC 
+    45-59 seconds  DB2 9.7        Workgroup         Ubuntu Precise 12.04 64 bits
+                   Virtual 2 CPU Xeon        7.5 GB hosted on Amazon AWS m1.large 
+    2m10 seconds   DB2 10.5       Express-c         Windows 7
+                   AcerOne C-50 1.00 GHz     2 GB
+
 ## Examples
 
 In a similar way to the tests, you can execute the examples. For more information, please visit the [Running examples](wiki/Examples) section.
