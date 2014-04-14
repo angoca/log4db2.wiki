@@ -174,9 +174,11 @@ More information:
 
 ## Maximum 3 levels of cascade calls
 
-The utility uses a maximum of 3 cascade levels, which does not impact the quantity of nested calls. Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).) Because of this, the usage of 3 nested calls is not that much.
+The `LOG` and `GET_LOGGER` procedures use a maximum of 3 cascade levels, which does not impact the quantity of nested calls. Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).) Because of this, the usage of 3 nested calls is not that much.
 
 If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
+
+However, the other features, like changing the level of a big hierarchy could imply a recursion and arrive to  more than 64 nesting calls. For this reason, it is recommended to use a very big hierarchy; with more than 20 levels, the hierarchy starts to become difficult to understand.
 
 More information:
 
