@@ -289,7 +289,7 @@ More information:
 
 ## Commit independent - Autonomous transactions
 
-The Units of Work write the log messages independently as the transactions for the application. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` and they will not be part of the rollback. That means that log message are always written, and this feature is quite useful in order to detect problems.
+The _Units of Work_ write log messages independently from the transactions for the application when using _TABLES_ appender. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` table and they will not be part of the undo process. That means that log message are always written, and this feature is quite useful in order to detect problems.
 
 More information:
 
