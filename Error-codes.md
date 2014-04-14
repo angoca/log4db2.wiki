@@ -158,7 +158,7 @@ For example:
 
 ---
 
-**Messages in the LOGS table**
+##Messages in the LOGS table##
 
 Some error conditions are reported in the `LOGS` table. They describe the internal behavior of the utility.
 
