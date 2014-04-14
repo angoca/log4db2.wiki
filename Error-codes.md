@@ -1,5 +1,9 @@
 These are the possible error codes raised by log4db2
 
+## Errors while using the utility ##
+
+The following errors appear when calling the utility.
+
 **Conventions**
 
 ### ERROR CODE ###
@@ -151,6 +155,19 @@ For example:
 
     ACTIVATE_CACHE -> internalCache = true
     DEACTIVATE_CACHE -> internalCache = false
+
+---
+
+**Messages in the LOGS table**
+
+Some error conditions are reported in the `LOGS` table. They describe the internal behavior of the utility.
+
+* A manual CONF_LOGGERS_EFFECTIVE update should be realized.
+  * The `defaultRootLevelId` configuration value has been changed. `ROOT` logger and eventually other loggers do not have a defined level, and they have to be changed with the new configuration value. This cannot be automatically done (there is a trigger issue), and the user needs to update the `ROOT` logger in order to update theses values.
+
+    UPDATE LOGDATA.CONF_LOGGERS
+      SET LEVEL_ID = 0
+      WHERE LOGGER_ID = 0;
 
 ***
 
