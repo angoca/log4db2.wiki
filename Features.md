@@ -291,10 +291,13 @@ More information:
 
 The _Units of Work_ write log messages independently from the transactions for the application when using _TABLES_ appender. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` table and they will not be part of the undo process. That means that log message are always written, and this feature is quite useful in order to detect problems.
 
+This feature is activated by default, but the `autonomousLogging` configuration parameter allows to deactivate it.
+
 More information:
 
-* Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
+* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
 * Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
 
 ## Open source
 
