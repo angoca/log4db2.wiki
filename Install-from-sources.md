@@ -2,7 +2,7 @@ The code is distributed according to the Maven's Standard Directory Layout. This
 
 These instructions describe how to install the application from the source code.
 
-First you have to retrieve the code from GitHub: https://github.com/angoca/log4db2
+First you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  https://github.com/angoca/log4db2/archive/master.zip
 
 * Via a Clone in Desktop (zip file download)
 * Via a `git clone https://github.com/angoca/log4db2`
@@ -88,4 +88,4 @@ There is the `-np` option that omits the pauses between each set of tests. This 
 
 ## Examples
 
-In a similar way to the tests, you can execute the examples. For more information, please visit the [Running examples](wiki/Examples) section.
+In a similar way to the tests, you can execute the examples. For more information, please visit the [Running examples](Examples) section.
