@@ -27,7 +27,7 @@ FATAL        | Proc | Macro to log messages in 'FATAL'-1 level.
 **GET_LOGGER**| Proc | Registers the name of a logger and returns the ID for that logger.
 GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
 INFO         | Proc | Macro to log messages in 'INFO'-4 level.
-LOG          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
+**LOG**          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
 LOG          | Tabl | This table contains the log messages. This table is in the `LOGDATA` schema, but it has a public alias that allows to access the table without the schema.
 WARN         | Proc | Macro to log messages in 'WARN'-3 level.
 
