@@ -8,7 +8,7 @@ On the other hand, I love Java, and I have been developing on it for a long time
 
 With these two things in mind, I said that there should be a logging utility for db2, because I cannot the first person with that problem. I did a research to see what exist, and I found that there are many frameworks for Oracle, and one for DB2. I took a look at that for DB2, and I saw that it was not what I was exactly looking for. So, I take the decision to create my own framework, by porting log4j to DB2 by writing it on SQL PL routines and tables.
 
-First I published an article in my blog, because I did not have too much time to develop it. Some months after, I had the same problem of hunting an error in a stored procedure, and then, I decided to start to code. This has been a long and dedicated adventure, but I have written a nice tool and at the same time I have learnt a lot at the same time.
+First I published [an article in my blog](http://angocadb2.blogspot.fr/2012/06/log4db2-logging-in-sql-pl-db2.html), because I did not have too much time to develop it. Some months after, I had the same problem of hunting an error in a stored procedure, and then, I decided to start to code. This has been a long and dedicated adventure, but I have written a nice tool and at the same time I have learnt a lot at the same time.
 
 Because I am convinced that this problem has arrived to other persons, I want to share it with all of you, and that's is why the project is Open Source. You are invited to use it, and give me some feedback about it, or improve it by adding new features.
 
