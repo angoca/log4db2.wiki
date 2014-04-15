@@ -70,6 +70,8 @@ Associate a logger with your appender:
     INSERT INTO REFERENCES (LOGGER_ID, APPENDER_REF_ID)
       VALUES (0, 2);
 
+# Using new appender
+
 Now you are ready to use your appender!
 
     CALL LOG_MY_APPENDER(0, -1, 'Message test 1', NULL);
