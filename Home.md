@@ -38,5 +38,5 @@ Here you can find the documentation of:
   * [Hello World example](wiki/HelloWorld).
 * [FAQs and other stuff](wiki/FAQs).
   * [History](wiki/History-and-other-stuff).
-* [Error codes](wiki/Error-codes).
+* [Error codes and messages](wiki/Error-codes).
 * [Change log](wiki/Change-log).
