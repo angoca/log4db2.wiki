@@ -2,7 +2,7 @@ This page explains how to retrieve the necessary files to install the utility in
 
 ## Retrieve installation files (release)
 
-First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, not the examples.
+First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, nor the examples.
 
 The releases are published at: https://sourceforge.net/projects/log4db2/files/
 
@@ -14,9 +14,11 @@ The package contains the following files and directories:
 * COPYING.txt - Licenses.
 * _files_.bat - Set of files for the Windows OS family terminal (CMD.exe).
 * _files_.ps1 - Set of files for the PowerShell in Windows OS.
+* _files_.sql - Set of files for CLPPlus.
 * _files_ - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
 * doc - A directory with documentation about the utility.
 * sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
+* xml - A directory where the XML schemas and XML documents for the appenders are stored.
 
 The Windows files have the same names of the UNIX files; the only difference is that Windows files have extensions.
 
@@ -26,11 +28,11 @@ Before beginning with the installation, you need to establish a connection to th
 
 In order to run the installation, it is necessary to indicate where the installation code is (sources.) For this, there is a variable that is necessary to set:
 
- * SRC_MAIN_CODE_PATH
+ * `SRC_MAIN_CODE_PATH`
 
 To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
 
-In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older.
+In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older. More about this later.
 
 ### UNIX like
 
@@ -76,7 +78,9 @@ You do not need to use scripts, you just need to execute the SQL files directly.
 
 After the execution of install scripts, all statements should have been successful.
 
-You can also [install the utility from the sources](Install from sources), not from a release.
+---
+
+You can also [install the utility from the sources](Install from sources), not from a release. This will allow to execute the tests, the example, or use an older or newer version.
 
 The optional parameters are:
 
@@ -84,23 +88,23 @@ The optional parameters are:
 * `-v10.1` to install a version with the functionality for version 10.1 or more recent version. This is the default behavior (for the moment).
 * `t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version.
 
-The possible command lines are:
+The possible command lines are (Not valid for CLPPlus scripts):
 
     install                # Normal execution
     install -v10.1         # Normal execution
     install.bat -v10.1 t   # Temporal capabilities (in Windows)
-    install -v9.7           # v10.1 feature disabled
+    install -v9.7          # v10.1 feature disabled
     install.ps1 t          # Temporal capabilities (in Windows PowerShell)
 
 ## Reinstalling
 
-If you want to reinstall the utility, you use the 'reinstall' command ('reinstall.bat' or 'reinstall') with the same parameters.
+If you want to reinstall the utility, you use the `reinstall` command (`reinstall.bat`, `reinstall.ps1` or `reinstall`) with the same parameters for the installation.
 
 This could be useful if your configuration tables have been drastically changed, and you are not sure if everything is working fine.
 
 Each release of this utility will have its own schema, this allows to have multiple version of this utility in a single database. This will ease the migration process of the other stored procedures or functions, because they do not have to be modified in order to be adapted to a more recent version.
 
-Once you are sure a given version of this utility is not longer used in your database, it could uninstall it.
+Once you are sure a given version of this utility is not longer used in your database, you could uninstall it.
 
 ## Uninstalling
 
