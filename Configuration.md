@@ -43,23 +43,39 @@ Indicates which loggers are active to write the messages (to log) with which app
 In this table, the different types of appenders are defined. Each appender writes the events in different
 kind of mechanisms, and each one could have multiple configurations.
 
-There are 5 by default, but you also could create your own appender.
+There are 2 built-in appenders, 2 more dynamic appenders, and you could also create your own appender.
 
-* **Pure SQL PL - Tables**: Writes the log messages directly in the `LOG` table. This is a pure _SQL PL_ implementation, and it works perfectly with the DB2 Express-C edition.
-* **db2diag.log**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
-* **UTL_FILE**: The log messages are written in an external file. This uses the built-in functions with the same name. This does not work when using DB2 Express-C edition. **TODO** This feature has not been yet implemented.
-* **DB2LOGGER**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it.
-* **Java logger**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism. **TODO** This feature has not been yet implemented.
+### Built-In appenders
+
+* **NULL**: Just drops the messages. Good for tests.
+* **TABLES**: Writes the log messages directly in the `LOGS` table. This is a pure _SQL PL_ implementation, and it works perfectly with the DB2 Express-C edition.
+
+### Dynamic appenders
+
+* **UTL_FILE**: The log messages are written in an external file. This uses the built-in modules with the same name. This could [not work when using DB2 Express-C edition](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0053670.html).
+
+### Dynamic appender in the future
+
+* **DB2LOGGER**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it. **TODO** This feature has not been tested.
+* **DB2DIAG**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
+* **JAVA_LOGGER**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism. **TODO** This feature has not been yet implemented.
+* **SMTP**: TODO
+* **TEMPORAL_TABLE**: TODO
 
 ## CONF_APPENDERS
 
 Specific configuration for the appenders (instances of the appenders.) For each appender there could be different types of configuration (each instance of the same appender has different configuration.) Each appender instance needs the ID of the related appender, the specific configuration (depending on the appender it could be null), and the message layout.
 
-* Pure SQL PL - Tables: This appender does not have any configuration. The field is `NULL`.
-* db2diag.log: The configuration field must point to the name of the external stored procedure (with the schema) to call to invoke the C routine that writes in the `db2diag.log`.
-* UTL_FILE: The configuration field indicates the name of the file where the logs are to be written.
-* DB2 logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger. TODO There are two methods in _DB2LOGGER_, which one will be called.
-* Java logger: The configuration field indicates the name of the external stored procedure (with the schema) to call. The Java stored procedure has to deal with the message (write it to a file, send in a socket, etc.)
+* Null: This appender does not have any configuration. The field is `NULL`.
+* Tables: This appender does not have any configuration. The field is `NULL`. This could be executed as an autonomous transaction or not. To define this behavior use the `autonomous` value in the `CONFIGURATION` table.
+* UTL_FILE: The configuration field indicates the name of the file where the logs are to be written. The configuration should follow the XML Schema indicating the directory and the file.
+
+* DB2logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger. **TODO** There are two methods in _DB2LOGGER_, which one will be called.
+* db2diag.log: **TODO**
+* JavaLogger: The configuration field indicates the name of the external stored procedure (with the schema) to call. The Java stored procedure has to deal with the message (write it to a file, send in a socket, etc.) **TODO**
+* **Mail**: TODO
+* **TemporalTable**: TODO
+
 
 ### Layout
 
@@ -79,9 +95,9 @@ L               | Inserts the nesting level.
 N               | Inserts the application name.
 S               | Inserts the session authorization.
 
-The default layout for the 'Pure SQL-PL - Tables' appender, called 'DB2 tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name (it should be routine's name in the logger hierarchy), and finally the message.
+The default layout for the 'Tables' appender, called 'Tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name (it should be routine's name in the logger hierarchy), and finally the message.
 
-## Historical tables
+## Historical tables **TODO**
 
 They store the previous values after a modification. This set of tables allows to have a trace of the changes in the configuration. This is available since version _DB2 10.1_. In these tables there is nothing to configure.
 
