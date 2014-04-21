@@ -1,11 +1,12 @@
 ##Version 1 - Beta##
 
 * The internal `CONF_LOGGER` representation has been changed. Currently, there is not a synchronization via triggers between this table and `CONF_LOGGERS_EFFECTIVE`. Effective table is now dependent on `CONF_LOGGERS`. All loggers are registered in `CONF_LOGGERS`, and there is not necessity to insert in both tables to change the configuration, just update the logger in the ConfLoggers table. With the previous modification, the ER diagram has been also changed; `CONF_LOGGER_EFFECTIVE` has different relationships.
-* Configuration cache was reviewed. Also, Levels, ConfAppenders, References and ConfLoggers are in cache, and they have been included in a set of tests.
+* Configuration cache was reviewed. Also, Levels and ConfLoggers are in cache, and they have been included in a set of tests.
+* New appenders could be configured in the utility without modifying the code. They are called dynamically. There are also static appenders that are installed by default (Tables, null).
 * A specific configuration of an appender is associated with level. This allows to send only a set of messages to a given appender, instead of registering all messages in all appenders. This is another restriction in addition to the logger level, and this increase the granularity of the configuration. For example, you can configure to write any kind of logs to the LOGS table, but send by mail (This appender still does not exist) just lower messages (for example, Fatal and Error). This change has implied the change of the ER diagram.
 * The configuration for the appender is with an XML, and it is stored _inline_ to reduce the IO. An XML schema has been created to include this feature, it is registered in the database and it has been published in the Web site of this project.
 * New appenders were added: NullAppender that just drops-off the message; UTL_FILE_appender that writes the messages in a file via the UTL_FILE module.
-* The two most important procedures, `LOG` and `GET_LOGGER`, check the input values. If the given parameters are wrong, the procedures do not throw error but instead, they adapt them to perform the task. This reduced the risk of throwing unnecessary errors and stopping the execution of the tasks.
+* The two most important procedures, `LOG` and `GET_LOGGER`, check the input values. If the given parameters are wrong, the procedures do not throw errors but instead, they ignore the parameters to perform the tasks. This reduced the risk of throwing unnecessary errors and stopping the routine execution.
 * Queries have been tuned with the clauses: Optimized for, Fetch first N rows only and Isolation (With XX).
 * New procedure `NEXT_LOGS` allows to see the more recent logs since the last call. This helps to see only the most recent message, and the procedure call could be included inside a `for` and a `sleep` in the shell to have a similar function to `tail -f`.
 * Runstat is executed on all tables as part of the installation process.
@@ -32,6 +33,7 @@
 * All error messages try to have less that 70 characters, or at least part of the reasons are explained in this part. This helps to identify the error when wrapped in another error. Normally, the messages are truncated and that make difficult to identify the problem.
 * Also, the triggers' name have been reduced to clearly identify which trigger generate the signals.
 * The installation scripts have the same structure for the following shells: Linux (shell), Windows CMD and Windows PowerShell. Linux scripts do not depend on bash; they are independent and they could also work on KSH. In PowerShell, the scripts show the command to load the DB2 profile.
+* Uninstall scripts were improved to deal with different problems.
 * Comments to improve performance have been written: `LOGS` table with Not Logger Initially; Create Array from select via `ARRAY_AGG`. These features are not used for compatibility or other kind of collateral issues.
 * The `README.txt` file explains the files and directories included in the release.
 * As part of the documentation, routines and triggers indicate with which suite of tests are tested. This helps to have an idea what is being tested.
@@ -39,6 +41,9 @@
 * Developers have instructions of how to install the utility from the sources. The documentation is in the Wiki.
 * A new set of tests has been created for `GetLoggerName`.
 * The `GET_LOGGER` procedure has now a limit of levels for the hierarchy. This prevents error of cascade nesting.
+* The documentation was improved, and many more sections in the Wiki were created. Each of the extra appenders have a guide of how to install them.
+* Most of the objects have associated comments in order to understand their usage.
+* Unnecessary configuration parameters were deleted.
 
 ##Version 1 - Alpha##
 
