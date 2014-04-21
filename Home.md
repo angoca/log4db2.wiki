@@ -44,3 +44,4 @@ Here you can find the documentation of:
   * [History](wiki/History-and-other-stuff).
 * [Error codes and messages](wiki/Error-codes).
 * [Change log](wiki/Change-log).
+* [Maven site](https://angoca.github.io/log4db2/mvnsite)
