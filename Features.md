@@ -378,6 +378,7 @@ These are the DB2 features used to develop this utility
 
 * Schemas.
 * Modules.
+* Built-in modules.
 * Stored procedures.
 * External stored procedures.
 * Internal stored procedures.
@@ -394,8 +395,10 @@ These are the DB2 features used to develop this utility
 * Anchor data types.
 * Runstats.
 * TimeTravel (Temporal tables)
+* Created global temporary tables.
 * Bufferpools.
 * Tablespaces (automatic storage)
+* User temporary tablespaces.
 * Different page sizes.
 * Views.
 * Alias.
