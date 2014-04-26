@@ -1,3 +1,8 @@
+##Version 1 - Release Candidate##
+
+* License and links are shown in the installation process.
+* CGTT appender is a new feature that writes messages to a Created Global Temporary Table. The default configuration is completely functional, but it can be customized by modifying the script.
+
 ##Version 1 - Beta##
 
 * The internal `CONF_LOGGER` representation has been changed. Currently, there is not a synchronization via triggers between this table and `CONF_LOGGERS_EFFECTIVE`. Effective table is now dependent on `CONF_LOGGERS`. All loggers are registered in `CONF_LOGGERS`, and there is not necessity to insert in both tables to change the configuration, just update the logger in the ConfLoggers table. With the previous modification, the ER diagram has been also changed; `CONF_LOGGER_EFFECTIVE` has different relationships.
