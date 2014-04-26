@@ -69,9 +69,38 @@ More information:
 
 * APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
 
+## Plug-ins system to create additional appenders
+
+The utility has a architecture that can be easily extended to write log message in other mechanisms.
+
+The utility already comes with several options to write via Java, or another logging utility already existent.
+
+More information:
+
+* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
+* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* [Writing appenders](WrittingAppender).
+
+## Appender to write to file
+
+There is an appender that allows to write messages to a file. The path and filename can be customized by the user.
+
+More information:
+
+* File Appender - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_UTL_FILE_Create.sql
+
+## Appender to write to created global temporary table (CGTT)
+
+There is an appender that allows to write messages to a created global temporary table. This reduces the logging, however the messages are not persistent, nor accessible from other connexions.
+
+More information:
+
+* CGTT Appender - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_CGTT_Create.sql
+
 ## Message pattern layout is configurable
 
-The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility.
+The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility. Not all appenders use pattern layout, because they write the messages and their information in other format.
 
 More information:
 
@@ -99,19 +128,6 @@ More information:
 
 * [Error codes](Error-codes) Section.
 * Error codes in the code - https://github.com/angoca/log4db2/blob/master/doc/ErrorCodes.txt
-
-## Plug-ins system to create additional appenders
-
-The utility has a architecture that can be easily extended to write log message in other mechanisms.
-
-The utility already comes with several options to write via Java, or another logging utility already existent.
-
-More information:
-
-* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
-* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
-* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
-* [Writing appenders](WrittingAppender).
 
 ## Completely configurable from the database
 
