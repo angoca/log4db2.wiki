@@ -1,0 +1,1 @@
+**This documentation is licensed under the terms of the FreeBSD Documentation License.**
