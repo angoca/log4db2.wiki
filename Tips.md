@@ -46,3 +46,11 @@ The utility performance can be improve by changing some properties of the DDL. H
 
  * Many routines have comments indicating which part of the code can be commented out. These parts will reduce some operations that normally are not used and by commenting them, it will reduce the CPU processes.
  * When using LOGS table to write the messages, this table can be configured with NOT LOGGED INITIALLY. However, when you put a table with this feature, the commit could be longer and there are some HARD issues: [InfoCenter](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html).
+
+## Remove _log4db2_ without modifying the code
+
+You could probably need to not use _log4db2_ but it could also be already used in your code, and this change hardly impacts your development.  Here, there are three ways to not use _log4db2_:
+
+ * Change the configuration to not use any logger. You can do that by removing any row in the `REFERENCES` table; or you can change the level for any logger in the `CONF_LOGGERS` table to 0. In this way, you configure the utility to do nothing, however it is still installed, and your code stays the same.
+ * Uninstall the current _log4db2_ and replace it with the _fake_ install that is part of the sources, in the examples directory, `disable`. It has the scripts to install _log4db2_ with all public headers but there is no logic behind that, just empty routines. This method removes completely _log4db2_ and replaces it with a mock layer, and your code stays the same.
+ * Modify your own code, replacing any single call to _log4db2_. The is the most expensive, with many side effects. If your code has many components, and many calls to _log4db2_, this could imply a laborious work. Instead, it reduces completely any overhead and extra code for logging. 
