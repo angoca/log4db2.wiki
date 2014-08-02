@@ -95,6 +95,10 @@ The possible command lines are (Not valid for CLPPlus scripts):
     install.bat -v10.1 t   # Temporal capabilities (in Windows)
     install -v9.7          # v10.1 feature disabled
     install.ps1 t          # Temporal capabilities (in Windows PowerShell)
+    install.ps1 '-v10.1'   # Normal execution (in Windows PowerShell)
+    install.ps1 "-v9.7"    # v10.1 feature disabled (in Windows PowerShell)
+
+NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded with single or double quotes.
 
 ## Reinstalling
 
