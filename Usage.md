@@ -273,17 +273,3 @@ If you want to modify a given logger and all its descendants, then use the follo
 Where X is the logger ID and Y is the level ID.
 
 (*) Cache operations will be removed. This will be the default option.
-
-***
-
-# [Wiki](home)
-
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
