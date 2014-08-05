@@ -105,16 +105,3 @@ They store the previous values after a modification. This set of tables allows t
 * `CONF_APPENDER_HIST`
 * `CONF_LOGGER_HIST`
 * `LOG_HIST`
-
-***
-# [Wiki](home)
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* Configuring the utility
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
