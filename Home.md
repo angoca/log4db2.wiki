@@ -24,24 +24,4 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
 
 **This documentation is licensed under the terms of the FreeBSD Documentation License.**
 
-***
-
-## Wiki structure
-
-Here you can find the documentation of:
-
-* [Features & characteristics](wiki/Features).
-* [Installing the utility](wiki/Install).
-  * [Install the utility from the sources](wiki/Install from sources).
-* [Using the utility from another application](wiki/Usage).
-  * [Tips & tricks](wiki/Tips).
-  * [Writing appenders](wiki/Writting-an-Appender).
-* [Configuring the utility](wiki/Configuration).
-  * [ER diagram] (wiki/ER-Diagram).
-* [Running examples](wiki/Examples).
-  * [Hello World example](wiki/HelloWorld).
-* [FAQs and other stuff](wiki/FAQs).
-  * [History](wiki/History-and-other-stuff).
-* [Error codes and messages](wiki/Error-codes).
-* [Change log](wiki/Change-log).
 * [Maven site](https://angoca.github.io/log4db2/mvnsite).
