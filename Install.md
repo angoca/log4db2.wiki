@@ -113,18 +113,3 @@ Once you are sure a given version of this utility is not longer used in your dat
 ## Uninstalling
 
 If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
-
-***
-
-# [Wiki](home)
-
-* [Features & characteristics](Features).
-* Installing the utility.
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
