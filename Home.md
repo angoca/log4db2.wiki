@@ -22,6 +22,4 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
 
 ***
 
-**This documentation is licensed under the terms of the FreeBSD Documentation License.**
-
 * [Maven site](https://angoca.github.io/log4db2/mvnsite).
