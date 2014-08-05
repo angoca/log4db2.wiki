@@ -112,17 +112,3 @@ Generic database
 
 * http://log4sql.sourceforge.net/
 * http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables
-
-***
-
-## [Wiki](home)
-
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
