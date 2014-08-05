@@ -407,17 +407,4 @@ These are the DB2 features used to develop this utility
 * Resignal.
 * db2clp.
 * CLPPlus.
-
-***
-
-# [Wiki](home)
-
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
+* db2unit.
