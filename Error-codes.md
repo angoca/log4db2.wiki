@@ -168,17 +168,3 @@ Some error conditions are reported in the `LOGS` table. They describe the intern
     UPDATE LOGDATA.CONF_LOGGERS
       SET LEVEL_ID = 0
       WHERE LOGGER_ID = 0;
-
-***
-
-# [Wiki](home)
-
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [Running examples](Examples).
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
