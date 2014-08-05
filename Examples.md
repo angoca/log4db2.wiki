@@ -106,17 +106,3 @@ The code raises a division-by-zero error.
     db2 -tvsf ExampleResignal.sql
     db2 "select * from logdata.logs"
     cd ..
-
-***
-
-# [Wiki](home)
-
-* [Features & characteristics](Features).
-* [Installing the utility](Install).
-  * [Install the utility from the sources](Install from sources)
-* [Using the utility from another application](Usage).
-* [Configuring the utility](Configuration).
-  * [ER diagram] (ER-Diagram)
-* [FAQs](FAQs).
-* [Error codes](Error-codes).
-* [Change log](Change-log).
