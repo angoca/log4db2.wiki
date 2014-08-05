@@ -67,7 +67,7 @@ The utility uses a set of tables to store the messages and the configuration. Th
     | * TS_ID              | +------------------+
     +----------------------+
 
-[ER diagram in PNG](https://raw.githubusercontent.com/angoca/log4db2/master/doc/ER-diagram.png)
+![ER diagram in PNG](https://raw.githubusercontent.com/angoca/log4db2/master/doc/ER-diagram.png)
 
 Remember that the real names of the tables are in plural, but in a E/R diagram are in singular.
 
