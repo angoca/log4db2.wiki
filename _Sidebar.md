@@ -3,4 +3,4 @@ Last built status:
 
 [Ohloh information](https://www.openhub.net/p/log4db2)
 
-[![Project Stats](https://www.openhub.net/p/log4db2/widgets/project_thin_badge.gif)](https://www.openhub.net/p/log4db2)
+[![Project Stats](https://www.openhub.net/p/log4db2/widgets/project_factoids_stats.gif)](https://www.openhub.net/p/log4db2)
