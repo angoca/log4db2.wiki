@@ -113,3 +113,16 @@ Once you are sure a given version of this utility is not longer used in your dat
 ## Uninstalling
 
 If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
+
+## Installation with restrictive rights
+
+You can install this utility in a database where you do not have DBADM authority. However, the DBA should create for you different objects and give you the necessary rights to use them. The DBA should execute the file `AdminObjects.sql` and give you the following rights:
+
+     grant createtab on database to user USERNAME;
+     grant use of tablespace LOGGER_SPACE to user USERNAME;
+     grant use of tablespace LOG_DATA_SPACE to user USERNAME;
+     grant createin on schema LOGDATA to user USERNAME;
+     grant createin on schema LOGGER_1RC to user USERNAME;
+     grant execute on function sysproc.MON_GET_CONNECTION to user USERNAME;
+
+The utility creates two tablespaces, one for the configuration, and another one for the generated logs. This last could use a lot of space depending how much information is logged.
