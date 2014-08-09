@@ -91,8 +91,8 @@ The optional parameters are:
 The possible command lines are (Not valid for CLPPlus scripts):
 
     install                # Normal execution
-    install.bat -v9.7 -t   # Temporal capabilities (in Windows)
-    install -A             # v10.1 feature disabled
+    install.bat -v9.7 -t   # Temporal capabilities (in Windows) for version 9.7
+    install -A -t          # Non Administrative with temporal capabilities
     install.ps1 -t         # Temporal capabilities (in Windows PowerShell)
     install.ps1 '-t'       # Normal execution (in Windows PowerShell)
     install.ps1 "-v9.7"    # v10.1 feature disabled (in Windows PowerShell)
