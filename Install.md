@@ -135,3 +135,5 @@ Once you have these rights, you can install the utility with the -A option (Non-
 This utility uses two tablespaces, on for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs, because this could be filled easily if the configuration is makes to generate many messages.
 
 Each of the previous tablespace has a different page size, and the installation creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database. The installation script creates both bufferpools and tablespaces for to fit the tables in your databases. However, this distribution can be change.
+
+All schemas, tablespaces and bufferpools defined in the `AdminObjects.sql`. If you do not have the necessary right to create these objects in the database, this is the script you have to give to your DBA.
