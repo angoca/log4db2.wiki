@@ -126,3 +126,7 @@ You can install this utility in a database where you do not have DBADM authority
      grant execute on function sysproc.MON_GET_CONNECTION to user USERNAME;
 
 The utility creates two tablespaces, one for the configuration, and another one for the generated logs. This last could use a lot of space depending how much information is logged.
+
+Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
+
+    install -A
