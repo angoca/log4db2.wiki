@@ -85,17 +85,16 @@ You can also [install the utility from the sources](Install from sources), not f
 The optional parameters are:
 
 * `-v9.7` to install a version with the functionality for version 9.7 or older version. The version 10.1 features are removed.
-* `-v10.1` to install a version with the functionality for version 10.1 or more recent version. This is the default behavior (for the moment).
-* `t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version.
+* `-t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version. The Beta and Alfa version used just `t`
+* `-A` non administrative installation (No bufferpools, nor tablespaces, nor schemas are created). It requires some extra grant to perform the installation.
 
 The possible command lines are (Not valid for CLPPlus scripts):
 
     install                # Normal execution
-    install -v10.1         # Normal execution
-    install.bat -v10.1 t   # Temporal capabilities (in Windows)
-    install -v9.7          # v10.1 feature disabled
-    install.ps1 t          # Temporal capabilities (in Windows PowerShell)
-    install.ps1 '-v10.1'   # Normal execution (in Windows PowerShell)
+    install.bat -v9.7 -t   # Temporal capabilities (in Windows)
+    install -A             # v10.1 feature disabled
+    install.ps1 -t         # Temporal capabilities (in Windows PowerShell)
+    install.ps1 '-t'       # Normal execution (in Windows PowerShell)
     install.ps1 "-v9.7"    # v10.1 feature disabled (in Windows PowerShell)
 
 NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded with single or double quotes.
