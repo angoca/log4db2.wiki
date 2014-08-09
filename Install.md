@@ -129,3 +129,9 @@ The utility creates two tablespaces, one for the configuration, and another one 
 Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
 
     install -A
+
+# Memory and storage distribution
+
+This utility uses two tablespaces, on for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs, because this could be filled easily if the configuration is makes to generate many messages.
+
+Each of the previous tablespace has a different page size, and the installation creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database. The installation script creates both bufferpools and tablespaces for to fit the tables in your databases. However, this distribution can be change.
