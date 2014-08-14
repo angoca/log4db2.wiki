@@ -66,15 +66,16 @@ You do not need to use scripts, you just need to execute the SQL files directly.
     cd log4db2
     cd sql-pl
     clpplus -nw username@localhost/log4db2
-    @Tables.sql
-    @UtilityHeader.sql
-    @UtilityBody.sql
-    @AdminHeader.sql
-    @AdminBody.sql
-    @Appenders.sql
-    @LOG.sql
-    @GET_LOGGER.sql
-    @Trigger.sql
+    @00-AdminObjects.sql
+    @01-Tables.sql
+    @02-UtilityHeader.sql
+    @03-UtilityBody.sql
+    @04-Appenders.sql
+    @05-LOG.sql
+    @06-GET_LOGGER.sql
+    @07-Trigger.sql
+    @08-AdminHeader.sql
+    @09-AdminBody.sql
 
 After the execution of install scripts, all statements should have been successful.
 
@@ -115,7 +116,7 @@ If you want to uninstall the utility you just call the 'uninstall' command witho
 
 ## Installation with restrictive rights
 
-You can install this utility in a database where you do not have DBADM authority. However, the DBA should create for you different objects and give you the necessary rights to use them. The DBA should execute the file `AdminObjects.sql` and give you the following rights:
+You can install this utility in a database where you do not have DBADM authority. However, the DBA should create for you different objects and give you the necessary rights to use them. The DBA should execute the file `00-AdminObjects.sql` and give you the following rights:
 
      grant createtab on database to user USERNAME;
      grant use of tablespace LOGGER_SPACE to user USERNAME;
@@ -136,4 +137,4 @@ This utility uses two tablespaces, on for the configuration and another one for 
 
 Each of the previous tablespace has a different page size, and the installation creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database. The installation script creates both bufferpools and tablespaces for to fit the tables in your databases. However, this distribution can be change.
 
-All schemas, tablespaces and bufferpools defined in the `AdminObjects.sql`. If you do not have the necessary right to create these objects in the database, this is the script you have to give to your DBA.
+All schemas, tablespaces and bufferpools defined in the `00-AdminObjects.sql`. If you do not have the necessary right to create these objects in the database, this is the script you have to give to your DBA.
