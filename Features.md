@@ -21,8 +21,8 @@ Normally, the developers put many flags (Output) in the code to track the progre
 
 More information:
 
-* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
-* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
+* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 
 ## Configurable logger levels
 
@@ -41,7 +41,7 @@ However, these levels can be modified for your own requirements in case you need
 
 More information:
 
-* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
 ## Independent configuration for appenders
 
@@ -49,7 +49,7 @@ The appenders could be configured independently one from another, allowing to wr
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
 ## Appender usage according to log level
 
@@ -57,7 +57,7 @@ Not all messages should be sent to all appenders. This allows to configure some 
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
 ## Different type of appenders
 
@@ -67,7 +67,8 @@ The utility can not only send messages to a table, but also they can be sent to 
 
 More information:
 
-* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* Appenders implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
 
 ## Plug-ins system to create additional appenders
 
@@ -77,9 +78,9 @@ The utility already comes with several options to write via Java, or another log
 
 More information:
 
-* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
-* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
-* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
+* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 * [Writing appenders](WrittingAppender).
 
 ## Appender to write to file
@@ -104,7 +105,7 @@ The generated messages can contain contextual information of the execution envir
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
 ## Logger's hierarchy to control the logger's level
 
@@ -118,7 +119,7 @@ In the same way, this allows to group elements that share the same configuration
 
 More information:
 
-* CONF_LOGGERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
+* CONF_LOGGERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
 ## Set of error codes
 
@@ -137,8 +138,8 @@ The default installation comes with a basic configuration ready to use.
 
 More information:
 
-* Tables - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Tables.sql
-* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
+* Tables - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 
 ## Configuration is changed dynamically
 
@@ -146,13 +147,13 @@ The configuration can be changed dynamically without recycling the database (dis
 
 More information:
 
-* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsHeader.sql
-* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsBody.sql
-* Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Trigger.sql
+* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
+* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
+* Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql
 
 ## Sensitive information is not exposed
 
-The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personal will have access to the sensitive information that could be eventually found in the logs.
+The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
 
 This utility ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
@@ -168,7 +169,7 @@ When the `LOG` procedure is call, the first operation done is to check if the lo
 
 More information:
 
-* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 
 ## Easy administration
 
@@ -178,7 +179,7 @@ The _log4db2_ configuration is done via a set of tables. You just need to execut
 
 More information:
 
-* Administration routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/AdminHeader.sql
+* Administration routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/08-AdminHeader.sql
 
 ## Configuration is stored in a memory cache
 
@@ -186,7 +187,7 @@ The configuration parameters are used in each call made to the utility, however 
 
 More information:
 
-* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/ToolsBody.sql
+* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
 
 ## Maximum 3 levels of cascade calls
 
@@ -198,7 +199,7 @@ However, the other features, like changing the level of a big hierarchy could im
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql (SQLState 54038)
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql (SQLState 54038)
 
 ## All objects types are anchored to a few ones
 
@@ -287,7 +288,7 @@ Each release changes the schema where the utility is created, and you can use th
 For more information:
 
 * Serge Rielau blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/appupgrade?lang=en
-* Routine's schema - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/UtilityHeader.sql
+* Routine's schema - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/02-UtilityHeader.sql
 
 ## Transactions of short duration
 
@@ -295,7 +296,7 @@ The transactions of the utility have been designed to last the minimum, with few
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
 
 ## Low quantity of lock generation
 
@@ -303,7 +304,7 @@ The utility functionality does not incur in the usage of big quantity of locks. 
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
 
 ## Commit independent - Autonomous transactions
 
@@ -313,8 +314,8 @@ This feature is activated by default, but the `autonomousLogging` configuration 
 
 More information:
 
-* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appenders.sql
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/LOG.sql
+* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
 * Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
 
 ## Open source
