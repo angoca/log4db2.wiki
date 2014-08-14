@@ -147,7 +147,7 @@ The configuration can be changed dynamically without recycling the database (dis
 
 More information:
 
-* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
+* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 * Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
 * Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql
 
@@ -199,7 +199,7 @@ However, the other features, like changing the level of a big hierarchy could im
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql (SQLState 54038)
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql (SQLState 54038)
 
 ## All objects types are anchored to a few ones
 
@@ -296,7 +296,7 @@ The transactions of the utility have been designed to last the minimum, with few
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 
 ## Low quantity of lock generation
 
@@ -304,7 +304,7 @@ The utility functionality does not incur in the usage of big quantity of locks. 
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 
 ## Commit independent - Autonomous transactions
 
@@ -315,7 +315,7 @@ This feature is activated by default, but the `autonomousLogging` configuration 
 More information:
 
 * Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/06-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
 * Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
 
 ## Open source
