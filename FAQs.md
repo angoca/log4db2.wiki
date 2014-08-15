@@ -73,118 +73,10 @@ The overhead in production (when installing) is just to check a global variable.
 
 `db2diag.log`:
 
-    2014-08-15-02.09.13.555208+120 I170386E855           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
+    FUNCTION: DB2 UDB, SW- common services, sqlnn_regen_function, probe:1
     FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14696
-    DATA #1 : String, 17 bytes
-    statHeapAutomatic
-    DATA #2 : Boolean, 1 bytes
-    true
-    DATA #3 : String, 13 bytes
-    min_pool_size
-    DATA #4 : unsigned integer, 8 bytes
-    5536
-    DATA #5 : String, 5 bytes
-    hpmin
-    DATA #6 : unsigned integer, 4 bytes
-    2813424
-    DATA #7 : String, 5 bytes
-    hpmax
-    DATA #8 : unsigned integer, 4 bytes
-    2813424
-    DATA #9 : String, 14 bytes
-    stat_heap_size
-    DATA #10: unsigned integer, 8 bytes
-    17956864
-
-    2014-08-15-02.09.13.555478+120 I171242E618           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
     FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14717
-    DATA #1 : String, 6 bytes
-    maxMem
-    DATA #2 : unsigned integer, 8 bytes
-    2147483648
-    DATA #3 : String, 7 bytes
-    memLeft
-    DATA #4 : unsigned integer, 8 bytes
-    2147478112
-
-    2014-08-15-02.09.13.555711+120 I171861E537           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
     FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14777
-    DATA #1 : String, 9 bytes
-    heapspace
-    DATA #2 : unsigned integer, 8 bytes
-    2813424
-
-    2014-08-15-02.09.13.622733+120 I172399E855           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
-    FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14696
-    DATA #1 : String, 17 bytes
-    statHeapAutomatic
-    DATA #2 : Boolean, 1 bytes
-    true
-    DATA #3 : String, 13 bytes
-    min_pool_size
-    DATA #4 : unsigned integer, 8 bytes
-    5536
-    DATA #5 : String, 5 bytes
-    hpmin
-    DATA #6 : unsigned integer, 4 bytes
-    2813424
-    DATA #7 : String, 5 bytes
-    hpmax
-    DATA #8 : unsigned integer, 4 bytes
-    2813424
-    DATA #9 : String, 14 bytes
-    stat_heap_size
-    DATA #10: unsigned integer, 8 bytes
-    17956864
-
-    2014-08-15-02.09.13.622947+120 I173255E618           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
-    FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14717
-    DATA #1 : String, 6 bytes
-    maxMem
-    DATA #2 : unsigned integer, 8 bytes
-    2147483648
-    DATA #3 : String, 7 bytes
-    memLeft
-    DATA #4 : unsigned integer, 8 bytes
-    2147478112
-
-    2014-08-15-02.09.13.623161+120 I173874E537           LEVEL: Warning
-    PID     : 2573                 TID : 139715302909696 PROC : db2sysc
-    INSTANCE: db2inst1             NODE : 000            DB   : LOG4DB2
-    APPHDL  : 0-18759              APPID: *LOCAL.db2inst1.140810121707
-    AUTHID  : ANGOCA               HOSTNAME: angoca-VirtualBox
-    EDUID   : 6449                 EDUNAME: db2agent (LOG4DB2)
-    FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14777
-    DATA #1 : String, 9 bytes
-    heapspace
-    DATA #2 : unsigned integer, 8 bytes
-    2813424
-
 
 * Answer:
  * They are normal, however the case of these messages is unknown. They are produced when executing the `01-Tables.sql` file, at the end with the lines:
@@ -194,6 +86,21 @@ The overhead in production (when installing) is just to check a global variable.
     INSERT INTO REFERENCES (LOGGER_ID, APPENDER_REF_ID)
       VALUES (0, 1);
     RUNSTATS ON TABLE LOGDATA.CONF_APPENDERS ON ALL COLUMNS AND INDEXES ALL;
+
+`05-LOG.sql`
+
+    ALTER MODULE LOGGER ADD
+      PROCEDURE LOG (
+      IN LOG_ID ANCHOR LOGDATA.CONF_LOGGERS.LOGGER_ID DEFAULT 0,
+      IN LEV_ID ANCHOR LOGDATA.LEVELS.LEVEL_ID DEFAULT DEFAULT_LEVEL,
+      IN MESSAGE ANCHOR MESSAGE
+      )
+
+`09-AdminBody.sql`
+
+    ALTER MODULE LOGADMIN ADD
+      PROCEDURE RESET_TABLES (
+      )
 
 ## Time travel ##
 
