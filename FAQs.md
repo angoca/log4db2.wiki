@@ -189,6 +189,8 @@ db2diag.log:
 * Answer:
  * They are normal, however the case of these messages is unknown. They are produced when executing the `01-Tables.sql` file, at the end with the lines:
 
+01-Tables.sql
+
     INSERT INTO REFERENCES (LOGGER_ID, APPENDER_REF_ID)
       VALUES (0, 1);
     RUNSTATS ON TABLE LOGDATA.CONF_APPENDERS ON ALL COLUMNS AND INDEXES ALL;
