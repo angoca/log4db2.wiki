@@ -96,11 +96,17 @@ The overhead in production (when installing) is just to check a global variable.
       IN MESSAGE ANCHOR MESSAGE
       )
 
+ * References cursor.
+ * GET_LOGGER_DATA function.
+
 `09-AdminBody.sql`
 
     ALTER MODULE LOGADMIN ADD
       PROCEDURE RESET_TABLES (
       )
+
+ * Delete at `LOGDATA.CONF_APPENDERS`, `LOGDATA.APPENDERS`, `LOGDATA.LEVELS`.
+ * Insert at `LOGDATA.REFERENCES`.
 
 ## Time travel ##
 
