@@ -71,7 +71,7 @@ The overhead in production (when installing) is just to check a global variable.
 * Question:
  * What is the meaning of the following messages?
 
-db2diag.log:
+`db2diag.log`:
 
     2014-08-15-02.09.13.555208+120 I170386E855           LEVEL: Warning
     PID     : 2573                 TID : 139715302909696 PROC : db2sysc
@@ -189,7 +189,7 @@ db2diag.log:
 * Answer:
  * They are normal, however the case of these messages is unknown. They are produced when executing the `01-Tables.sql` file, at the end with the lines:
 
-01-Tables.sql
+`01-Tables.sql`:
 
     INSERT INTO REFERENCES (LOGGER_ID, APPENDER_REF_ID)
       VALUES (0, 1);
