@@ -86,6 +86,10 @@ There is the `-np` option that omits the pauses between each set of tests. This 
     2m10 seconds   DB2 10.5       Express-c         Windows 7
                    AcerOne C-50 1.00 GHz     2 GB
 
+***
+
+If you want to check how does it work, you can check the [Travis-CI execution output](https://travis-ci.org/angoca/log4db2/builds).
+
 ## Examples
 
 In a similar way to the tests, you can execute the examples. For more information, please visit the [Running examples](Examples) section.
