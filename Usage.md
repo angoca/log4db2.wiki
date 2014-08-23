@@ -198,6 +198,8 @@ SHOW_CONF    | Proc | Shows the current content of the configuration cache, and 
 SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
 UNLOAD_CONF  | Proc | Unloads the configuration from caches. This is for utility testing purposes.
 
+(*) Cache operations will be removed. This will be the default option.
+
 **Appenders**
 
 This is the list of appenders. They are never called directly from the code.
@@ -271,5 +273,3 @@ If you want to modify a given logger and all its descendants, then use the follo
     call logger.modify_descendants(X, Y);
 
 Where X is the logger ID and Y is the level ID.
-
-(*) Cache operations will be removed. This will be the default option.
