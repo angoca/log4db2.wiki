@@ -1,4 +1,4 @@
-Log4db2
+log4db2
 =======
 
 Log4db2 is a logging utility for DB2 for LUW that uses SQL instructions with SQL PL code.
