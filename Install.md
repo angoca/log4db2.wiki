@@ -117,6 +117,8 @@ Each release of this utility will have its own schema, this allows to have multi
 
 Once you are sure a given version of this utility is not longer used in your database, you could uninstall it.
 
+**NOTE**: When reinstalling, make sure there are not dependent objects. If that is the case, the installation process could generate errors.
+
 ## Uninstalling
 
 If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
