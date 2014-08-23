@@ -23,6 +23,10 @@ The license of the source code is "BSD 2-Clause license", and for the documentat
  * A blog that explain things about this utility:
     http://angocadb2.blogspot.fr/
 
+Author:
+
+Andres Gomez Casanova ([@AngocA](https://twitter.com/angoca))
+
 ***
 
 * [Maven site](https://angoca.github.io/log4db2/mvnsite).
