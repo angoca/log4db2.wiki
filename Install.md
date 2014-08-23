@@ -84,7 +84,7 @@ You can also [install the utility from the sources](Install from sources), not f
 
 The optional parameters are:
 
-* `-v9.7` to install a version with the functionality for version 9.7 or older version. The version 10.1 features are removed. The Beta and Alfa version used v9.7
+* `-v9_7` to install a version with the functionality for version 9.7 or older version. The version 10.1 features are removed. The Beta and Alfa version used v9.7
 * `-t` activates the option to install the temporal capabilities. This is only available for version 10.1 or newer DB2 version. The Beta and Alfa version used just `t`
 * `-A` non administrative installation (No bufferpools, nor tablespaces, nor schemas are created). It requires some extra grant to perform the installation.
 
