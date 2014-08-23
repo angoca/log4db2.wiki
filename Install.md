@@ -32,7 +32,9 @@ In order to run the installation, it is necessary to indicate where the installa
 
 To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
 
-In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4bd2_ in a db2 v9.7 or older. More about this later.
+In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example to install _log4db2_ in a db2 v9.7 or older. More about this later.
+
+**NOTE**: The installation process changes the DB2's internal `CURRENT PATH` special register (`SYSTEM PATH, CURRENT USER`).
 
 ### UNIX like
 
