@@ -99,6 +99,14 @@ The possible command lines are (Not valid for CLPPlus scripts):
 
 NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded with single or double quotes.
 
+### Error codes
+
+Once the installation script finish its execution, it returns an error code. This could be helpful if you integrate _db2unit_ in an installation chain. The error codes are:
+
+ * 0: Installation success.
+ * 1: There were errors during the installations.
+ * 2: There is not an established connection to any database.
+
 ## Reinstalling
 
 If you want to reinstall the utility, you use the `reinstall` command (`reinstall.bat`, `reinstall.ps1` or `reinstall`) with the same parameters for the installation.
