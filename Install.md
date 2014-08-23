@@ -40,7 +40,6 @@ In order to install the utility, you only need to execute the install file. For 
 
     tar -zxvf log4db2.tar.gz
     cd log4db2
-    . ./init
     . ./install
 
 Make sure to put the dot before the command. This will 'source' the values and use the current connection.
@@ -50,7 +49,6 @@ Make sure to put the dot before the command. This will 'source' the values and u
 _Unzip the file log4db2.zip_
 
     cd log4db2
-    init.bat
     install.bat
 
 ### Windows PowerShell
@@ -58,7 +56,6 @@ _Unzip the file log4db2.zip_
 _Unzip the file log4db2.zip_
 
     cd log4db2
-    .\init.ps1
     .\install.ps1
 
 ### CLPPlus
