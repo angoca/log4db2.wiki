@@ -24,10 +24,10 @@ If you do not have any of those tools, you have to change to the `src/test/scrip
 
 Once you have decided a way to use the sources, 3 variables need to be defined in order to run the install, example and test scripts.
 
-* `SRC_MAIN_CODE_PATH`
-* `SRC_MAIN_SCRIPT_PATH`
-* `SRC_TEST_CODE_PATH`
-* `SRC_TEST_SCRIPT_PATH`
+* `LOG4DB2_SRC_MAIN_CODE_PATH`
+* `LOG4DB2_SRC_MAIN_SCRIPT_PATH`
+* `LOG4DB2_SRC_TEST_CODE_PATH`
+* `LOG4DB2_SRC_TEST_SCRIPT_PATH`
 
 These variables are initialized via the `init-dev` script. However, they are always set based on the `LOG4DB2_PATH` variable according to the current position, thus you have to change the current directory where the tests scripts are located.
 
