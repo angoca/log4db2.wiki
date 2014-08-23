@@ -29,7 +29,7 @@ Module | Routine name | Type | Description
 `LOGGER` | `ACTIVATE_CACHE ()` | Proc | Activates the cache.
 `LOGGER` | `DEACTIVATE_CACHE ()` | Proc | Cleans the cache and deactivates it.
 `LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. For testing purposes.
-`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256))` : VARCHAR(256)| Func | For a given logger, returns the closer ascendancy that has a defined logger level.
+`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level.
 `LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key.
 `LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger with all its descendants.
 `LOGGER` | `REFRES_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
