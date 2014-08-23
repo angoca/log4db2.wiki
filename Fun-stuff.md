@@ -28,3 +28,30 @@ The description is also difficult, because in DB2, the word logging has a specif
  * log4db2: a logging tool written in SQL-PL for DB2 LUW.
 
 What do you prefer? I called utility.
+
+# Similar projects #
+
+For DB2
+
+* http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
+
+For Oracle
+
+* https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
+* http://sourceforge.net/projects/oraclelog/
+* https://code.google.com/p/plsql-commons/wiki/plsql_log
+* https://code.google.com/p/log4ora/
+* http://code.google.com/p/log4oracle-plsql/
+* http://log4plsql.sourceforge.net/
+* http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
+* http://oralog.sourceforge.net/
+
+For Sybase and SQL Server
+
+* http://log4tsql.codeplex.com/
+* http://sourceforge.net/projects/log4tsql/
+
+Generic database
+
+* http://log4sql.sourceforge.net/
+* http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables
