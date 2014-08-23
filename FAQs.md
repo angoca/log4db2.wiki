@@ -130,30 +130,3 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 ## Performance - Deterministic ##
 
 You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
-
-# Similar projects #
-
-For DB2
-
-* http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
-
-For Oracle
-
-* https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
-* http://sourceforge.net/projects/oraclelog/
-* https://code.google.com/p/plsql-commons/wiki/plsql_log
-* https://code.google.com/p/log4ora/
-* http://code.google.com/p/log4oracle-plsql/
-* http://log4plsql.sourceforge.net/
-* http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
-* http://oralog.sourceforge.net/
-
-For Sybase and SQL Server
-
-* http://log4tsql.codeplex.com/
-* http://sourceforge.net/projects/log4tsql/
-
-Generic database
-
-* http://log4sql.sourceforge.net/
-* http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables
