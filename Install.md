@@ -28,7 +28,7 @@ Before beginning with the installation, you need to establish a connection to th
 
 In order to run the installation, it is necessary to indicate where the installation code is (sources.) For this, there is a variable that is necessary to set:
 
- * `SRC_MAIN_CODE_PATH`
+ * `LOG4DB2_SRC_MAIN_CODE_PATH`
 
 To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
 
