@@ -54,14 +54,14 @@ There are 2 built-in appenders, 2 more dynamic appenders, and you could also cre
 ### Dynamic appenders
 
 * **UTL_FILE**: The log messages are written in an external file. This uses the built-in modules with the same name. This could [not work when using DB2 Express-C edition](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0053670.html).
+* **CGTT**: This appenders writes the message in a temporary table.
 
 ### Dynamic appender in the future
 
-* **DB2LOGGER**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it. **TODO** This feature has not been tested.
-* **DB2DIAG**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
-* **JAVA_LOGGER**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism. **TODO** This feature has not been yet implemented.
-* **SMTP**: TODO
-* **CGTT**: This appenders writes the message in a temporary table.
+* **DB2LOGGER**: This uses the existent logging facility for DB2 written in C. This makes this utility like a wrapper. This mechanism needs the installation of the _DB2_LOGGER_ utility before using it.
+* **DB2DIAG**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries.
+* **JAVA_LOGGER**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism.
+* **SMTP**: This appender sends messages to an email.
 
 ## CONF_APPENDERS
 
@@ -70,13 +70,12 @@ Specific configuration for the appenders (instances of the appenders.) For each 
 * Null: This appender does not have any configuration. The field is `NULL`.
 * Tables: This appender does not have any configuration. The field is `NULL`.
 * UTL_FILE: The configuration field indicates the name of the file where the logs are to be written. The configuration should follow the XML Schema indicating the directory and the file.
+* **CGTT**: This appender does not have specific configuration. It will write the messages in the `TEMP_LOGS` table.
 
-* DB2logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger. **TODO** There are two methods in _DB2LOGGER_, which one will be called.
-* db2diag.log: **TODO**
+* DB2logger: The configuration field indicates the stored procedure (with its schema) to call the DB2 logger. There are two methods in _DB2LOGGER_, which one will be called.
+* db2diag.log.
 * JavaLogger: The configuration field indicates the name of the external stored procedure (with the schema) to call. The Java stored procedure has to deal with the message (write it to a file, send in a socket, etc.) **TODO**
-* **Mail**: TODO
-* **TemporalTable**: TODO
-
+* **Mail**.
 
 ### Layout
 
