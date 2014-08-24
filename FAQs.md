@@ -79,7 +79,7 @@ The overhead in production (when installing) is just to check a global variable.
     FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14777
 
 * Answer:
- * They are normal, however the case of these messages is unknown. They are produced when executing the `01-Tables.sql` file, at the end with the lines:
+ * They are normal, however the origin of these messages is unknown. They are produced when executing the following files:
 
 `01-Tables.sql`:
 
