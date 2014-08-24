@@ -95,6 +95,7 @@ I               | Inserts the application id.
 L               | Inserts the nesting level.
 N               | Inserts the application name.
 S               | Inserts the session authorization.
+T               | Tabulates with one space each nesting level.
 
 The default layout for the 'Tables' appender, called 'Tables', is: `[%p] %c - %m`. It means, each message will be composed by the logger level, the logger name (it should be routine's name in the logger hierarchy), and finally the message.
 
