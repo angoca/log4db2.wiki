@@ -61,7 +61,7 @@ There are 2 built-in appenders, 2 more dynamic appenders, and you could also cre
 * **DB2DIAG**: The log messages are written in the _DB2 DIAG_ file. This uses the `db2AdminMsgWrite` function to write in that file. In order to activate this function, it is necessary to put the compiled C file in the DB2 binaries. **TODO** This feature has not been yet implemented.
 * **JAVA_LOGGER**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files, or other kind of mechanism. **TODO** This feature has not been yet implemented.
 * **SMTP**: TODO
-* **TEMPORAL_TABLE**: TODO
+* **CGTT**: This appenders writes the message in a temporary table.
 
 ## CONF_APPENDERS
 
