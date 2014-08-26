@@ -58,6 +58,10 @@ _Unzip the file log4db2.zip_
     cd log4db2
     .\install.ps1
 
+If an error about signing (PSSecurityException) appears, you need to deactivate the Execution strategie:
+
+    Set-ExecutionPolicy unrestricted
+
 ### CLPPlus
 
 You do not need to use scripts, you just need to execute the SQL files directly.
