@@ -153,7 +153,7 @@ More information:
 
 ## Sensitive information is not exposed
 
-The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or inexistent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
+The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or non-existent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
 
 This utility ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
