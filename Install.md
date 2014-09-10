@@ -131,6 +131,14 @@ Once you are sure a given version of this utility is not longer used in your dat
 
 If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
 
+## Memory and storage distribution
+
+This utility uses two tablespaces, one for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs, because if only one tablespace is used, it could be filled easily with a configuration that generates many messages.
+
+Each of the previously describe tablespaces has a different page size, and the installation script creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database according to your environment. The installation script creates both bufferpools and tablespaces for to fit the tables in your database.
+
+All schemas, tablespaces and bufferpools are defined in the `00-AdminObjects.sql`. If you do not have the necessary rights to create these objects in the database, then you should give this script to your DBA. This process is described in the next session.
+
 ## Installation with restrictive rights
 
 You can install this utility in a database where you do not have DBADM authority. However, the DBA should create for you different objects and give you the necessary rights to use them. The DBA should execute the file `00-AdminObjects.sql` and give you the following rights:
@@ -147,11 +155,3 @@ The utility creates two tablespaces, one for the configuration, and another one 
 Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
 
     install -A
-
-## Memory and storage distribution
-
-This utility uses two tablespaces, one for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs, because this could be filled easily if the configuration is makes to generate many messages.
-
-Each of the previous tablespace has a different page size, and the installation creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database. The installation script creates both bufferpools and tablespaces for to fit the tables in your databases. However, this distribution can be change.
-
-All schemas, tablespaces and bufferpools defined in the `00-AdminObjects.sql`. If you do not have the necessary right to create these objects in the database, this is the script you have to give to your DBA.
