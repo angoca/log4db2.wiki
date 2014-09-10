@@ -1,5 +1,11 @@
 This page explains how to retrieve the necessary files to install the utility in a database.
 
+## Prerequisites
+
+In order to execute the installation, you just need to have a recent version of `db2` installed (9.7 or newer). No other library or tool is necessary.
+
+In addition, the user used to execute the installation has to have higher privileges. If the user has not `DBADM` authority, you should review the section [Installation with restrictive rights](Install#installation-with-restrictive-rights).
+
 ## Retrieve installation files (release)
 
 First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests, nor the examples.
