@@ -371,6 +371,14 @@ Additionally, _DB2LOGGER_ shows the time elapsed between two calls to the utilit
 
 _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
 
+## Comparaison with a set of external UDFs
+
+There is a primitive set of functions that allows you to write messages into a file. It could be used for debugging applications, however it is quite old, and the features are just a few.
+
+The article is: "A UDF for File Output and Debugging from SQL" written by Sotaro Izuha, and published here: http://www.ibm.com/developerworks/data/library/techarticle/0302izuha/0302izuha.html
+
+It was developed for DB2 v7 (almost 15 years ago), with UDFs. However, it only allowed to pass messages to the functions (numbers or strings) and the program write them on a file. That is all.
+
 ***
 
 ## DB2 features used ##
