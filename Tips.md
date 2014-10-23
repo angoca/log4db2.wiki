@@ -40,6 +40,22 @@ When using recursion in stored procedures, it is highly recommended to control t
        -- Do something
       END;
 
+## Retrieving the messages
+
+The messages are written in the `LOGS` table, and there are several ways to retrieve that information:
+
+ * Directly with a `SELECT` on the `LOGS` table.
+ * By querying the `LOG_MESSAGES` view.
+ * By calling the stored procedures `LOGS` or `NEXT_LOGS`.
+
+However, all this options retrieve the information statically. They do not show how the table is filled. In order to solve this issue, there is a script for all platforms that query continuously this table, and showing the table content dynamically. Actually, it calls the `NEXT_LOGS` procedure and then waits. The quantity of iterations and the pause between iteration can be modified, however the default configuration is unlimited iterations with a second pause between each on.
+
+ * `tail_logs`
+ * `tail_logs.bat`
+ * `tail_logs.ps2`
+
+This script is part of the distribution, and there is no need to installed, just call it.
+
 ## Performance
 
 The utility performance can be improve by changing some properties of the DDL. However, these changes has implications and you should understand them.
