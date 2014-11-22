@@ -57,7 +57,22 @@ After the install, all statements should have been successful.
 
 ## Run test
 
-Once you have installed the program, you can execute the test to verify the tool. You just need to call the `allTests` (with the corresponding extension for your environment.)
+Once you have installed the program, you can execute the tests to verify the tool.
+
+### Prerequisites
+
+In order to run the tests, it is necessary to have installed `db2unit`: https://github.com/angoca/db2unit/
+
+This is the table of requirements:
+
+log4db2 | db2unit | Tested
+--------|---------|-------
+Version 1B (2014-04-21) | Version 1B (= 2014-07-26) | 1B
+Version 1A (2014-02-15) | - | -
+
+### Execution
+
+You just need to call the `allTests` (with the corresponding extension for your environment.)
 
     . ./allTest  -- Linux
     allTest      -- Windows
