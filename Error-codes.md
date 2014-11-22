@@ -13,7 +13,7 @@ Descriptive message
 * Error description.
   * User response.
 
-## LEVELS TABLE ##
+## LEVELS table ##
 
 ###LG0L1###
 
@@ -51,7 +51,7 @@ The only possible `LEVEL_ID` to delete is the maximal value.
 * The issued statement is trying to delete a `LEVEL_ID` different to the maximal in the `LEVELS` table. It is prohibit, because this will create gaps in the list of `LEVELS`.
   * You must delete levels by deleting the maximal `LEVEL_ID` value.
 
-## CONF_LOGGERS TABLE ##
+## CONF_LOGGERS table ##
 
 ###LG0C1###
 
@@ -75,7 +75,7 @@ There could be only one `ROOT` logger
   * This operation is not permitted, insert other levels different to `ROOT`.
 
 
-## CONF_LOGGERS_EFFECTIVE TABLE ##
+## CONF_LOGGERS_EFFECTIVE table ##
 
 ###LGxE1 (LGAE1, LGBE1)###
 
@@ -112,7 +112,7 @@ Inserting a duplicate logger.
 * It already exists a logger with the same name in the same position of the hierarchy (same `PARENT_ID`).
   * Use the existing `LOGGER_ID` or change the name for the logger in the same level of the hierarchy. You can also change the `PARENT_ID`, but that changes the logger in the hierarchy with other ascendancy/descendancy.
 
-## CONF_APPENDERS TABLE ##
+## CONF_APPENDERS table ##
 
 ###LG0A1###
 
@@ -121,7 +121,7 @@ Inserting a duplicate logger.
 * Any `APPENDER_ID` should be greater or equal to zero, and the statement is issuing a negative value.
   * Reissue the statement with a positive or zero value.
 
-## GET_DEFINED_PARENT_LOGGER FUNCTION ##
+## GET_DEFINED_PARENT_LOGGER function ##
 
 ###LG0F1###
 
@@ -129,6 +129,16 @@ Invalid parameter.
 
 * The provided value to call the function in not a valid value. It is probably a null value or a negative one.
   * Reissue the command calling the function with a positive or zero value.
+
+## GET_LAST_EXECUTION_ORDER procedure ##
+
+###LG0P2###
+
+Impossible to retrieve the last execution
+
+* The procedure could not retrieve information of the most recent executed
+test suite in the current session.
+* Execute a Test Suite with the RUN_SUITE procedure, before call this procedure.
 
 ## FUNCTIONS ##
 
@@ -155,17 +165,6 @@ For example:
 
     ACTIVATE_CACHE -> internalCache = true
     DEACTIVATE_CACHE -> internalCache = false
-
-##  PROCEDURES ##
-
-###LG0P2###
-
-Impossible to retrieve the last execution
-
-* The procedure could not retrieve information of the most recent executed
-test suite in the current session.
-* Execute a Test Suite with the RUN_SUITE procedure, before call this procedure.
-
 
 ---
 
