@@ -156,6 +156,17 @@ For example:
     ACTIVATE_CACHE -> internalCache = true
     DEACTIVATE_CACHE -> internalCache = false
 
+##  PROCEDURES ##
+
+###LG0P2###
+
+Impossible to retrieve the last execution
+
+* The procedure could not retrieve information of the most recent executed
+test suite in the current session.
+* Execute a Test Suite with the RUN_SUITE procedure, before call this procedure.
+
+
 ---
 
 ##Messages in the LOGS table##
