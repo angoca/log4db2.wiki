@@ -98,6 +98,8 @@ There is the `-np` option that omits the pauses between each set of tests. This 
                    Virtual 1 CPU             4 GB hosted on previous MAC 
     45-59 seconds  DB2 9.7        Workgroup         Ubuntu Precise 12.04 64 bits
                    Virtual 2 CPU Xeon        7.5 GB hosted on Amazon AWS m1.large 
+    1m38 seconds   DB2 9.7        Workgroup         Linux Red Hat 6.4 Santiago
+                   Virtual 1 CPU             64 GB hosted on VMware
     2m10 seconds   DB2 10.5       Express-c         Windows 7
                    AcerOne C-50 1.00 GHz     2 GB
 
