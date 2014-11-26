@@ -31,8 +31,10 @@ Module | Routine name | Type | Description
 `LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. For testing purposes.
 `LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level.
 `LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key.
+GET_LAST_EXECUTION_ORDER
+DELETE_LOGGERS
 `LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger with all its descendants.
-`LOGGER` | `REFRES_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
+`LOGGER` | `REFRESH_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
 `LOGGER` | `SHOW_CACHE ()` | Proc | Shows the content of the logger cache if it is currently used.
 `LOGGER` | `SHOW_CONF ()` | Proc | Shows the current content of the configuration cache, and information about its refreshness.
 `LOGGER` | `UNLOAD_CONF ()` | Proc | Unloads the configuration from caches. This is for testing purposes.
