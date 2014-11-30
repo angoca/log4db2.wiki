@@ -1,4 +1,4 @@
-The logos of log4j and logback are coffee mugs. Probably, because it is associated with Java, which also has a coffee mug as logo. Other programming languages has logos, but SQL PL does not. I (Andres) wanted to include a coffee mug also, because coffee is very important for my country, Colombia.
+The logos of log4j and logback are coffee mugs, probably because it is associated with Java, which also has a coffee mug as logo. Other programming languages has logos, but SQL PL does not. I (Andres) wanted to include a coffee mug also, because coffee is very important for my country, Colombia.
 
 The log4db2 logo is a typical Colombian Coffee mug. We, as colombians, use to drink our coffee in a mug exactly like this.
 
