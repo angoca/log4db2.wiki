@@ -2,4 +2,4 @@ The logos of log4j and logback are coffee mugs. Probably, because it is associat
 
 The log4db2 logo is a typical Colombian Coffee mug. We, as colombian, use to drink our coffee in a mug exactly like this.
 
-Next time you ask for coffee, ask for the [Colombian coffee](https://en.wikipedia.org/wiki/Coffee_production_in_Colombia), it smells very good, it has a very good taste, it is protected by the European Union, and its production site is part of the [UNESCO list](http://whc.unesco.org/en/list/1121). If you find a [Juan Valdez](http://www.juanvaldez.com/) store, you will be sure you can get the very good Colombian coffee.
+Next time you ask for coffee, ask for the [Colombian coffee](https://en.wikipedia.org/wiki/Coffee_production_in_Colombia) (Cafe de Colombia), it smells very good, it has a very good taste, it is protected by the European Union, and its production site is part of the [UNESCO list](http://whc.unesco.org/en/list/1121). If you find a [Juan Valdez](http://www.juanvaldez.com/) store, you will be sure you can get the very good Colombian coffee.
