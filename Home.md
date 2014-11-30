@@ -10,18 +10,19 @@ The idea and architecture of this utility are based on the popular Java logging 
  * Log4j http://logging.apache.org/log4j
  * Logback/SLF4J http://logback.qos.ch/ http://www.slf4j.org/
 
-The license of the source code is "BSD 2-Clause license", and for the documentation is "FreeBSD Documentation license." With these two licences you are free to use, modify and distribute any part of this utility.
+The licenses of this project are:
+
+ * Source code: BSD 2-Clause license.
+ * Documentation: FreeBSD Documentation license.
+
+These are some useful links:
 
  * The source code is hosted at:
     https://github.com/angoca/log4db2
- * The wiki is at:
-    https://github.com/angoca/log4db2/wiki
- * The last released version is published at:
-    https://sourceforge.net/projects/log4db2/files/
- * The issue tracker is:
+ * The released versions are published at:
+    https://github.com/angoca/log4db2/releases
+ * The issue tracker for comments and bugs is at:
     https://github.com/angoca/log4db2/issues
- * A blog that explain things about this utility:
-    http://angocadb2.blogspot.fr/
 
 Author:
 
