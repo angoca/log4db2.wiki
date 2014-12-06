@@ -130,16 +130,6 @@ Invalid parameter.
 * The provided value to call the function in not a valid value. It is probably a null value or a negative one.
   * Reissue the command calling the function with a positive or zero value.
 
-## GET_LAST_EXECUTION_ORDER procedure ##
-
-###LG0P2###
-
-Impossible to retrieve the last execution
-
-* The procedure could not retrieve information of the most recent executed
-test suite in the current session.
-* Execute a Test Suite with the RUN_SUITE procedure, before call this procedure.
-
 ## FUNCTIONS ##
 
 ###LG001###
