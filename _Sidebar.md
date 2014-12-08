@@ -1,3 +1,4 @@
+Version 1-Beta:
 [![Download Tar file](https://angoca.github.io/log4db2/images/downloadTar.png)] (https://github.com/angoca/log4db2/releases/download/log4db2-1-Beta-A/log4db2.tar.gz)
 [![Download Zip file](https://angoca.github.io/log4db2/images/downloadZip.png)](https://github.com/angoca/log4db2/releases/download/log4db2-1-Beta-A/log4db2.zip)
 
