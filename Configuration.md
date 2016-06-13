@@ -6,7 +6,7 @@ Each table except `LOGS` has a role in the configuration. Please follow the next
 
 This is a key-value table.
 
-* `autonomousLogging`: This parameter allows to chose the logging method when using _Tables_ appender. The utility can write in the same transaction, or can be independent of the transaction (autonomous). If a rollback is done in the transaction, with autonomous, the log is written anyway; when using the normal, the message is not written.
+* `autonomousLogging`: This parameter allows to chose the logging method when using _Tables_ appender. The utility can write the log in the same transaction, or it can write the log in an independent transaction (autonomous). If a rollback is done in the transaction, when using autonomous the log is written anyway; when not using autonomous, the message is not written (it is rollbacked).
 * `defaultRootLevelId`: This parameter defines the default 'level' for the root logger. If a given logger does not have a defined level, and root logger is neither defined, this value will be taken into account. In other words, when there is not a value for `ROOT` in `CONF_LOGGERS`, this is the level `ROOT` will have assigned.
 * `internalCache`: This value switches the cache on/off. The cache reduces the select operations (IOs) by querying an associative array where the configuration is stored, instead of querying the configuration in the tables each time a call to the utility is issued. This improves the time to retrieve the ID of a logger and the values of the configuration table (this table.)
 * `logInternals`: Activates the utility internal logging. This is most used for debugging or developing purposes, when parts of the code write logs about their internal status. Not necessary when using _log4db2_ normally.
