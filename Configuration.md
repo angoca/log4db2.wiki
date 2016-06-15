@@ -33,7 +33,7 @@ This indicates the level for a given logger. `ROOT` should be defined before con
 
 ## CONF_LOGGERS_EFFECTIVE
 
-This is an internal table for the utility, and the user cannot modified it. The utility itself modifies it according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger, because some intermediate levels could not have been explicitly a declared level in the `CONF_LOGGERS` table.
+This is an internal table for the utility, and the user cannot modified it. The utility itself modifies the values of this table according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger, because some intermediate levels could not have a explicit declared level in the `CONF_LOGGERS` table.
 
 ## REFERENCES
 
