@@ -45,6 +45,7 @@ For Oracle
 * http://log4plsql.sourceforge.net/
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
+* https://github.com/Shoelace/log4oracle
 
 For Sybase and SQL Server
 
