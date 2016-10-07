@@ -34,6 +34,7 @@ What do you prefer? I called it utility.
 For DB2
 
 * http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
+  * http://www.zinox.com/archives/120
 
 For Oracle
 
