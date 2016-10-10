@@ -35,6 +35,7 @@ For DB2
 
 * http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
   * http://www.zinox.com/archives/120
+* https://github.com/waveform80/db2utils/blob/master/log.sql
 
 For Oracle
 
