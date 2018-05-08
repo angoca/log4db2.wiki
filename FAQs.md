@@ -127,6 +127,28 @@ In addition, the data written by Time Travel - System Time persists on "importan
 
 The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, thus it is better that this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
 
+## Error Implicitly Hidden
+
+* Context
+ * I downloaded the code from GitHub and ran the intaller.
+
+    CREATE TABLE LOGS ( DATE CHAR(13) FOR BIT DATA NOT NULL IMPLICITLY HIDDEN, LEVEL_ID SMALLINT, LOGGER_ID SMALLINT, 
+    MESSAGE VARCHAR(512) NOT NULL ) IN LOG_DATA_SPACE
+    DB21034E  The command was processed as an SQL statement because it was not a
+    valid Command Line Processor command.  During SQL processing it returned:
+    SQL0857N  Conflict options have been specified ("IMPLICITLY HIDDEN", "ROW
+    CHANGE TIMESTAMP").  SQLSTATE=42867
+
+* Question
+ * When I run the installer, I got this in the 01-Tables.sql file. What is the problem?
+
+* Answer
+ * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
+
+    . ./install v9_7
+
+When running the installer in a Db2 v9.7 wihtout that option could also raise an error in the 06-GET_LOGGER.sql file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
+
 ## Performance - Deterministic ##
 
 You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
