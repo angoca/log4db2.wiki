@@ -43,12 +43,21 @@ For Oracle
 * https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
 * http://sourceforge.net/projects/oraclelog/
 * https://code.google.com/p/plsql-commons/wiki/plsql_log
+  * https://github.com/areuser/plsql-commons
 * https://code.google.com/p/log4ora/
 * http://code.google.com/p/log4oracle-plsql/
 * http://log4plsql.sourceforge.net/
+  * https://github.com/alangibson/log4plsql
+  * https://github.com/soliverr/log4plsql
 * http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
 * http://oralog.sourceforge.net/
 * https://github.com/Shoelace/log4oracle
+* https://github.com/OraOpenSource/oos-utils
+* https://github.com/pete88b/plsql-core
+* https://sourceforge.net/projects/plsqlframestart/
+* https://bitbucket.org/plsql/plsql-demo-scripts
+
+This part was improved from https://gist.github.com/jayvdb/fadf22ed54bcc3febaba
 
 For Sybase and SQL Server
 
