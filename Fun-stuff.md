@@ -56,6 +56,7 @@ For Oracle
 * https://github.com/pete88b/plsql-core
 * https://sourceforge.net/projects/plsqlframestart/
 * https://bitbucket.org/plsql/plsql-demo-scripts
+* https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle
 
 This part was improved from https://gist.github.com/jayvdb/fadf22ed54bcc3febaba
 
