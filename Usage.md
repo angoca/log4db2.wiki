@@ -96,14 +96,14 @@ However, you could decide that you are going to register them only 'maths', and 
     CREATE PROCEDURE MATHS.PITAGORAS (...)
     BEGIN
       DECLARE LOGGER_ID SMALLINT;
-      LOGGER.GET_LOGGER('maths', LOGGER_ID);
+      CALL LOGGER.GET_LOGGER('maths', LOGGER_ID);
       ...
     END@
 
     CREATE PROCEDURE MATHS.FIBONACCI (...)
     BEGIN
       DECLARE LOGGER_ID SMALLINT;
-      LOGGER.GET_LOGGER('maths', LOGGER_ID);
+      CALL LOGGER.GET_LOGGER('maths', LOGGER_ID);
       ...
     END@
 
