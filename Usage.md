@@ -141,7 +141,7 @@ Depending on the configuration it will log (An active appender with INFO level a
 A null string could be:
 
     SET value = NULL;
-    LOGGER.LOG(LOGGER_ID, 2, 'The value for this key is ' || value);
+    CALL LOGGER.LOG(LOGGER_ID, 2, 'The value for this key is ' || value);
 
 This will write:
 
@@ -153,18 +153,18 @@ There are some macros for the default levels. They reduce the quantity of parame
 
 For example, if you want to write a log with Warn level, you could use:
 
-    LOGGER.WARN(LOGGER_ID, 'The application has started');
+    CALL LOGGER.WARN(LOGGER_ID, 'The application has started');
 
 Instead of:
 
-    LOGGER.LOG(LOGGER_ID, 3, 'The application has started');
+    CALL LOGGER.LOG(LOGGER_ID, 3, 'The application has started');
 
 In a similar way for the other 5 levels (`OFF` does not have macro because it never writes a log):
 
-    LOGGER.FATAL(LOGGER_ID, 'Dump stack trace');
-    LOGGER.ERROR(LOGGER_ID, 'File not found');
-    LOGGER.INFO(LOGGER_ID, 'Finishing process');
-    LOGGER.DEBUG(LOGGER_ID, 'The value ' || VALUE || ' is bigger that ' || MAX);
+    CALL LOGGER.FATAL(LOGGER_ID, 'Dump stack trace');
+    CALL LOGGER.ERROR(LOGGER_ID, 'File not found');
+    CALL LOGGER.INFO(LOGGER_ID, 'Finishing process');
+    CALL LOGGER.DEBUG(LOGGER_ID, 'The value ' || VALUE || ' is bigger that ' || MAX);
 
 For a complete example, please check the source code [`src/examples/sql-pl`](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl). The description of these examples is in the [Examples page](Examples).
 
