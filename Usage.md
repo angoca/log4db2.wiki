@@ -132,7 +132,7 @@ For more information about how to configure _log4db2_, please visit [this sectio
 
 A working logger.
 
-    LOGGER.LOG(LOGGER_ID, 4, 'A message logged in INFO level');
+    CALL LOGGER.LOG(LOGGER_ID, 4, 'A message logged in INFO level');
 
 Depending on the configuration it will log (An active appender with INFO level active):
 
