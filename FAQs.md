@@ -1,47 +1,47 @@
 ## Why do not use `DBMS_OUTPUT` ##
 
 * Context:
- * The routines exist with output messages.
+  * The routines exist with output messages.
 
 * Question:
- * Why do I need _log4db2_ instead of continue using `DBMS_OUTPUT`?
+  * Why do I need _log4db2_ instead of continue using `DBMS_OUTPUT`?
 
 * Answer:
- * When you use `DBMS_OUTPUT` you are only writing the message to the system output.
- * With `DBMS_OUTPUT`, you do not have control when the messages are going to be written in Sysout.
- * With `DBMS_OUTPUT`, you do not have other options to write message (persistence, for example).
- * When using `DBMS_OUTPUT`, the configuration does not have a very low granularity, you just active all output, or nothing.
- * When using `DBMS_OUTPUT` you depend on a non-Express-C edition.
- * You need an interactive session to use `DBMS_OUTPUT`. With _log4db2_, you can use from any type of client.
- * `DBMS_OUTPUT` could contaminate real important Sysout messages.
- * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress.
+  * When you use `DBMS_OUTPUT` you are only writing the message to the system output.
+  * With `DBMS_OUTPUT`, you do not have control when the messages are going to be written in Sysout.
+  * With `DBMS_OUTPUT`, you do not have other options to write message (persistence, for example).
+  * When using `DBMS_OUTPUT`, the configuration does not have a very low granularity, you just active all output, or nothing.
+  * When using `DBMS_OUTPUT` you depend on a non-Express-C edition.
+  * You need an interactive session to use `DBMS_OUTPUT`. With _log4db2_, you can use from any type of client.
+  * `DBMS_OUTPUT` could contaminate real important Sysout messages.
+  * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress.
 
 This is a good article about what a logging framework should be (focused for Oracle): http://radiofreetooting.blogspot.fr/2005/06/oracle-logging-in-plsql.html
 
 ## Uninstall the utility ##
 
 * Context:
- * The utility is already installed in the database.
+  * The utility is already installed in the database.
 
 * Question:
- * How can I uninstall the utility once it is installed on the database, and I do not have the sources on the server.
+  * How can I uninstall the utility once it is installed on the database, and I do not have the sources on the server.
 
 * Answer:
- * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
- * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
- * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
- * Finally, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
+  * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
+  * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
+  * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
+  * Finally, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
 
 ## Transaction logging ##
 
 * Context:
- * The content of `LOGS` table is not important when a rollback is done.
+  * The content of `LOGS` table is not important when a rollback is done.
 
 * Question:
- * How can I improve the performance of writing messages in the `LOGS` table?
+  * How can I improve the performance of writing messages in the `LOGS` table?
 
 * Answer:
- * You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
+  * You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
 
 For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. You should be prepared to recreate the table in the old standby-new primary in order to use it.
 
@@ -52,24 +52,24 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
 ## Hide _log4db2_ calls for installing but still working. ##
 
 * Context:
- * You have a set of routines and you want to include log some messages.
- * When installing, your routines cannot increases the dependencies to other frameworks.
+  * You have a set of routines and you want to include log some messages.
+  * When installing, your routines cannot increases the dependencies to other frameworks.
 
 * Question:
- * Can I use _log4db2_ without including this as a dependency?
+  * Can I use _log4db2_ without including this as a dependency?
 
 * Answer:
- * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically. For example, you can create a global variable in your set of routines that indicates if the logger system is used. In production is FALSE, in development is TRUE. Once the routine passed the TRUE, it will call dynamically _log4db2_ and this will register the messages according your configuration.
+  * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically. For example, you can create a global variable in your set of routines that indicates if the logger system is used. In production is FALSE, in development is TRUE. Once the routine passed the TRUE, it will call dynamically _log4db2_ and this will register the messages according your configuration.
 
 The overhead in production (when installing) is just to check a global variable.
 
 ## Errors in `db2diag.log` while installing
 
 * Context:
- * You are installing the utility and you are monitoring the diagnostic file.
+  * You are installing the utility and you are monitoring the diagnostic file.
 
 * Question:
- * What is the meaning of the following messages?
+  * What is the meaning of the following messages?
 
 `db2diag.log`:
 
@@ -111,15 +111,15 @@ The overhead in production (when installing) is just to check a global variable.
 ## Time travel ##
 
 * Context:
- * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
- * Time Travel is a DB2 feature that saves the previous values of a table.
- * How to deal with temporal data (not temporary.)
+  * _Log4db2_ allows to write any kind of message in the logs, and it can be part of a trigger.
+  * Time Travel is a DB2 feature that saves the previous values of a table.
+  * How to deal with temporal data (not temporary.)
 
 * Question:
- * If _log4db2_ is configured inside a trigger, in a way that the utility records every change on the table (inserts, updates, deletes), what is the advantage of using _log4db2_ instead of Time Travel?
+  * If _log4db2_ is configured inside a trigger, in a way that the utility records every change on the table (inserts, updates, deletes), what is the advantage of using _log4db2_ instead of Time Travel?
 
 * Answer:
- * The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
+  * The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
 With _log4db2_ is possible to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. But also _log4db2_ could configured to record only context information.
 
@@ -130,7 +130,7 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 ## Error Implicitly Hidden
 
 * Context
- * I downloaded the code from GitHub and ran the intaller.
+  * I downloaded the code from GitHub and ran the intaller.
 
     CREATE TABLE LOGS ( DATE CHAR(13) FOR BIT DATA NOT NULL IMPLICITLY HIDDEN, LEVEL_ID SMALLINT, LOGGER_ID SMALLINT, 
     MESSAGE VARCHAR(512) NOT NULL ) IN LOG_DATA_SPACE
@@ -140,10 +140,10 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
     CHANGE TIMESTAMP").  SQLSTATE=42867
 
 * Question
- * When I run the installer, I got this in the 01-Tables.sql file. What is the problem?
+  * When I run the installer, I got this in the 01-Tables.sql file. What is the problem?
 
 * Answer
- * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
+  * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
 
     . ./install v9_7
 
