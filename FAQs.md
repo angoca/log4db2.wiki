@@ -11,7 +11,6 @@
   * With `DBMS_OUTPUT`, you do not have control when the messages are going to be written in Sysout.
   * With `DBMS_OUTPUT`, you do not have other options to write message (persistence, for example).
   * When using `DBMS_OUTPUT`, the configuration does not have a very low granularity, you just active all output, or nothing.
-  * When using `DBMS_OUTPUT` you depend on a non-Express-C edition.
   * You need an interactive session to use `DBMS_OUTPUT`. With _log4db2_, you can use from any type of client.
   * `DBMS_OUTPUT` could contaminate real important Sysout messages.
   * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress.
@@ -30,7 +29,7 @@ This is a good article about what a logging framework should be (focused for Ora
   * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
   * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
   * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
-  * Finally, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
+  * Otherwise, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
 
 ## Transaction logging ##
 
@@ -41,11 +40,14 @@ This is a good article about what a logging framework should be (focused for Ora
   * How can I improve the performance of writing messages in the `LOGS` table?
 
 * Answer:
-  * You can remove the transaction logging capabilities of this table; however, you have to be sure of all possible cases.
+  * You can remove the transaction logging capabilities of this table (NOT LOGGED INITIALLY); however, you have to be sure of all possible cases.
 
-For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. You should be prepared to recreate the table in the old standby-new primary in order to use it.
+For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. 
+You should be prepared to recreate the table in the old standby-new primary in order to use it.
 
 The same occurs when doing a restore+rollforward, the table will not be accessible.
+
+Also, if you are using some kind of replication, this table will not be available.
 
 For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html
 
@@ -59,9 +61,14 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
   * Can I use _log4db2_ without including this as a dependency?
 
 * Answer:
-  * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically. For example, you can create a global variable in your set of routines that indicates if the logger system is used. In production is FALSE, in development is TRUE. Once the routine passed the TRUE, it will call dynamically _log4db2_ and this will register the messages according your configuration.
+  * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically (EXECUTE IMMEDIATE). 
+For example, you can create a global variable in your set of routines that indicates if the logger system is used. 
+In Production environment is FALSE but, in Development environment is TRUE. 
+Once the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according your configuration.
 
-The overhead in production (when installing) is just to check a global variable.
+The overhead in Production (when installing) is just to check a global variable.
+
+Remember, if you set to to True, and you do not have _log4db2_ installed, then _Db2_ will raise an SQL exception.
 
 ## Errors in `db2diag.log` while installing
 
@@ -79,7 +86,7 @@ The overhead in production (when installing) is just to check a global variable.
     FUNCTION: DB2 UDB, relation data serv, sqlr_init_tstat, probe:14777
 
 * Answer:
- * They are normal, however the origin of these messages is unknown. They are produced when executing the following files:
+  * They are normal, however the origin of these messages is unknown. They are produced when executing the following files:
 
 `01-Tables.sql`:
 
@@ -96,8 +103,8 @@ The overhead in production (when installing) is just to check a global variable.
       IN MESSAGE ANCHOR MESSAGE
       )
 
- * References cursor.
- * GET_LOGGER_DATA function.
+  * References cursor.
+  * GET_LOGGER_DATA function.
 
 `09-AdminBody.sql`
 
@@ -105,8 +112,8 @@ The overhead in production (when installing) is just to check a global variable.
       PROCEDURE RESET_TABLES (
       )
 
- * Delete at `LOGDATA.CONF_APPENDERS`, `LOGDATA.APPENDERS`, `LOGDATA.LEVELS`.
- * Insert at `LOGDATA.REFERENCES`.
+  * Delete at `LOGDATA.CONF_APPENDERS`, `LOGDATA.APPENDERS`, `LOGDATA.LEVELS`.
+  * Insert at `LOGDATA.REFERENCES`.
 
 ## Time travel ##
 
@@ -130,7 +137,9 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
 ## Error Implicitly Hidden
 
 * Context
-  * I downloaded the code from GitHub and ran the intaller.
+  * I downloaded the code from GitHub and ran the installer.
+
+Output:
 
     CREATE TABLE LOGS ( DATE CHAR(13) FOR BIT DATA NOT NULL IMPLICITLY HIDDEN, LEVEL_ID SMALLINT, LOGGER_ID SMALLINT, 
     MESSAGE VARCHAR(512) NOT NULL ) IN LOG_DATA_SPACE
@@ -140,15 +149,17 @@ The conclusion is, the best is to use both. In one side, with Time Travel - Syst
     CHANGE TIMESTAMP").  SQLSTATE=42867
 
 * Question
-  * When I run the installer, I got this in the 01-Tables.sql file. What is the problem?
+  * When I run the installer, I got this in the `01-Tables.sql` file. What is the problem?
 
 * Answer
   * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
 
     . ./install v9_7
 
-When running the installer in a Db2 v9.7 wihtout that option could also raise an error in the 06-GET_LOGGER.sql file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
+When running the installer in a Db2 v9.7 wihtout that option could also raise an error in the `06-GET_LOGGER.sql` file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
 
 ## Performance - Deterministic ##
 
-You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`. However, the configuration cannot be changed dynamically which in most of the cases is not a problem. The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
+You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`.
+However, the configuration cannot be changed dynamically which in most of the cases is not a problem.
+The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
