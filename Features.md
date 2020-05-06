@@ -101,7 +101,11 @@ More information:
 
 ## Message pattern layout is configurable
 
-The generated messages can contain contextual information of the execution environment. The messages can include the username that established the connexion, the server name, the database hour, etc. All these values can be configured thanks to the configuration flexibility of the utility. Not all appenders use pattern layout, because they write the messages and their information in other format.
+The generated messages can contain contextual information of the execution environment. 
+The messages can include the username that established the connexion, the server name, the database hour, etc. 
+All these values can be configured thanks to the configuration flexibility of the utility.
+
+Note: Not all appenders use pattern layout, because they write the messages and their information in other format.
 
 More information:
 
@@ -123,7 +127,8 @@ More information:
 
 ## Set of error codes
 
-The utility uses its own set of error codes. They are describe in the section Error codes, and they explain the reason of the errors and what the user can do.
+The utility uses its own set of error codes. 
+They are describe in the section Error codes, and they explain the reason of the errors and what the user can do.
 
 More information:
 
@@ -132,7 +137,9 @@ More information:
 
 ## Completely configurable from the database
 
-The configuration is stored in a set of tables in the same database, where the relations between the tables is very easy to understand. It is not necessary to deal with configuration files, formatting XML files, or similar things. You just need to perform DML (insert / update / delete) operation in a very small set of tables.
+The configuration is stored in a set of tables in the same database, where the relations between the tables is very easy to understand.
+It is not necessary to deal with configuration files, formatting XML files, or similar things.
+You just need to perform DML (insert / update / delete) operations in a very small set of tables.
 
 The default installation comes with a basic configuration ready to use.
 
@@ -143,7 +150,8 @@ More information:
 
 ## Configuration is changed dynamically
 
-The configuration can be changed dynamically without recycling the database (disconnect all users and deactivate.) You just need to put the required configuration in the tables, and the utility automatically will reload the values.
+The configuration can be changed dynamically without recycling the database (disconnect all users and deactivate.)
+You just need to put the required configuration in the tables, and the utility automatically will reload the values.
 
 More information:
 
@@ -153,19 +161,29 @@ More information:
 
 ## Sensitive information is not exposed
 
-The log messages on certain occasions contain sensitive information. These messages could travel on the network without any encryption or be written in places where there is a low or non-existent security. Because of the nature of this utility that is installed inside the database, then the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges, that user could the authorized or deny to access and manipulate the logs. Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
+The log messages on certain occasions contain sensitive information.
+These messages could travel on the network without any encryption or be written in places where there is a low or non-existent security schema.
+Because of the nature of this utility that is installed inside the database, the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges it has, this user could have been authorized or denied to access and manipulate the logs.
+Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
 
-This utility ensures more the security of the registered events than if another logging system were used. The messages are not transmitted on the network, nor written on flat-files. Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
+This utility ensures more the security of the registered events than if another logging system were used.
+The messages are not transmitted on the network, nor written on flat-files*.
+Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
+
+(* If a different appender from Tables appender is used, the security of the data is not insured.)
 
 ## Traffic network is zero
 
-The messages are generated from routines (stored procedures or functions) inside the database, and those messages do not go out of the server, they stay and are stored there. This implies that _log4db2_ does not generate an overhead on the traffic network.
+The messages are generated from routines (stored procedures or functions) inside the database, and those messages do not go out of the server, they stay and are stored there.
+This implies that _log4db2_ does not generate an overhead on the traffic network.
 
 ## Very low performance impact when a logger is not active
 
-A logger can be configured to not write any message, and when the application calls the utility that uses this logger, it returns the control as fast as possible, without performing unnecessary operations.
+A logger can be configured to not write any message, and when the application calls the utility that uses this logger, it returns the control to the application as fast as possible, without performing unnecessary operations.
 
-When the `LOG` procedure is call, the first operation done is to check if the logger is configured to write. If it is configured, then the whole process to write the log is performed. Instead, if the logger is configured to not write, the utility should not do any more things, just return the control to the caller.
+When the `LOG` procedure is call, the first operation done is to check if the logger is configured to write.
+If it is configured, then the whole process to write the log is performed.
+Instead, if the logger is configured to not register events, the utility do not do anything else, it just return the control to the caller.
 
 More information:
 
@@ -173,7 +191,10 @@ More information:
 
 ## Easy administration
 
-The disk quote used by _log4db2_ you just need to check the database health, specifically the tablespace where the messages are written. But it is even easier with the more recent DB2 versions, because they expand the tablespaces automatically. Thus you just need to have enough disk space for the database. Also, you can delete all messages from the `LOGS` table, and that's all. You do not have to deal with external files that do not stop growing.
+The disk quota used by _log4db2_ you just need to check the database health, specifically the tablespace where the messages are written.
+But it is even easier with the more recent DB2 versions, because they expand the tablespaces automatically. Thus you just need to have enough disk space for the database.
+Also, you can delete all messages from the `LOGS` table, and that's all.
+You do not have to deal with external files that do not stop growing.
 
 The _log4db2_ configuration is done via a set of tables. You just need to execute a set of UPDATEs, or sometimes INSERTs/DELETEs depending on your requirements. But the global configuration is easy to do.
 
@@ -183,7 +204,9 @@ More information:
 
 ## Configuration is stored in a memory cache
 
-The configuration parameters are used in each call made to the utility, however this does **not** imply that the configuration table is read in each call. The configuration parameters are stored in an internal cache (array) and this allows to keep the values in memory, reducing the quantity of IO operations. The configuration parameters are refreshed from time to time, by reading the values from the table.
+The configuration parameters are used in each call made to the utility, however this does **not** imply that the configuration table is read in each call.
+The configuration parameters are stored in an internal cache (array) and this allows to keep the values in memory, reducing the quantity of IO operations.
+The configuration parameters are refreshed from time to time, by reading the values from the table.
 
 More information:
 
@@ -191,11 +214,14 @@ More information:
 
 ## Maximum 3 levels of cascade calls
 
-The `LOG` and `GET_LOGGER` procedures use a maximum of 3 cascade levels, which does not impact the quantity of nested calls. Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).) Because of this, the usage of 3 nested calls is not that much.
+The `LOG` and `GET_LOGGER` procedures use a maximum of 3 cascade levels, which does not impact the quantity of nested calls.
+Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).)
+Because of this, the usage of 3 nested calls is not that much.
 
 If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
 
-However, the other features, like changing the level of a big hierarchy could imply a recursion and arrive to  more than 64 nesting calls. For this reason, it is recommended to use a very big hierarchy; with more than 20 levels, the hierarchy starts to become difficult to understand.
+However, the other features, like changing the level of a big hierarchy could imply a recursion and arrive to  more than 64 nesting calls.
+For this reason, it is not recommended to use a very big hierarchy; with more than 20 levels, the hierarchy starts to become difficult to understand and longer to process.
 
 More information:
 
@@ -203,7 +229,8 @@ More information:
 
 ## All objects types are anchored to a few ones
 
-Stored procedure and functions uses data types that are anchored to tables or some global defined data types. It helps to change the values of those elements, in a way that you just need to replace in one place, and everything will use the new data type.
+Stored procedure and functions uses data types that are anchored to tables or some global defined data types.
+It helps to change the values of those elements, in a way that you just need to replace in one place, and everything will use the new data type.
  
 More information:
 
@@ -211,7 +238,7 @@ More information:
 
 ## Installation is done with just the DDL / DML file
 
-In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: http://code.google.com/p/log4db2/downloads/list
+In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: https://github.com/angoca/log4db2/releases/latest
 
 It is not necessary to install a driver, nor to have a specific application, nor to have special permission on the operative system or file system. The only necessary thing is to have access to the database where the utility will be installed, and have the enough privileges to execute the process.
 
@@ -271,7 +298,7 @@ The basic functionality of this utility is completely written in SQL-PL. This br
  * The source code can be acceded / read / analyzed from the catalog tables.
  * The installation is easier and it does not require special permission on the DB2 installation directory.
  * It can be modified easily, and in the same way, new releases can be applied easily.
- * There is not memory leaks (It depends on the PVM.)
+ * There is not memory leaks (It depends on the db2pvm.)
  * The utility does not impact the database security. In contrast, the utility uses the same security schema.
  * Ready to use after restoring the database in a new environment.
 
