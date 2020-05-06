@@ -15,6 +15,10 @@ For more information about installing, you can visit:
 
 # Preparing
 
+There is nothing to prepare to install _log4db2_. You just need a small space in the database, and the necessary rights. However, there are not other tools as prerequisites.
+
+# Installing
+
 First you need to connect to your database:
 
     db2 connect to mydb
@@ -52,6 +56,24 @@ For more information about how to install _log4db2_ you can visit:
 
 * [Install](Install) section.
 * [FAQs](FAQs) section.
-* [Error codes](Error-codes) section.
-* [Special tricks to install](Special-tricks-to-install) section.
 
+# Calling from code
+
+
+
+For more information about how to develop code with _log4db2_ you can visit:
+
+* [API](API) section.
+* [Examples](Examples) section.
+
+# Looking at the logs
+
+
+
+For more information about how to administer during the execution of _log4db2_ you can visit:
+
+* [API](API) section.
+* [Configuration](Configuration) section.
+* [Error codes](Error-codes) section.
+* [Examples](Examples) section.
+* [Features](Features) section.
