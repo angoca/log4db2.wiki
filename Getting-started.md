@@ -76,7 +76,7 @@ For more information about how to develop code with _log4db2_ you can visit:
 
 * [API](API) section.
 * [Examples](Examples) section.
-* [Explanatory video](https://www.youtube.com/watch?v=QeZmAiTLqdk)
+* [Explanatory video](https://www.youtube.com/watch?v=QeZmAiTLqdk).
 
 # Dealing with logs
 
@@ -132,4 +132,4 @@ For more information about how to administer during the execution of _log4db2_ y
 * [Error codes](Error-codes) section.
 * [Examples](Examples) section.
 * [Features](Features) section.
-* [Explanatory video](https://www.youtube.com/watch?v=QeZmAiTLqdk)
+* [Explanatory video](https://www.youtube.com/watch?v=QeZmAiTLqdk).
