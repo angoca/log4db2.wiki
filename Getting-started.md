@@ -99,7 +99,13 @@ Because the default logs are written in a table, the logs are deleted as normal 
 
 ## Changing the log levels
 
-There are different levels to log, and this status is kept in the following tables:
+You can change a specific logger by providing its name and it new level:
+
+    CALL logadmin.register_logger('com.github.angoca.log4db2', 5);
+
+These changes are not taken immediately, but there is a mechanism that takes into account the values periodically (Cache).
+
+There are different levels to log an event, and this status is kept in the following tables:
 
     SELECT *
       FROM logdata.conf_loggers ;
@@ -108,17 +114,6 @@ There are different levels to log, and this status is kept in the following tabl
 
 The CONF_LOGGERS table keeps the configuration, and the CONF_LOGGERS_EFFECTIVE table specifies dynamically the value for each member of the hierarchy.
 The CONF_LOGGERS_EFFECTIVE table is changed each time the CONF_LOGGERS table is modified, via triggers.
-To change the CONF_LOGGERS table, you just need to perfor UID operations:
-
-    INSERT INTO logdata.conf_loggers
-      (logger_id, name, parent_id, level_id) VALUES
-      (2, 'com', 1, 2),
-      (3, 'github', 2, 3);
-    UPDATE logdata.conf_loggers
-      SET level_id = 4
-      WHERE logger_id = 3;
-
-These changes are not taken immediately, but there is a mechanism that takes into account the values periodically.
 
 ## References
 
