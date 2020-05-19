@@ -91,6 +91,14 @@ Also, you can view the logs with the following stored procedure:
 
     CALL logadmin.logs() ;
 
+### Real time
+
+To continuosly mointor what is happening in the table, you can use this stored procedure:
+
+    CALL logadmin.next_logs;
+
+This is the equivalent of `tail -f` and for this reason this can be integrated in a `watch` like command that polls the table periodically.
+
 ## Deleting the logs
 
 Because the default logs are written in a table, the logs are deleted as normal rows:
