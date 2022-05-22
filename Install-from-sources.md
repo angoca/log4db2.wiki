@@ -57,7 +57,7 @@ After the installation, all statements should have been successful.
 
 ## Run test
 
-Once you have installed the program, you can execute the tests to verify the tool.
+Once you have installed the utility, you can execute the tests to verify the code.
 
 ### Prerequisites
 
