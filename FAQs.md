@@ -62,7 +62,7 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
 
 * Answer:
   * The only way to not increase the number of dependencies at installation time, is by calling other routines dynamically (EXECUTE IMMEDIATE). 
-For example, you can create a global variable in your set of routines that indicates if the logger system is used. 
+For example, you can create a global variable in your set of routines that indicates if the logger utility is used. 
 In a production environment will be FALSE, and in a development environment will be TRUE. 
 Once the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according to your configuration.
 
