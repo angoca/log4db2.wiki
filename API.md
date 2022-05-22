@@ -25,24 +25,23 @@ Signature | Type | Description
 
 ## Administration
 
-The following procedures and functions are used for the utility administration.
+The following procedures and functions are used for utility administration.
 
 Module | Routine name | Type | Description
 ----|----|----|----
-`LOGGER` | `ACTIVATE_CACHE ()` | Proc | Activates the cache.
-`LOGGER` | `DEACTIVATE_CACHE ()` | Proc | Cleans the cache and deactivates it.
-`LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. For testing purposes.
-`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level.
-`LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key.
-`LOGGER` | `GET_LAST_EXECUTION_ORDER` | | TODO
-`LOGGER` | `DELETE_LOGGERS` | | TODO
-`LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger with all its descendants.
+`LOGGER` | `ACTIVATE_CACHE ()` | Proc | Activates the cache. The cache is a memory area where the loggers are kept for faster access.
+`LOGGER` | `DEACTIVATE_CACHE ()` | Proc | Cleans the cache and deactivates it. This means that the logger should be retrieved standard SQL, which means that could be on bufferpool or not.
+`LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. Used for testing purposes.
+`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given level is 'mydb.mytenant.myschema.myobject' it will return 'mydb.mytenant.myschema'.
+`LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key (name).
+`LOGGER` | `DELETE_LOGGERS` | | Deletes all registered loggers, except root. This is used for testing purposes.
+`LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger and all its descendants.
 `LOGGER` | `REFRESH_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
-`LOGGER` | `SHOW_CACHE ()` | Proc | Shows the content of the logger cache if it is currently used.
-`LOGGER` | `SHOW_CONF ()` | Proc | Shows the current content of the configuration cache, and information about its refreshness.
-`LOGGER` | `UNLOAD_CONF ()` | Proc | Unloads the configuration from caches. This is for testing purposes.
+`LOGGER` | `SHOW_CACHE ()` | Proc | Shows the content of the logger cache, if it is currently used.
+`LOGGER` | `SHOW_CONF ()` | Proc | Shows the current content of the configuration cache and information about its freshness.
+`LOGGER` | `UNLOAD_CONF ()` | Proc | Unloads the configuration from caches. This is used for testing purposes.
 `LOGADMIN` | `LOGS (LENGTH SMALLINT DEFAULT 72, QTY SMALLINT DEFAULT 100, MIN_LEVEL SMALLINT)` | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
 `LOGADMIN` | `NEXT_LOGS (LENGTH SMALLINT DEFAULT 72, MIN_LEVEL SMALLINT)` | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
-`LOGADMIN` | `REGISTER_LOGGER (NAME VARCHAR(256), LEVEL SMALLINT)` | Proc | Register a logger and specify a level to it.
-`LOGADMIN` | `RESET_TABLES ()` | Proc | Deletes all rows, and leave the basis tables as they were after the installation.
+`LOGADMIN` | `REGISTER_LOGGER (NAME VARCHAR(256), LEVEL SMALLINT)` | Proc | Register a logger and specify a level.
+`LOGADMIN` | `RESET_TABLES ()` | Proc | Deletes all rows, and leave the basic tables as they were after the installation.
 `LOGADMIN` | `SHOW_LOGGERS ()` | Proc | Returns a list of the loggers registered in the utility.
