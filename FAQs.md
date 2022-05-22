@@ -94,7 +94,7 @@ Remember, if you set it to True, and you do not have _log4db2_ installed, then _
       VALUES (0, 1);
     RUNSTATS ON TABLE LOGDATA.CONF_APPENDERS ON ALL COLUMNS AND INDEXES ALL;
 
-`05-LOG.sql`
+`05-Log.sql`
 
     ALTER MODULE LOGGER ADD
       PROCEDURE LOG (
