@@ -80,8 +80,8 @@ You do not need to use scripts, you just need to execute the SQL files directly.
     @02-UtilityHeader.sql
     @03-UtilityBody.sql
     @04-Appenders.sql
-    @05-LOG.sql
-    @06-GET_LOGGER.sql
+    @05-Log.sql
+    @06-Get_Logger.sql
     @07-Trigger.sql
     @08-AdminHeader.sql
     @09-AdminBody.sql
