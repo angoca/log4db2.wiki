@@ -4,16 +4,16 @@
   * The routines exist with output messages.
 
 * Question:
-  * Why do I need _log4db2_ instead of continue using `DBMS_OUTPUT`?
+  * Why do I need _log4db2_ instead of continuing using `DBMS_OUTPUT`?
 
 * Answer:
   * When you use `DBMS_OUTPUT` you are only writing the message to the system output.
-  * With `DBMS_OUTPUT`, you do not have control when the messages are going to be written in Sysout.
-  * With `DBMS_OUTPUT`, you do not have other options to write message (persistence, for example).
-  * When using `DBMS_OUTPUT`, the configuration does not have a very low granularity, you just active all output, or nothing.
-  * You need an interactive session to use `DBMS_OUTPUT`. With _log4db2_, you can use from any type of client.
-  * `DBMS_OUTPUT` could contaminate real important Sysout messages.
-  * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress.
+  * With `DBMS_OUTPUT`, you do not have control over when the messages are going to be written in Sysout.
+  * With `DBMS_OUTPUT`, you do not have other options to write a message (persistence, for example).
+  * When using `DBMS_OUTPUT`, the configuration does not have a low granularity; you just active all output or nothing.
+  * You need an interactive session from CLP to use `DBMS_OUTPUT`. With _log4db2_, you can use any type of database client.
+  * `DBMS_OUTPUT` could "contaminate" real important Sysout messages.
+  * The output of `DBMS_OUTPUT` is retrieved once the execution is finished. With _log4db2_ you can see the progress in real time.
 
 This is a good article about what a logging framework should be (focused for Oracle): http://radiofreetooting.blogspot.fr/2005/06/oracle-logging-in-plsql.html
 
@@ -27,8 +27,8 @@ This is a good article about what a logging framework should be (focused for Ora
 
 * Answer:
   * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
-  * If you do not have this script in your server, you can download any release from https://sourceforge.net/projects/log4db2/files/ and then execute the `uninstall` script.
-  * Also, you can copy/paste the code from the forge, and put it in a file and then execute it.
+  * If you do not have this script on your server, you can download any release from https://github.com/angoca/log4db2/releases, and once extracted you can execute the `uninstall` script.
+  * Also, you can copy/paste the code from the repository, put it in a file, and then execute it.
   * Otherwise, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
 
 ## Transaction logging ##
@@ -42,8 +42,8 @@ This is a good article about what a logging framework should be (focused for Ora
 * Answer:
   * You can remove the transaction logging capabilities of this table (NOT LOGGED INITIALLY); however, you have to be sure of all possible cases.
 
-For example, if using HADR, that table is not replicated, but in the case of a takeover, the table cannot be accessed. 
-You should be prepared to recreate the table in the old standby-new primary in order to use it.
+For example, if using HADR, that table will not be replicated, but in the case of a takeover, the table cannot be accessed. 
+Therefore, you should be prepared to recreate the table in the old standby-new primary in order to use it.
 
 The same occurs when doing a restore+rollforward, the table will not be accessible.
 
@@ -55,20 +55,20 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
 
 * Context:
   * You have a set of routines and you want to include log some messages.
-  * When installing, your routines cannot increases the dependencies to other frameworks.
+  * When installing, your routines cannot increase the dependencies on other frameworks.
 
 * Question:
   * Can I use _log4db2_ without including this as a dependency?
 
 * Answer:
-  * The only way to not increase the quantity of dependencies at installation time, is by calling other routines dynamically (EXECUTE IMMEDIATE). 
+  * The only way to not increase the number of dependencies at installation time, is by calling other routines dynamically (EXECUTE IMMEDIATE). 
 For example, you can create a global variable in your set of routines that indicates if the logger system is used. 
-In Production environment is FALSE but, in Development environment is TRUE. 
-Once the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according your configuration.
+In a production environment will be FALSE, and in a development environment will be TRUE. 
+Once the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according to your configuration.
 
 The overhead in Production (when installing) is just to check a global variable.
 
-Remember, if you set to to True, and you do not have _log4db2_ installed, then _Db2_ will raise an SQL exception.
+Remember, if you set it to True, and you do not have _log4db2_ installed, then _Db2_ will raise an SQL exception.
 
 ## Errors in `db2diag.log` while installing
 
@@ -128,11 +128,11 @@ Remember, if you set to to True, and you do not have _log4db2_ installed, then _
 * Answer:
   * The temporal data feature, specifically when using Time Travel - System Time, writes the changes of the row (previous values), but this feature does not keep information about the context of the modification.
 
-With _log4db2_ is possible to record not only the values on the row, but also the context values of the modification, as the user who performed the change, the machine where the sentence was issued, etc. But also _log4db2_ could configured to record only context information.
+With _log4db2_ is possible to record not only the values on the row but also the context values of the modification, such as the user who performed the change, the machine where the sentence was issued, etc. Also _log4db2_ could be configured to record only context information.
 
-In addition, the data written by Time Travel - System Time persists on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered as deletable if necessary; this means that if they are removed they will not impact the business history.
+In addition, the data written by Time Travel - System Time persists on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered deletable if necessary; this means that if they are removed they will not impact the business history.
 
-The conclusion is, the best is to use both. In one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, thus it is better that this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way the logs can be deleted without problem.
+The conclusion is, that the best is to use both. On one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, therefore it is better if this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way, the logs can be deleted without a problem.
 
 ## Error Implicitly Hidden
 
@@ -154,12 +154,12 @@ Output:
 * Answer
   * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
 
-    . ./install v9_7
+    . ./install -v9_7
 
-When running the installer in a Db2 v9.7 wihtout that option could also raise an error in the `06-GET_LOGGER.sql` file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
+When running the installer in a Db2 v9.7 without that option could also raise an error in the `06-Get_Logger.sql` file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
 
 ## Performance - Deterministic ##
 
 You can improve the performance of the utility if many of the functions are changed from `NOT DETERMINISTIC` to `DETERMINISTIC`.
-However, the configuration cannot be changed dynamically which in most of the cases is not a problem.
+However, the configuration cannot be changed dynamically which in most the cases is not a problem.
 The functions that can be changed to `DETERMINISTIC` are clearly indicated in the code.
