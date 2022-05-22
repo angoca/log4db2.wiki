@@ -16,11 +16,10 @@ Because I am convinced that this problem has been raised by other people, I want
 
 This is a difficult part because this is the way the people will identify the project. I always say that the name of a project is like the name of a son, you have to be comfortable with it when you talk about it. Thus, I make the decision to call him like the other projects ported from log4j: log4db2.
 
-To give a meaningful description is also difficult because, in Db2, the word logging has a specific meaning about transaction logging. If it is not that word, it also has the meaning of the messages in the db2diag file. But, like the similar tools for other databases, they call them logging utility (Wikipedia calls log4j like that.) However, I have the possibility to give another description:
+To give a meaningful description is also difficult because, in Db2, the word logging has a specific meaning about transaction logging. If it is not that word, it also has the meaning of the messages in the db2diag file. But, like the similar utilities for other databases, they call them logging 'utility' (Wikipedia calls log4j like that.) However, I have the possibility to give another description:
 
  * log4db2: a logging framework written in SQL-PL for DB2 LUW.
  * log4db2: a logging library written in SQL-PL for DB2 LUW.
- * log4db2: a logging utility written in SQL-PL for DB2 LUW.
  * log4db2: a logging engine written in SQL-PL for DB2 LUW.
  * log4db2: a logging facility written in SQL-PL for DB2 LUW.
  * log4db2: a logging system written in SQL-PL for DB2 LUW.
