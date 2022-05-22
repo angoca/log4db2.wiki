@@ -1,10 +1,10 @@
-This is a 5 minutes guide to get started with _log4db2_.
+This is a 5 minutes guide to getting started with _log4db2_.
 
 # Downloading
 
 You can download _log4db2_from [Releases](https://github.com/angoca/log4db2/releases).
 
-One you have download the file, you need to extract it. In Linux:
+Once you have downloaded the file, you need to extract it. In Linux:
 
 `tar -xvf log4db2.tar.gz`
 
@@ -15,11 +15,11 @@ For more information about installing, you can visit:
 
 # Preparing
 
-There is nothing to prepare to install _log4db2_. You just need a small space in the database, and the necessary rights. There are not other tools as prerequisites.
+There is nothing to prepare to install _log4db2_. You just need a small space in the database and the necessary rights. There are no other tools as prerequisites.
 
 # Installing
 
-First you need to connect to your database:
+First, you need to connect to your database:
 
     db2 connect to mydb
 
@@ -93,11 +93,11 @@ Also, you can view the logs with the following stored procedure:
 
 ### Real time
 
-To continuosly mointor what is happening in the table, you can use this stored procedure:
+To continuously monitor what is happening in the table, you can use this stored procedure:
 
     CALL logadmin.next_logs;
 
-This is the equivalent of `tail -f` and for this reason this can be integrated in a `watch` like command that polls the table periodically.
+This is the equivalent of `tail -f` and for this reason, this can be integrated into a `watch` like a command that polls the table periodically.
 
 ## Deleting the logs
 
@@ -107,7 +107,7 @@ Because the default logs are written in a table, the logs are deleted as normal 
 
 ## Changing the log levels
 
-You can change a specific logger by providing its name and it new level:
+You can change a specific logger by providing its name and its new level:
 
     CALL logadmin.register_logger('com.github.angoca.log4db2', 5);
 
