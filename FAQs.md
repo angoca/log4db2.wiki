@@ -26,7 +26,7 @@ This is a good article about what a logging framework should be (focused for Ora
   * How can I uninstall the utility once it is installed on the database, and I do not have the sources on the server.
 
 * Answer:
-  * The easiest way to uninstall the application is via the `uninstall` script that is provided in each release.
+  * The easiest way to uninstall the utility is via the `uninstall` script that is provided in each release.
   * If you do not have this script on your server, you can download any release from https://github.com/angoca/log4db2/releases, and once extracted you can execute the `uninstall` script.
   * Also, you can copy/paste the code from the repository, put it in a file, and then execute it.
   * Otherwise, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
