@@ -22,7 +22,7 @@ Normally, the developers put many flags (Output) in the code to track the progre
 More information:
 
 * Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 
 ## Configurable logger levels
 
@@ -80,7 +80,7 @@ More information:
 
 * APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 * Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
-* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 * [Writing appenders](WrittingAppender).
 
 ## Appender to write to file
@@ -146,7 +146,7 @@ The default installation comes with a basic configuration ready to use.
 More information:
 
 * Tables - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 
 ## Configuration is changed dynamically
 
@@ -155,7 +155,7 @@ You just need to put the required configuration in the tables, and the utility a
 
 More information:
 
-* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 * Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
 * Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql
 
@@ -187,7 +187,7 @@ Instead, if the logger is configured to not register events, the utility do not 
 
 More information:
 
-* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 
 ## Easy administration
 
@@ -225,7 +225,7 @@ For this reason, it is not recommended to use a very big hierarchy; with more th
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql (SQLState 54038)
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql (SQLState 54038)
 
 ## All objects types are anchored to a few ones
 
@@ -323,7 +323,7 @@ The transactions of the utility have been designed to last the minimum, with few
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 
 ## Low quantity of lock generation
 
@@ -331,7 +331,7 @@ The utility functionality does not incur in the usage of big quantity of locks. 
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 
 ## Commit independent - Autonomous transactions
 
@@ -342,7 +342,7 @@ This feature is activated by default, but the `autonomousLogging` configuration 
 More information:
 
 * Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-LOG.sql
+* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
 * Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
 
 ## Open source
