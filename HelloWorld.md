@@ -30,6 +30,6 @@ This is the easiest way to check the log messages.
 
     db2 "call logadmin.logs()"
 
-Check the [Usage section](Usage) for more information about the levels, how to access the messages and configure the utility.
+Check the [Usage section](Usage) for more information about the levels, and how to access the messages and configure the utility.
 
-For more advises about how to use _log4db2_ please visit the [Tips section](Tips).
+For more advice about how to use _log4db2_ please visit the [Tips section](Tips).
