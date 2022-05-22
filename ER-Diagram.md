@@ -69,9 +69,9 @@ The utility uses a set of tables to store the messages and the configuration. Th
 
 ![ER diagram in PNG](https://raw.githubusercontent.com/angoca/log4db2/master/doc/ER-diagram.png)
 
-Remember that the real names of the tables are in plural, but in a E/R diagram are in singular.
+Remember that the real names of the tables are in plural, but in an E/R diagram are in singular.
 
-All these tables except `LOGS` are in the `LOGGER_SPACE` tablespace. `LOGS` is in the `LOG_DATA_SPACE` tablespace that has different characteristics to improve the performance while writing. The tablespace with 8KB page size was selected because it could contain minimum 29 rows (when the message uses the full capacity), and a maximum of 255 when the messages are very short (Without compression, in row-store, in regular tablespace)
+All these tables except `LOGS` are in the `LOGGER_SPACE` tablespace. `LOGS` is in the `LOG_DATA_SPACE` tablespace that has different characteristics to improve the performance while writing. The tablespace with 8 KB page size was selected because it could contain minimum 29 rows (when the message uses the full capacity), and a maximum of 255 when the messages are very short (Without compression, in row-store, in regular tablespace-not large).
 
 The `LOG_HIST` table is created like `LOG`, but at that time, two more columns are added in order to enable the temporal capabilities.
 
