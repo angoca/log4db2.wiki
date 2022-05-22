@@ -15,7 +15,7 @@ You should create a stored procedure that will be called from the LOG stored pro
  * `MESSAGE ANCHOR LOGDATA.LOGS.MESSAGE` (VARCHAR(512))
  * `CONFIGURATION ANCHOR LOGDATA.CONF_APPENDERS.CONFIGURATION` (XML)
 
-Here, an example:
+Here, is an example:
 
     /**
      * Description of Log My Appender
@@ -23,7 +23,7 @@ Here, an example:
      * IN LOGGER_ID
      *   Identification of the associated logger.
      * IN LEVEL_ID
-     *   Identification of the associates level.
+     *   Identification of the associated level.
      * IN MESSAGE
      *   Descriptive message to write in the log table.
      * IN CONFIGURATION
@@ -47,7 +47,7 @@ Here, an example:
       -- Body of My Appender.
      END P_MY_APPENDER @
 
-It is recommended to create this stored procedure with the option `PUBLISH`, in this way you can test its behavious without using the utility.
+It is recommended to create this stored procedure with the option `PUBLISH`, in this way you can test its behaviour without using the utility.
 
 This stored procedure cannot be marked as autonomous because there is restriction to create Autonomous procedures with XML parameters: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0008329.html (Autonomous routine restrictions).
 
