@@ -1,6 +1,6 @@
 The code is distributed according to the Maven's Standard Directory Layout. This allows developers (Specifically Java developers) to identify where each component is stored following the 'Convention over Configuration' pattern.
 
-These instructions describe how to install the application from the source code.
+These instructions describe how to install the utility from the source code.
 
 First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  https://github.com/angoca/log4db2/archive/master.zip
 
