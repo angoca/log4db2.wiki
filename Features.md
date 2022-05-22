@@ -61,7 +61,7 @@ More information:
 
 ## Different types of appenders
 
-The utility can not only send messages to a table but also they can be sent to other mechanisms. This allows for integration _log4db2_ with other logging systems.
+The utility can not only send messages to a table but also they can be sent to other mechanisms. This allows for integration _log4db2_ with other logging utilities.
 
 **NOTE**: This implies the usage of external stored procedures that require extra privileges to be installed.
 
@@ -166,7 +166,7 @@ These messages could travel on the network without any encryption or be written 
 Because of the nature of this utility that is installed inside the database, the messages share the same security schema of the database; at least a user should be authenticated and depending on the authorities and privileges it has, this user could have been authorized or denied to access and manipulate the logs.
 Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
 
-This utility ensures the security of the registered events than if another logging system were used.
+This utility ensures the security of the registered events better than if other logging utilities were used.
 The messages are not transmitted on the network, nor written on flat-files*.
 Instead, they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
