@@ -15,9 +15,9 @@ More information:
 
 ## Different Log levels
 
-The utility has different log levels that allows to configure which levels should be written and which not. This feature allows to change dynamically the possibility to write for certain log levels, this means that some calls to the utility do not end with a message written in the `LOG` table or similar mechanism. This is very useful because an application could be developed with many log messages with different log levels, and the application will run exactly the same in different environments, DEV, TEST and PROD. And the best is the applications will not be modified to put it on Production; the only thing to do when changing the environment is to change the _log4db2_ configuration, in order to register the lower levels (WARN, ERROR, FATAL) for the loggers that should be registered.
+The utility has different log levels that allow configuring which levels should be written and which not. This feature allows to change dynamically the possibility to write for certain log levels, this means that some calls to the utility do not end with a message written in the `LOG` table or similar mechanism. This is very useful because an application could be developed with many log messages with different log levels, and the application will run the same in different environments, DEV, TEST, and PROD. And the best is the applications will not be modified to put it on Production; the only thing to do when changing the environment is to change the _log4db2_ configuration, to register the lower levels (WARN, ERROR, FATAL) for the loggers that should be registered.
 
-Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flag could be rewritten again, and this is a heavy process. With _log4db2_, you just write the messages, and according to the configuration, the messages will be or will not be written.
+Normally, the developers put many flags (Output) in the code to track the progress of a process. Once, the code 'works', those flags are deleted because they degrade the performance. However, if a bug is detected in the code, those flags could be rewritten again in the code, and this is a long process. With _log4db2_, you just write the messages in the code, and according to the configuration, the messages will be or will not be processed.
 
 More information:
 
@@ -35,9 +35,9 @@ The utility brings 6 levels by default:
 * `INFO`
 * `DEBUG`
 
-However, these levels can be modified for your own requirements in case you need other names, or other levels in the hierarchy.
+However, these levels can be modified for your requirements in case you need other names or other levels in the hierarchy.
 
-**NOTE**: The levels modification implies that the macros to write in a specific log level could not be appropriate. It is recommended to rewrite the macros according to your own requirements, because the macros works with the logger level ID, but not according to the macro name. For example, if a new hierarchy is: OFF-0, ERROR-1, TRACE-2, the level 1 is modified to write 'error' messages, but the existent `FATAL` macro will write the log messages in the level 1, and the `ERROR` macro will write in the level 2, which is incorrect according the new hierarchy.
+**NOTE**: Levels modification implies that the macros to write in a specific log level could not be appropriate. It is recommended to rewrite the macros according to your requirements, because the macros work with the logger level ID, but not according to the macro name. For example, if a new hierarchy is: OFF-0, ERROR-1, TRACE-2, the level 1 is modified to write 'error' messages, but the existent `FATAL` macro will write the log messages in the level 1, and the `ERROR` macro will write in the level 2, which is incorrect according to the new hierarchy.
 
 More information:
 
@@ -45,7 +45,7 @@ More information:
 
 ## Independent configuration for appenders
 
-The appenders could be configured independently one from another, allowing to write certain messages with one appender, and another messages with another appender. This also allows to have multiple configurations for the same appender (i.e. different layouts for different loggers in the hierarchy.)
+The appenders could be configured independently one from another, allowing to write certain messages with one appender, and other messages with another appender. This also allows having multiple configurations for the same appender (i.e. different layouts for different loggers in the hierarchy.)
 
 More information:
 
@@ -53,17 +53,17 @@ More information:
 
 ## Appender usage according to log level
 
-Not all messages should be sent to all appenders. This allows to configure some appender to receive only low level messages, like the most important. For example, when an error message arrives, it could be logged in the table as the other messages, but also sent by email (SMTPAppender), for example.
+Not all messages should be sent to all appenders. This allows configuring some appenders to receive only low-level messages, like the most important. For example, when an error message arrives, it could be logged in the table as the other messages, but also sent by email (SMTPAppender).
 
 More information:
 
 * CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
 
-## Different type of appenders
+## Different types of appenders
 
-The utility can not only send messages to a table, but also they can be sent to other mechanism. This permits to integrate _log4db2_ with other logging systems.
+The utility can not only send messages to a table but also they can be sent to other mechanisms. This allows for integration _log4db2_ with other logging systems.
 
-**NOTE**: This implies the usage of external stored procedures that requires extra privilege to be installed.
+**NOTE**: This implies the usage of external stored procedures that require extra privileges to be installed.
 
 More information:
 
@@ -72,7 +72,7 @@ More information:
 
 ## Plug-ins system to create additional appenders
 
-The utility has a architecture that can be easily extended to write log message in other mechanisms.
+The utility has an architecture that can be easily extended to write log messages in other mechanisms.
 
 The utility already comes with several options to write via Java, or another logging utility already existent.
 
@@ -85,15 +85,15 @@ More information:
 
 ## Appender to write to file
 
-There is an appender that allows to write messages to a file. The path and filename can be customized by the user.
+There is an appender that allows writing messages to a file. The path and filename can be customized by the user.
 
 More information:
 
 * File Appender - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_UTL_FILE_Create.sql
 
-## Appender to write to created global temporary table (CGTT)
+## Appender to write to create a global temporary table (CGTT)
 
-There is an appender that allows to write messages to a created global temporary table. This reduces the logging, however the messages are not persistent, nor accessible from other connexions.
+There is an appender that allows writing messages to a created global temporary table. This reduces the logging, however, the messages are not persistent, nor accessible from other connections/sessions.
 
 More information:
 
@@ -101,11 +101,11 @@ More information:
 
 ## Message pattern layout is configurable
 
-The generated messages can contain contextual information of the execution environment. 
+The generated messages can contain contextual information about the execution environment. 
 The messages can include the username that established the connexion, the server name, the database hour, etc. 
 All these values can be configured thanks to the configuration flexibility of the utility.
 
-Note: Not all appenders use pattern layout, because they write the messages and their information in other format.
+Note: Not all appenders use pattern layout, because they write the messages and their information in other formats.
 
 More information:
 
@@ -119,7 +119,7 @@ The logger hierarchy is based on a dot-separated string (like the Java packages)
     foo.bar
     foo.toto
 
-In the same way, this allows to group elements that share the same configuration.
+In the same way, this allows the grouping of elements that share the same configuration.
 
 More information:
 
@@ -128,7 +128,7 @@ More information:
 ## Set of error codes
 
 The utility uses its own set of error codes. 
-They are describe in the section Error codes, and they explain the reason of the errors and what the user can do.
+They are described in the section Error codes, and they explain the reason for the errors and what the user can do.
 
 More information:
 
@@ -137,9 +137,9 @@ More information:
 
 ## Completely configurable from the database
 
-The configuration is stored in a set of tables in the same database, where the relations between the tables is very easy to understand.
+The configuration is stored in a set of tables in the same database, where the relations between the tables are very easy to understand.
 It is not necessary to deal with configuration files, formatting XML files, or similar things.
-You just need to perform DML (insert / update / delete) operations in a very small set of tables.
+You just need to perform DML (insert/update/delete) operations in a very small set of tables.
 
 The default installation comes with a basic configuration ready to use.
 
@@ -163,14 +163,14 @@ More information:
 
 The log messages on certain occasions contain sensitive information.
 These messages could travel on the network without any encryption or be written in places where there is a low or non-existent security schema.
-Because of the nature of this utility that is installed inside the database, the messages share the same security schema of the database; at least a user should be authenticated, and depending on the authorities and privileges it has, this user could have been authorized or denied to access and manipulate the logs.
+Because of the nature of this utility that is installed inside the database, the messages share the same security schema of the database; at least a user should be authenticated and depending on the authorities and privileges it has, this user could have been authorized or denied to access and manipulate the logs.
 Only authorized personnel will have access to the sensitive information that could be eventually found in the logs.
 
-This utility ensures more the security of the registered events than if another logging system were used.
+This utility ensures the security of the registered events than if another logging system were used.
 The messages are not transmitted on the network, nor written on flat-files*.
-Instead they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
+Instead, they are stored locally (when using the Tables appender) and this offers a higher protection level to the registered information.
 
-(* If a different appender from Tables appender is used, the security of the data is not insured.)
+(* If a different appender from the Tables appender is used, the security of the data is not insured.)
 
 ## Traffic network is zero
 
@@ -220,8 +220,8 @@ Because of this, the usage of 3 nested calls is not that much.
 
 If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
 
-However, the other features, like changing the level of a big hierarchy could imply a recursion and arrive to  more than 64 nesting calls.
-For this reason, it is not recommended to use a very big hierarchy; with more than 20 levels, the hierarchy starts to become difficult to understand and longer to process.
+However, the other features, like changing the level of a big hierarchy could imply a recursion and arrive to more than 64 nesting calls.
+For this reason, it is not recommended to use a very big hierarchy; with more than 20 levels, the hierarchy starts to become difficult to understand and the process is longer.
 
 More information:
 
@@ -252,11 +252,11 @@ More information:
 
 ## Installation scripts in multiple platforms
 
-The installation scripts are in multiple platforms
+The installation scripts are in multiple platforms:
 
- * Linux - UNIX - MacOS
- * Windows terminal (CMD)
- * Windows PowerShell
+ * Linux - UNIX - MacOS.
+ * Windows terminal (CMD).
+ * Windows PowerShell.
 
 With different types of scripts, the user could choose any platform to work with and integrate _log4db2_ within his job.
 
@@ -266,7 +266,7 @@ More information:
 
 ## Optional administration scripts
 
-There are some script to administer the utility, and they are installed by default. However they could be not installed, and the rest (the core) of the utility works perfectly without them
+There are some script to administer the utility, and they are installed by default. However they could be not installed, and the rest (the core) of the utility works perfectly without them.
 
 More information:
 
@@ -274,7 +274,7 @@ More information:
 
 ## Very well documented code
 
-The code is completely documented. Each routine (Stored procedure and function) describe the purpose and their parameters. The objects are described complete including comments for each element.
+The code is completely documented. Each routine (Stored procedure and function) describe the purpose and parameters. The objects are described complete including comments for each element.
 
 More information:
 
@@ -283,7 +283,7 @@ More information:
 
 ## Unit tests TDD focus
 
-Most parts of the code have been developed following an TDD (Test Driven Development) approach. This means that each new feature comes with a set of unit test to validate its behaviour. This has allowed to test the code, find problems in development phase and have an utility more stable. The tests has the structure of a jUnit suite, however using internal mechanisms.
+Most parts of the code have been developed following an TDD (Test Driven Development) approach. This means that each new feature comes with a set of unit test to validate its behavior. This has allowed to test the code, find problems in development phase and build a utility more stable. Tests has the structure of a jUnit suite, however using internal mechanisms.
 
 Currently, the utility has more than 300 tests for different parts of the code.
 
@@ -335,9 +335,9 @@ More information:
 
 ## Commit independent - Autonomous transactions
 
-The _Units of Work_ write log messages independently from the transactions for the application when using _TABLES_ appender. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` table and they will not be part of the undo process. That means that log message are always written, and this feature is quite useful in order to detect problems.
+The _Units of Work_ write log messages independently from the transactions for the application when using _TABLES_ appender. It means, if a rollback is issued, log4db2 will be write the message in the `LOGS` table and they will not be part of the undo process. That means that log message are always persisted, and this feature is quite useful in order to detect problems.
 
-This feature is activated by default, but the `autonomousLogging` configuration parameter allows to deactivate it.
+This feature is activated by default, but the `autonomousLogging` configuration parameter allows to activate or deactivate it.
 
 More information:
 
@@ -349,12 +349,12 @@ More information:
 
 The sources are open for the community, everyone can see the code, but also modify it, improved it, changed it or redistribute id. The code is licensed under BSD license, and the documentation (this documentation) is licensed under FreeBSD Documentation license.
 
-This allows to DBAs and developers to see and analyze the code before using in their environments (prod.) They can modify it for their owns requirements and share the modifications with the community.
+This allows to DBAs and developers to see and analyze the code before using in their environments, especially production. They can modify it for their owns requirements and share the modifications with the community.
 
 More information:
 
-* Code lincese - https://github.com/angoca/log4db2/blob/master/COPYING.txt
-* Documentation lincese - https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt
+* Code license - https://github.com/angoca/log4db2/blob/master/COPYING.txt
+* Documentation license - https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt
 
 ***
 
@@ -382,29 +382,29 @@ There is another logging utility for DB2 that has a different approach. Let's se
   * _log4db2_ update dynamically the logger levels and the global configuration.
   *  _DB2LOGGER_ changes the logger configuration in shared memory instantly.
 * Usability:
-  * _log4db2_ takes care about how the logs are written in tables or send to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known _'log4j'_ (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility reducing the learning curve.
+  * _log4db2_ takes care about how the logs are written in tables or send them to other mechanism. The user just need to know the 'logger id' and send messages indicating this id. Also, the log4db2 architecture is based on the well-known _'log4j'_ (appenders, loggers, pattern layout, levels), and this helps the developers to incur very easy into this utility reducing the learning curve.
   * In order to use _DB2LOGGER_, you need to think about the file behind this utility. I mean, you need to open the file, write, and then close the file.
 * Source code:
-  * _log4db2_ source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a forge, where users can get the source code, the releases, check the wiki, create issues, etc.
+  * _log4db2_ source code is hosted in GitHub and it is licensed under open source licenses (BSD for code, FreeBSD for documentation). It allows the developers to copy the sources and make their own changes, and propose their changes as part of the official trunk. Also, the code is part of a public repository, where users can get the source code, the releases, check the wiki, create issues, etc.
   * _DB2LOGGER_ is published in IBM DeveloperWorks and it does not have an open source license (IBM holds the rights). There is not a forge for this code and there are not signals of evolution (The last modification was in 2008).
 * Documentation
   * _log4db2_ has this wiki that continually grows with along the new features and new requirements.
   * _DB2LOGGER_ has an excellent article in IBM DeveloperWorks that describe everything. In addition, there is an article in the author's blog where more details are described.
 * Administration
-  * _log4db2_ uses tables for its configuration and to write the messages. Thus, you just need to care about the health of the whole database, not the database AND the logger utility.
+  * _log4db2_ uses tables for its configuration and to write the messages. Thus, you just need to care about the health of the whole database; not the database AND the logger utility.
   * _DB2LOGGER_ uses external files to write its logs. From times to times, you need to check the volume is using this file. Sometimes it could grow very fast and you do not get alerted by database alerts.
 
 Additionally, _DB2LOGGER_ shows the time elapsed between two calls to the utility from the same agent. This helps to see the time of each step. In _log4db2_, this feature does not exists, however that calculation could be done by analyzing the output messages.
 
 _DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
 
-## Comparaison with a set of external UDFs
+## Comparison with a set of external UDFs
 
 There is a primitive set of functions that allows you to write messages into a file. It could be used for debugging applications, however it is quite old, and the features are just a few.
 
 The article is: "A UDF for File Output and Debugging from SQL" written by Sotaro Izuha, and published here: http://www.ibm.com/developerworks/data/library/techarticle/0302izuha/0302izuha.html
 
-It was developed for DB2 v7 (almost 15 years ago), with UDFs. However, it only allowed to pass messages to the functions (numbers or strings) and the program write them on a file. That is all.
+It was developed for DB2 v7, with UDFs. However, it only allowed to pass messages to the functions (numbers or strings) and the program write them on a file. That is all.
 
 ***
 
@@ -428,7 +428,6 @@ These are the DB2 features used to develop this utility
 * Auto generated columns.
 * Hidden columns.
 * XML columns.
-* Anchor data types.
 * Runstats.
 * TimeTravel (Temporal tables)
 * Created global temporary tables.
