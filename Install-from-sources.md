@@ -1,14 +1,14 @@
-The code is distributed according to the Maven's Standard Directory Layout. This allows to developers (Specifically Java developers) to identify where each component is stored following the 'Convention over Configuration' pattern.
+The code is distributed according to the Maven's Standard Directory Layout. This allows developers (Specifically Java developers) to identify where each component is stored following the 'Convention over Configuration' pattern.
 
 These instructions describe how to install the application from the source code.
 
-First you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  https://github.com/angoca/log4db2/archive/master.zip
+First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  https://github.com/angoca/log4db2/archive/master.zip
 
 * Via a Clone in Desktop (zip file download)
 * Via a `git clone https://github.com/angoca/log4db2`
 * If you are using an IDE like Eclipse, you can use the Git plugin (egit) and put the previous URL.
 
-Once the sources in the computer, there are many different ways to work with and to build a release.
+Once the sources are in the computer, there are many different ways to work with and build a release.
 
 If you have **Maven**, you can build the project and execute the scripts from there:
 
@@ -22,7 +22,7 @@ If you have **M2 (Maven plugin) in Eclipse**, then configure the project by impo
 
 If you do not have any of those tools, you have to change to the `src/test/scripts` directory.
 
-Once you have decided a way to use the sources, 3 variables need to be defined in order to run the install, example and test scripts.
+Once you have decided on a way to use the sources, 3 variables need to be defined in order to run the install, example, and test scripts.
 
 * `LOG4DB2_SRC_MAIN_CODE_PATH`
 * `LOG4DB2_SRC_MAIN_SCRIPT_PATH`
@@ -53,7 +53,7 @@ Make sure to put the dot before the command. This will 'source' the values and u
     .\init-dev.ps1
     ..\..\main\scripts\install.ps1
 
-After the install, all statements should have been successful.
+After the installation, all statements should have been successful.
 
 ## Run test
 
