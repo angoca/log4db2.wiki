@@ -47,9 +47,9 @@ Here, is an example:
       -- Body of My Appender.
      END P_MY_APPENDER @
 
-It is recommended to create this stored procedure with the option `PUBLISH`, in this way you can test its behaviour without using the utility.
+It is recommended to create this stored procedure with the option `PUBLISH`, in this way you can test its behavior without using the utility.
 
-This stored procedure cannot be marked as autonomous because there is restriction to create Autonomous procedures with XML parameters: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0008329.html (Autonomous routine restrictions).
+This stored procedure cannot be marked as autonomous because there is a restriction to creating Autonomous procedures with XML parameters: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0008329.html (Autonomous routine restrictions).
 
 # Included in the tables
 
