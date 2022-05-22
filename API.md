@@ -2,6 +2,7 @@ These are the procedures and functions that are part of the API of this utility.
 
 ## Development (main routines)
 
+These are the necessary procedures and functions to log a message from the code.
 All the following routines are part of the `LOGGER` module.
 
 Signature | Type | Description
@@ -12,7 +13,7 @@ Signature | Type | Description
 
 ### Macros
 
-All the following routines are part of the `LOGGER` module.
+All the following routines are part of the `LOGGER` module. They simplify the way to write a message in a specific log level.
 
 Signature | Type | Description
 ----|----|----
@@ -23,6 +24,8 @@ Signature | Type | Description
 `WARN  (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'WARN'-3 level.
 
 ## Administration
+
+The following procedures and functions are used for the utility administration.
 
 Module | Routine name | Type | Description
 ----|----|----|----
