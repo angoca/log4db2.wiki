@@ -12,7 +12,7 @@ These scripts are not included in the distributable version, but they are part o
 
 [`bank` directory](https://github.com/angoca/log4db2/tree/master/src/examples/sql-pl/bank)
 
-This is a set of scripts that creates and drops the functions, and executes the simulation.
+This is a set of scripts that creates and drops the functions and executes the simulation.
 
     cd bank
 
@@ -42,7 +42,7 @@ For (semi)sequence operations:
 
     db2 -td@ -vf DemoBankSequential.sql
 
-It was called semi sequential, because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be same. For example, let's suppose you have in a account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal than $100 the answer is different to a withdrawal of a value greater than $100 (invalid operation.)
+It was called semi sequential because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be the same. For example, let's suppose you have in an account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal to $100 the answer is different from a withdrawal of a value greater than $100 (invalid operation.)
 
 Finally, there is a simulation without logging calls. This is useful to test the impact of the logger. 
 
@@ -52,7 +52,7 @@ There is an article in ['Ideas for DB2' blog](http://angocadb2.blogspot.fr/2014/
 
 ### DemoBank Drop
 
-Once you have finished the simulations, you can drop the tables and stored procedures. This step is required to run after having finished a simulation, and re-starting with a different set of stored procedures (with or without logging capabilities)
+Once you have finished the simulations, you can drop the tables and stored procedures. This step is required to run after having finished a simulation and re-starting with a different set of stored procedures (with or without logging capabilities)
 
     db2 -tf DemoBankDrop.sql
     cd ..
@@ -69,7 +69,7 @@ There are two files in this example. The first creates and configures DB2; the o
 
 Let's suppose your database is called `log4db2`. It is recommended to use 2 terminal windows to run this example.
 
-Execute these command in terminal A.
+Execute these commands in terminal A.
 
     cd connection
     db2 connect to log4db2
@@ -83,14 +83,14 @@ In terminal A check the logs:
 
     db2 "select * from logdata.logs"
 
-At this moment, you will see an entry in the `LOGS` table with the information of the established connection.
+At this moment, you will see an entry in the `LOGS` table with the information about the established connection.
 
 In terminal A, we clean the objects.
 
     db2 -tf UndoExample.sql
     cd ..
 
-You can further extend this example by taking more context information, and log all of that. This [article](http://www.ibm.com/developerworks/data/library/techarticle/dm-1305db2access/) could give you more ideas.
+You can further extend this example by taking more context information and logging all of that. This [article](http://www.ibm.com/developerworks/data/library/techarticle/dm-1305db2access/) could give you more ideas.
 
 ## Resignal
 
