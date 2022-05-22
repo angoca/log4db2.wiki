@@ -108,7 +108,7 @@ The possible command lines are (Not valid for CLPPlus scripts):
     install.ps1 '-t'       # Normal execution (in Windows PowerShell)
     install.ps1 "-v9_7"    # v10.1 feature disabled (in Windows PowerShell)
 
-NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded by single or double-quotes.
+NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded by single or double quotes.
 
 --
 
@@ -116,7 +116,7 @@ The installation process can generate several messages in the db2diag.log. They 
 
 ### Error codes
 
-Once the installation script finish its execution, it returns an error code. This could be helpful if you integrate _db2unit_ in an installation chain. The error codes are:
+Once the installation script finishes its execution, it returns an error code. This could be helpful if you integrate _db2unit_ in an installation chain. The error codes are:
 
  * 0: Installation success.
  * 1: There were errors during the installations.
@@ -128,11 +128,11 @@ If you want to reinstall the utility, you use the `reinstall` command (`reinstal
 
 This could be useful if your configuration tables have been drastically changed, and you are not sure if everything is working fine.
 
-Each release of this utility will have its own schema, this allows to have multiple version of this utility in a single database. This will ease the migration process of the other stored procedures or functions, because they do not have to be modified in order to be adapted to a more recent version.
+Each release of this utility will have its own schema, this allows to have multiple versions of this utility in a single database. This will ease the migration process of the other stored procedures or functions because they do not have to be modified in order to be adapted to a more recent version.
 
-Once you are sure a given version of this utility is not longer used in your database, you could uninstall it.
+Once you are sure a given version of this utility is no longer used in your database, you could uninstall it.
 
-**NOTE**: When reinstalling, make sure there are not dependent objects. If that is the case, the installation process could generate errors.
+**NOTE**: When reinstalling, make sure there are no dependent objects. If that is the case, the installation process could generate errors.
 
 ## Uninstalling
 
@@ -140,9 +140,9 @@ If you want to uninstall the utility you just call the 'uninstall' command witho
 
 ## Memory and storage distribution
 
-This utility uses two tablespaces, one for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs, because if only one tablespace is used, it could be filled easily with a configuration that generates many messages.
+This utility uses two tablespaces, one for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs because if only one tablespace is used, it could be filled easily with a configuration that generates many messages.
 
-Each of the previously describe tablespaces has a different page size, and the installation script creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database according to your environment. The installation script creates both bufferpools and tablespaces for to fit the tables in your database.
+Each of the previously described tablespaces has a different page size, and the installation script creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database according to your environment. The installation script creates both bufferpools and tablespaces for to fit the tables in your database.
 
 All schemas, tablespaces and bufferpools are defined in the `00-AdminObjects.sql`. If you do not have the necessary rights to create these objects in the database, then you should give this script to your DBA. This process is described in the next session.
 
@@ -157,7 +157,7 @@ You can install this utility in a database where you do not have DBADM authority
      grant createin on schema LOGGER_1RC to user USERNAME;
      grant execute on function sysproc.MON_GET_CONNECTION to user USERNAME;
 
-The utility creates two tablespaces, one for the configuration, and another one for the generated logs. This last could use a lot of space depending how much information is logged.
+The utility creates two tablespaces, one for the configuration, and another one for the generated logs. This last could use a lot of space depending on how much information is logged.
 
 Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
 
