@@ -10,7 +10,7 @@ You can also call the procedures without all the necessary parameters:
     call logger.log('My own message without logger');
     call logger.log('My other message without logger', lev_id => 2);
 
-By doing this, you do not take advantage of the hierarchy feature, but it is a fast way to use the logging system.
+By doing this, you do not take advantage of the hierarchy feature, but it is a fast way to use the logging utility.
 
 ## Hierarchy ##
 
