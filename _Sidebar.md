@@ -19,7 +19,7 @@ Version 1-Beta:
 * Development
   * [Install from sources](Install-from-sources)
   * [Change log](Change-log)
-  * [Writing an appender](Writing-an-appender)
+  * [Writing an appender](Writing-an-Appender)
   * [DB2 Download link](DB2-Download-link)
 * Miscellaneous
   * [Features](Features)
