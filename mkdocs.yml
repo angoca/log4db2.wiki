@@ -1,0 +1,29 @@
+site_name: log4db2	
+
+repo_url: https://github.com/angoca/log4db2	
+
+copyright: This documentation is licensed under the terms of the FreeBSD Documentation license.
+
+pages:
+- How to use:
+   - Getting started in 5 minutes: Getting-started.md
+   - Install: Install.md
+   - Usage: Usage.md
+   - Examples: Examples.md
+   - API: API.md
+   - FAQs: FAQs.md
+   - Error codes: Error-codes.md
+   - Configuration: Configuration.md
+   - ER Diagram: ER-Diagram.md
+   - HelloWorld: HelloWorld.md
+   - Tips: Tips.md
+- Development:
+   - Install from sources: Install-from-sources.md
+   - Change log: Change-log.md
+   - Writing an appender: Writing-an-Appender.md
+   - DB2 Download link: DB2-Download-link.md
+- Miscellaneous:
+   - Features: Features.md
+   - Fun stuff: Fun-stuff.md
+   - Logo: Logo.md
+
