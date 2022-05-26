@@ -11,7 +11,7 @@ The _log4db2_ architecture is based on the standard logging utility for Java cal
 
 More information: 
 
-* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl (GET_LOGGER, LOG)
+* Code - [src/main/sql-pl](https://github.com/angoca/log4db2/tree/master/src/main/sql-pl) (GET_LOGGER, LOG)
 
 ## Different Log levels
 
@@ -21,8 +21,8 @@ Normally, the developers put many flags (Output) in the code to track the progre
 
 More information:
 
-* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Macros - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* Levels table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* Macros - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 
 ## Configurable logger levels
 
@@ -41,7 +41,7 @@ However, these levels can be modified for your requirements in case you need oth
 
 More information:
 
-* Levels table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* Levels table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 
 ## Independent configuration for appenders
 
@@ -49,7 +49,7 @@ The appenders could be configured independently one from another, allowing to wr
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 
 ## Appender usage according to log level
 
@@ -57,7 +57,7 @@ Not all messages should be sent to all appenders. This allows configuring some a
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 
 ## Different types of appenders
 
@@ -67,8 +67,8 @@ The utility can not only send messages to a table but also they can be sent to o
 
 More information:
 
-* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Appenders implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
+* APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* Appenders implementation - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
 
 ## Plug-ins system to create additional appenders
 
@@ -78,9 +78,9 @@ The utility already comes with several options to write via Java, or another log
 
 More information:
 
-* APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
-* LOG procedure - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* Appenders definition - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
+* LOG procedure - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 * [Writing appenders](WrittingAppender).
 
 ## Appender to write to file
@@ -89,7 +89,7 @@ There is an appender that allows writing messages to a file. The path and filena
 
 More information:
 
-* File Appender - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_UTL_FILE_Create.sql
+* File Appender - [src/main/sql-pl/Appender_UTL_FILE_Create.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_UTL_FILE_Create.sql)
 
 ## Appender to write to create a global temporary table (CGTT)
 
@@ -97,7 +97,7 @@ There is an appender that allows writing messages to a created global temporary 
 
 More information:
 
-* CGTT Appender - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_CGTT_Create.sql
+* CGTT Appender - [src/main/sql-pl/Appender_CGTT_Create.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/Appender_CGTT_Create.sql)
 
 ## Message pattern layout is configurable
 
@@ -109,7 +109,7 @@ Note: Not all appenders use pattern layout, because they write the messages and 
 
 More information:
 
-* CONF_APPENDERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 
 ## Logger's hierarchy to control the logger's level
 
@@ -123,7 +123,7 @@ In the same way, this allows the grouping of elements that share the same config
 
 More information:
 
-* CONF_LOGGERS table - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
+* CONF_LOGGERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 
 ## Set of error codes
 
@@ -133,7 +133,7 @@ They are described in the section Error codes, and they explain the reason for t
 More information:
 
 * [Error codes](Error-codes) Section.
-* Error codes in the code - https://github.com/angoca/log4db2/blob/master/doc/ErrorCodes.txt
+* Error codes in the code - [doc/ErrorCodes.txt](https://github.com/angoca/log4db2/blob/master/doc/ErrorCodes.txt)
 
 ## Completely configurable from the database
 
@@ -145,8 +145,8 @@ The default installation comes with a basic configuration ready to use.
 
 More information:
 
-* Tables - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql
-* Routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* Tables - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* Routines - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 
 ## Configuration is changed dynamically
 
@@ -155,9 +155,9 @@ You just need to put the required configuration in the tables, and the utility a
 
 More information:
 
-* Cache - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
-* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
-* Cache synchronization with triggers - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql
+* Cache - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Cache implementation - [src/main/sql-pl/03-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql)
+* Cache synchronization with triggers - [src/main/sql-pl/07-Trigger.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql)
 
 ## Sensitive information is not exposed
 
@@ -187,7 +187,7 @@ Instead, if the logger is configured to not register events, the utility do not 
 
 More information:
 
-* LOG method - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* LOG method - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 
 ## Easy administration
 
@@ -200,7 +200,7 @@ The _log4db2_ configuration is done via a set of tables. You just need to execut
 
 More information:
 
-* Administration routines - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/08-AdminHeader.sql
+* Administration routines - [src/main/sql-pl/08-AdminHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/08-AdminHeader.sql)
 
 ## Configuration is stored in a memory cache
 
@@ -210,7 +210,7 @@ The configuration parameters are refreshed from time to time, by reading the val
 
 More information:
 
-* Cache implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql
+* Cache implementation - [src/main/sql-pl/03-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql)
 
 ## Maximum 3 levels of cascade calls
 
@@ -225,7 +225,7 @@ For this reason, it is not recommended to use a very big hierarchy; with more th
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql (SQLState 54038)
+* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql) (SQLState 54038)
 
 ## All objects types are anchored to a few ones
 
@@ -234,11 +234,11 @@ It helps to change the values of those elements, in a way that you just need to 
  
 More information:
 
-* Code - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/
+* Code - [src/main/sql-pl/](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/)
 
 ## Installation is done with just the DDL / DML file
 
-In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: https://github.com/angoca/log4db2/releases/latest
+In order to install the basic functionality in the database, it is only necessary to obtain the file that contains the DDL / DML sentences. The file can be download from the releases page: [https://github.com/angoca/log4db2/releases/latest](https://github.com/angoca/log4db2/releases/latest)
 
 It is not necessary to install a driver, nor to have a specific application, nor to have special permission on the operative system or file system. The only necessary thing is to have access to the database where the utility will be installed, and have the enough privileges to execute the process.
 
@@ -248,7 +248,7 @@ The execution and access to the generated data depends on the security schema of
 
 More information:
 
-* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
+* Installation scripts - [src/main/scripts](https://github.com/angoca/log4db2/tree/master/src/main/scripts)
 
 ## Installation scripts in multiple platforms
 
@@ -262,7 +262,7 @@ With different types of scripts, the user could choose any platform to work with
 
 More information:
 
-* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
+* Installation scripts - [src/main/scripts](https://github.com/angoca/log4db2/tree/master/src/main/scripts)
 
 ## Optional administration scripts
 
@@ -270,7 +270,7 @@ There are some script to administer the utility, and they are installed by defau
 
 More information:
 
-* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/main/scripts
+* Installation scripts - [src/main/scripts](https://github.com/angoca/log4db2/tree/master/src/main/scripts)
 
 ## Very well documented code
 
@@ -278,8 +278,8 @@ The code is completely documented. Each routine (Stored procedure and function) 
 
 More information:
 
-* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl
-* Ohloh analyzes - https://www.ohloh.net/p/log4db2
+* Code - [src/main/sql-pl](https://github.com/angoca/log4db2/tree/master/src/main/sql-pl)
+* Ohloh analyzes - [https://www.ohloh.net/p/log4db2](https://www.ohloh.net/p/log4db2)
 
 ## Unit tests TDD focus
 
@@ -289,7 +289,7 @@ Currently, the utility has more than 300 tests for different parts of the code.
 
 More information:
 
-* Installation scripts - https://github.com/angoca/log4db2/tree/master/src/test/sql-pl
+* Installation scripts - [src/test/sql-pl](https://github.com/angoca/log4db2/tree/master/src/test/sql-pl)
 
 ## Written completely in SQL-PL
 
@@ -304,7 +304,7 @@ The basic functionality of this utility is completely written in SQL-PL. This br
 
 More information:
 
-* Code - https://github.com/angoca/log4db2/tree/master/src/main/sql-pl
+* Code - [src/main/sql-pl](https://github.com/angoca/log4db2/tree/master/src/main/sql-pl)
 
 ## Multiple utility versions are allowed
 
@@ -314,8 +314,8 @@ Each release changes the schema where the utility is created, and you can use th
 
 For more information:
 
-* Serge Rielau blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/appupgrade?lang=en
-* Routine's schema - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/02-UtilityHeader.sql
+* Serge Rielau blog - [https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/online-rolling-application-upgrades?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments](https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/online-rolling-application-upgrades?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments)
+* Routine's schema - [src/main/sql-pl/02-UtilityHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/02-UtilityHeader.sql)
 
 ## Transactions of short duration
 
@@ -323,7 +323,7 @@ The transactions of the utility have been designed to last the minimum, with few
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 
 ## Low quantity of lock generation
 
@@ -331,7 +331,7 @@ The utility functionality does not incur in the usage of big quantity of locks. 
 
 More information:
 
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
+* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
 
 ## Commit independent - Autonomous transactions
 
@@ -341,9 +341,9 @@ This feature is activated by default, but the `autonomousLogging` configuration 
 
 More information:
 
-* Appenders definition - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql
-* Log implementation - https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql
-* Serge Rielau's blog - https://www.ibm.com/developerworks/community/blogs/SQLTips4DB2LUW/entry/autonomous_tx?lang=en
+* Appenders definition - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
+* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Serge Rielau's blog - [https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/using-autonomous-transactions?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments](https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/using-autonomous-transactions?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments)
 
 ## Open source
 
@@ -353,8 +353,8 @@ This allows to DBAs and developers to see and analyze the code before using in t
 
 More information:
 
-* Code license - https://github.com/angoca/log4db2/blob/master/COPYING.txt
-* Documentation license - https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt
+* Code license - [COPYING.txt](https://github.com/angoca/log4db2/blob/master/COPYING.txt)
+* Documentation license - [COPYING.txt](https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt)
 
 ***
 
@@ -396,13 +396,13 @@ There is another logging utility for DB2 that has a different approach. Let's se
 
 Additionally, _DB2LOGGER_ shows the time elapsed between two calls to the utility from the same agent. This helps to see the time of each step. In _log4db2_, this feature does not exists, however that calculation could be done by analyzing the output messages.
 
-_DB2LOGGER_ can be obtained here: http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
+_DB2LOGGER_ can be obtained here: [http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/ (invalid link)](http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/)
 
 ## Comparison with a set of external UDFs
 
 There is a primitive set of functions that allows you to write messages into a file. It could be used for debugging applications, however it is quite old, and the features are just a few.
 
-The article is: "A UDF for File Output and Debugging from SQL" written by Sotaro Izuha, and published here: http://www.ibm.com/developerworks/data/library/techarticle/0302izuha/0302izuha.html
+The article is: "A UDF for File Output and Debugging from SQL" written by Sotaro Izuha, and published here: [http://www.ibm.com/developerworks/data/library/techarticle/0302izuha/0302izuha.html (invalid link)](http://www.ibm.com/developerworks/data/library/techarticle/0302izuha/0302izuha.html)
 
 It was developed for DB2 v7, with UDFs. However, it only allowed to pass messages to the functions (numbers or strings) and the program write them on a file. That is all.
 
