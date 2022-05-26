@@ -81,7 +81,7 @@ More information:
 * APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
 * Appenders definition - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
 * LOG procedure - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
-* [Writing appenders](WrittingAppender).
+* [Writing appenders](Writting-an-Appender).
 
 ## Appender to write to file
 
@@ -215,7 +215,7 @@ More information:
 ## Maximum 3 levels of cascade calls
 
 The `LOG` and `GET_LOGGER` procedures use a maximum of 3 cascade levels, which does not impact the quantity of nested calls.
-Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.messages.sql.doc/doc/msql00724n.html).)
+Remember that DB2 limits this to 16 nested calls for triggers and 64 nested calls for routines ([SQL0724N](https://www.ibm.com/docs/es/db2/11.1?topic=messages-sql0500-sql0749#sql0724n).)
 Because of this, the usage of 3 nested calls is not that much.
 
 If it happens to arrive to the limit of nested calls, the utility has a mechanism to write messages without filter them nor taking account on the configuration, and just inserting the message directly on the `LOGS` table.
@@ -279,7 +279,7 @@ The code is completely documented. Each routine (Stored procedure and function) 
 More information:
 
 * Code - [src/main/sql-pl](https://github.com/angoca/log4db2/tree/master/src/main/sql-pl)
-* Ohloh analyzes - [https://www.ohloh.net/p/log4db2](https://www.ohloh.net/p/log4db2)
+* OpenHub analyzes - [https://www.openhub.net/p/log4db2](https://www.openhub.net/p/log4db2)
 
 ## Unit tests TDD focus
 
