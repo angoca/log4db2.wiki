@@ -9,9 +9,6 @@ mkdocs:
   configuration: mkdocs.yml
   fail_on_warning: false
 
-# Optionally build your docs in additional formats such as PDF and ePub
-formats: []
-
-# Optionally set the version of Python and requirements required to build your docs
-#python:
-#  version: 3.7
+build:
+ tools:
+  python: "2.7"
