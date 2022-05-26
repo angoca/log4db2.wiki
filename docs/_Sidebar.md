@@ -39,7 +39,3 @@ Master branch: [![Build Status](https://travis-ci.org/angoca/log4db2.svg?branch=
 Code analysis at Open HUB:
 
 [![log4db2 info at Open Hub](https://angoca.github.io/log4db2/images/OH_logo.png)](https://www.openhub.net/p/log4db2)
-
-Support it:
-
-[![Flattr this](https://button.flattr.com/flattr-badge-large.png)](https://flattr.com/submit/auto?user_id=angoca&url=https%3A%2F%2Fgithub.com%2Fangoca%2Flog4db2)
