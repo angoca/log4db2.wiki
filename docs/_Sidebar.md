@@ -38,7 +38,7 @@ Master branch: [![Build Status](https://travis-ci.org/angoca/log4db2.svg?branch=
 
 Code analysis at Open HUB:
 
-[![log4db2 info at Open Hub](https://angoca.github.io/log4db2/images/OH_logo.png)](https://www.ohloh.net/p/log4db2)
+[![log4db2 info at Open Hub](https://angoca.github.io/log4db2/images/OH_logo.png)](https://www.openhub.net/p/log4db2)
 
 Support it:
 
