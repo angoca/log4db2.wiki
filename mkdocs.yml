@@ -31,6 +31,6 @@ pages:
 
 theme: 
    name: readthedocs
-   logo: https://raw.githubusercontent.com/angoca/log4db2/master/doc/log4db2.png
+   logo: docs/log4db2.png
 
 use_directory_urls: false
