@@ -2,7 +2,7 @@ The code is distributed according to the Maven's Standard Directory Layout. This
 
 These instructions describe how to install the utility from the source code.
 
-First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  https://github.com/angoca/log4db2/archive/master.zip
+First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  [https://github.com/angoca/log4db2/archive/master.zip](https://github.com/angoca/log4db2/archive/master.zip)
 
 * Via a Clone in Desktop (zip file download)
 * Via a `git clone https://github.com/angoca/log4db2`
@@ -61,7 +61,7 @@ Once you have installed the utility, you can execute the tests to verify the cod
 
 ### Prerequisites
 
-In order to run the tests, it is necessary to have installed `db2unit`: https://github.com/angoca/db2unit/
+In order to run the tests, it is necessary to have installed `db2unit`: [https://github.com/angoca/db2unit/](https://github.com/angoca/db2unit/)
 
 This is the table of requirements:
 
@@ -105,7 +105,7 @@ There is the `-np` option that omits the pauses between each set of tests. This 
 
 ***
 
-If you want to check how does it work, you can check the [Travis-CI execution output](https://travis-ci.org/angoca/log4db2/builds).
+If you want to check how does it work, you can check the [Travis-CI execution output](https://app.travis-ci.com/github/angoca/log4db2).
 
 ## Examples
 
