@@ -90,7 +90,7 @@ After the execution of install scripts, all statements should have been successf
 
 ---
 
-You can also [install the utility from the sources](Install from sources), not from a release. This will allow to execute the tests, the example, or use an older or newer version.
+You can also [install the utility from the sources](Install-from-sources), not from a release. This will allow to execute the tests, the example, or use an older or newer version.
 
 The optional parameters are:
 
