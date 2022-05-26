@@ -7,10 +7,10 @@ Its purpose is to provide an easy way to write messages from a SQL routine, with
 
 The idea and architecture of this utility are based on the popular Java logging utilities, such as Log4j and slf4j/logback.
 
- * log4j http://logging.apache.org/log4j
- * Logback/SLF4J http://logback.qos.ch/ http://www.slf4j.org/
+ * log4j [logging.apache.org/log4j](http://logging.apache.org/log4j)
+ * Logback/SLF4J [logback.qos.ch/](http://logback.qos.ch/) [www.slf4j.org/](http://www.slf4j.org/)
 
-The licenses of this project are:
+The licenses for this project are:
 
  * Source code: BSD 2-Clause license.
  * Documentation: FreeBSD Documentation license.
