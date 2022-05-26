@@ -5,7 +5,7 @@ repo_url: https://github.com/angoca/log4db2
 
 copyright: This documentation is licensed under the terms of the FreeBSD Documentation license.
 
-nav:
+pages:
 - Home: Home.md
 - 'How to use':
    - 'Getting started in 5 minutes': Getting-started.md
