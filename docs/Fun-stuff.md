@@ -32,39 +32,39 @@ What do you prefer? I called it utility.
 
 For DB2
 
-* http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/
-  * http://www.zinox.com/archives/120
-* https://github.com/waveform80/db2utils/blob/master/log.sql
+* [http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/ (invalid link)](http://www.ibm.com/developerworks/data/library/techarticle/dm-0601khatri/)
+  * [http://www.zinox.com/archives/120](https://web.archive.org/web/20140401124706/http://www.zinox.com/archives/120)
+* [https://github.com/waveform80/db2utils/blob/master/log.sql](https://github.com/waveform80/db2utils/blob/master/log.sql)
 
 For Oracle
 
-* https://github.com/OraOpenSource/Logger
-* https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility
-* http://sourceforge.net/projects/oraclelog/
-* https://code.google.com/p/plsql-commons/wiki/plsql_log
-  * https://github.com/areuser/plsql-commons
-* https://code.google.com/p/log4ora/
-* http://code.google.com/p/log4oracle-plsql/
-* http://log4plsql.sourceforge.net/
-  * https://github.com/alangibson/log4plsql
-  * https://github.com/soliverr/log4plsql
-* http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/ (No code)
-* http://oralog.sourceforge.net/
-* https://github.com/Shoelace/log4oracle
-* https://github.com/OraOpenSource/oos-utils
-* https://github.com/pete88b/plsql-core
-* https://sourceforge.net/projects/plsqlframestart/
-* https://bitbucket.org/plsql/plsql-demo-scripts
-* https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle
+* [https://github.com/OraOpenSource/Logger[(https://github.com/OraOpenSource/Logger)
+* [https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility](https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility)
+* [http://sourceforge.net/projects/oraclelog/](http://sourceforge.net/projects/oraclelog/)
+* [https://code.google.com/p/plsql-commons/wiki/plsql_log](https://code.google.com/p/plsql-commons/wiki/plsql_log)
+  * [https://github.com/areuser/plsql-commons](https://github.com/areuser/plsql-commons)
+* [https://code.google.com/p/log4ora/](https://code.google.com/p/log4ora/)
+* [http://code.google.com/p/log4oracle-plsql/](http://code.google.com/p/log4oracle-plsql/)
+* [http://log4plsql.sourceforge.net/](http://log4plsql.sourceforge.net/)
+  * [https://github.com/alangibson/log4plsql](https://github.com/alangibson/log4plsql)
+  * [https://github.com/soliverr/log4plsql](https://github.com/soliverr/log4plsql)
+* [http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/](http://tylermuth.wordpress.com/2009/11/03/logger-a-plsql-logging-and-debugging-utility/) (No code)
+* [http://oralog.sourceforge.net/](http://oralog.sourceforge.net/)
+* [https://github.com/Shoelace/log4oracle](https://github.com/Shoelace/log4oracle)
+* [https://github.com/OraOpenSource/oos-utils](https://github.com/OraOpenSource/oos-utils)
+* [https://github.com/pete88b/plsql-core](https://github.com/pete88b/plsql-core)
+* [https://sourceforge.net/projects/plsqlframestart/](https://sourceforge.net/projects/plsqlframestart/)
+* [https://bitbucket.org/plsql/plsql-demo-scripts](https://bitbucket.org/plsql/plsql-demo-scripts)
+* [https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle](https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle)
 
 This part was improved from https://gist.github.com/jayvdb/fadf22ed54bcc3febaba
 
 For Sybase and SQL Server
 
-* http://log4tsql.codeplex.com/
-* http://sourceforge.net/projects/log4tsql/
+* [http://log4tsql.codeplex.com/](http://log4tsql.codeplex.com/)
+* [http://sourceforge.net/projects/log4tsql/](http://sourceforge.net/projects/log4tsql/)
 
 Generic database
 
-* http://log4sql.sourceforge.net/
-* http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables
+* [http://log4sql.sourceforge.net/](http://log4sql.sourceforge.net/)
+* [http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables](http://www.codeproject.com/Tips/601849/Logging-error-debug-info-messages-into-log-tables)
