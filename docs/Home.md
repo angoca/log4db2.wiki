@@ -18,11 +18,11 @@ The licenses for this project are:
 These are some useful links:
 
  * The source code is hosted at:
-    https://github.com/angoca/log4db2
+    [https://github.com/angoca/log4db2](https://github.com/angoca/log4db2)
  * The released versions are published at:
-    https://github.com/angoca/log4db2/releases
+    [https://github.com/angoca/log4db2/releases](https://github.com/angoca/log4db2/releases)
  * The issue tracker for comments and bugs is at:
-    https://github.com/angoca/log4db2/issues
+    [https://github.com/angoca/log4db2/issues](https://github.com/angoca/log4db2/issues)
 
 Author:
 
