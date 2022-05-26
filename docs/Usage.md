@@ -3,7 +3,7 @@
 These are the requirements to be able to use this utility in your code:
 
 * Having installed _log4db2_ in the database.
-* Change/activate the SQL access level in the stored procedures or functions [`MODIFIES SQL DATA`](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.apdv.routines.doc/doc/c0011291.html).
+* Change/activate the SQL access level in the stored procedures or functions [`MODIFIES SQL DATA`](https://www.ibm.com/docs/en/db2/11.5?topic=triggers-sql-access-levels).
 * The user used to execute your routines should be able to execute the _log4db2_ routines.
 
 ## Usage in the source code
