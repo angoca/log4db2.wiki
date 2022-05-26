@@ -10,7 +10,7 @@ In addition, the user used to execute the installation has to have higher privil
 
 First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests or the examples.
 
-The releases are published at: https://sourceforge.net/projects/log4db2/files/
+The releases are published at: [https://github.com/angoca/log4db2/releases](https://github.com/angoca/log4db2/releases)
 
 You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, remember where it was stored in order to extract it.
 
