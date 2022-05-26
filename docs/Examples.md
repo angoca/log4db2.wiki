@@ -90,7 +90,7 @@ In terminal A, we clean the objects.
     db2 -tf UndoExample.sql
     cd ..
 
-You can further extend this example by taking more context information and logging all of that. This [article](http://www.ibm.com/developerworks/data/library/techarticle/dm-1305db2access/) could give you more ideas.
+You can further extend this example by taking more context information and logging all of that. This [article (invalid link)](http://www.ibm.com/developerworks/data/library/techarticle/dm-1305db2access/) ([new valid link](https://blog.fearcat.in/a?ID=01750-33a9f2a6-32da-416e-b061-65158522d469)) could give you more ideas.
 
 ## Resignal
 
