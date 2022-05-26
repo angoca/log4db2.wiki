@@ -212,7 +212,7 @@ LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.
 LOG_SQL       | Proc | Writes the log message to a table.
 LOG_UTL_FILE  | Proc | Writes the log message to an external file.
 
-The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration#wiki-layout) section.
+The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration) section.
 
 ### Query the logs
 
