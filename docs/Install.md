@@ -110,7 +110,7 @@ The possible command lines are (Not valid for CLPPlus scripts):
 
 NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded by single or double quotes.
 
---
+----
 
 The installation process can generate several messages in the db2diag.log. They are normal. For more details, check the [FAQs](https://github.com/angoca/log4db2/wiki/FAQs#errors-in-db2diaglog-while-installing).
 
