@@ -2,7 +2,7 @@ The configuration of this utility is done via insert/update/delete on a set of t
 
 Each table except `LOGS` has a role in the configuration. Please follow the following link to see a [ER diagram](ER-diagram).
 
-## CONFIGURATION
+## CONFIGURATION table
 
 This is a key-value table.
 
@@ -12,7 +12,7 @@ This is a key-value table.
 * `logInternals`: Activates the utility internal logging. This is mostly used for debugging or developing purposes when parts of the code write logs about their internal status. Not necessary when using _log4db2_ normally.
 * `secondsToRefresh`: Determines the configuration refresh frequency in seconds. The configuration could be modified at any time, and it will be reloaded periodically. The configuration could also be cached, and this parameter indicates the time necessary to check for the new configuration.
 
-## LEVELS
+## LEVELS table
 
 These are the levels in the utility. 0 - `OFF` should always exist, and it means that logs are not going to be written. Any other level should be bigger than 0 and consecutive to the previous number (0, 1, 2, ..., no gaps.)
 
@@ -27,19 +27,19 @@ The default ones are:
 
 You could eventually have a different set of levels for your own needs. For this purpose, you can modify them, except the 0, as already said, it should always exist. Please use only letters for the level names, and try to not use symbols, especially the percentage sign '%' should be avoided.
 
-## CONF_LOGGERS
+## CONF_LOGGERS table
 
 This indicates the level for a given logger. `ROOT` should be defined before configuring a specific logger/level, because all loggers are descendants from `ROOT`.
 
-## CONF_LOGGERS_EFFECTIVE
+## CONF_LOGGERS_EFFECTIVE table
 
 This is an internal table for the utility, and the user cannot modify it. The utility itself modifies the values of this table according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger because some intermediate levels could not have an explicitly declared level in the `CONF_LOGGERS` table.
 
-## REFERENCES
+## REFERENCES table
 
 Indicates which loggers are active to write the messages (to log) with which appenders. You could eventually want to log only a part of the hierarchy. `ROOT` could not be always active.
 
-## APPENDERS
+## APPENDERS table
 
 In this table, the different types of appenders are defined. Each appender writes the events in different
 kind of mechanisms, and each one could have multiple configurations.
@@ -65,7 +65,7 @@ The following appender have been planned, but not developed for the moment.
 * **JAVA_LOGGER**: This mechanism sends the messages to a Java Stored Procedure. Depending on the Java Stored Procedure and if there is a _log4j_ or _slf4j_ configuration in the Java code, the logs will be written into files or another kind of mechanism.
 * **SMTP**: This appender sends messages to an email.
 
-## CONF_APPENDERS
+## CONF_APPENDERS table
 
 Specific configuration for the appenders (instances of the appenders.) For each appender, there could be different types of configuration (each instance of the same appender has a different configuration.) Each appender instance needs the ID of the related appender, the specific configuration (depending on the appender it could be null), and the message layout.
 
