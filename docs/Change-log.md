@@ -6,6 +6,7 @@
 * License and links are shown in the installation process.
 * CGTT appender is a new feature that writes messages to a Created Global Temporary Table. The default configuration is completely functional, but it can be customized by modifying the script.
 * The Bash/Korn shell files are formatted and more robust.
+* Drop support for Db2 version 9.7.
 
 ### Bugs ###
 
