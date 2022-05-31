@@ -2,7 +2,7 @@ This page explains how to retrieve the necessary files to install the utility in
 
 ## Prerequisites
 
-In order to execute the installation, you just need to have a recent version of `db2` installed (9.7 or newer). No other library or tool is necessary.
+In order to execute the installation, you just need to have a recent version of `db2` installed (10.1 or newer). No other library or tool is necessary.
 
 In addition, the user used to execute the installation has to have higher privileges. If the user has no `DBADM` authority, you should review the section [Installation with restrictive rights](Install#installation-with-restrictive-rights).
 
@@ -38,7 +38,7 @@ In order to run the installation, it is necessary to indicate where the installa
 
 To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
 
-In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters, for example, to install _log4db2_ in a db2 v9.7 or older. More about this later.
+In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters. More about this later.
 
 **NOTE**: The installation process changes the DB2's internal `CURRENT PATH` special register (`SYSTEM PATH, CURRENT USER`).
 
@@ -94,7 +94,6 @@ You can also [install the utility from the sources](Install-from-sources), not f
 
 The optional parameters are:
 
-* `-v9_7` to install a version with the functionality for version 9.7 or older version. The version 10.1 features are removed. The Beta and Alfa version used v9.7
 * `-t` activates the option to install the temporal capabilities. This is only available for version 10.1 or higher Db2 version. The Beta and Alfa version used just `t`
 * `-A` non-administrative installation (No bufferpools, tablespaces, or schemas are created). It requires some extra grant to perform the installation.
 * `-r` return error message about the installation. Only for Bash/Korn shell script.
@@ -102,11 +101,10 @@ The optional parameters are:
 The possible command lines are (Not valid for CLPPlus scripts):
 
     install                # Normal execution
-    install.bat -v9_7 -t   # Temporal capabilities (in Windows) for version 9.7
+    install.bat -t         # Temporal capabilities (in Windows)
     install -A -t          # Non Administrative with temporal capabilities
     install.ps1 -t         # Temporal capabilities (in Windows PowerShell)
     install.ps1 '-t'       # Normal execution (in Windows PowerShell)
-    install.ps1 "-v9_7"    # v10.1 feature disabled (in Windows PowerShell)
 
 NOTE: In PowerShell, the arguments with 'dots' should be passed surrounded by single or double quotes.
 
