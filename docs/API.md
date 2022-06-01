@@ -9,7 +9,7 @@ Signature | Type | Description
 ----|----|----
 `GET_LOGGER (NAME VARCHAR(256), LOG_ID SMALLINT)` | Proc | Registers the name of a logger and returns the ID for that logger.
 `GET_LOGGER_NAME (LOG_ID SMALLINT) : VARCHAR(256)` | Func | Retrieves the logger name for a given logger ID.
-`LOG (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
+`LOG (LOGGER_ID SMALLINT, LEVEL_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
 
 ### Macros
 
@@ -17,11 +17,11 @@ All the following routines are part of the `LOGGER` module. They simplify the wa
 
 Signature | Type | Description
 ----|----|----
-`DEBUG (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'DEBUG'-5 level.
-`ERROR (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'ERROR'-2 level.
-`FATAL (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'FATAL'-1 level.
-`INFO  (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'INFO'-4 level.
-`WARN  (LOGGER_ID VARCHAR(256), MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'WARN'-3 level.
+`DEBUG (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'DEBUG'-5 level.
+`ERROR (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'ERROR'-2 level.
+`FATAL (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'FATAL'-1 level.
+`INFO  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'INFO'-4 level.
+`WARN  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'WARN'-3 level.
 
 ## Administration
 
@@ -31,9 +31,9 @@ Module | Routine name | Type | Description
 ----|----|----|----
 `LOGGER` | `ACTIVATE_CACHE ()` | Proc | Activates the cache. The cache is a memory area where the loggers are kept for faster access.
 `LOGGER` | `DEACTIVATE_CACHE ()` | Proc | Cleans the cache and deactivates it. This means that the logger should be retrieved standard SQL, which means that could be on bufferpool or not.
-`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given level is `'mydb.mytenant.myschema.myobject'` it will return `'mydb.mytenant.myschema'`.
+`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID SMALLINT) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given logger name is `'mydb.mytenant.myschema.myobject'` it will return `'mydb.mytenant.myschema'`.
 `LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key (name).
-`LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger and all its descendants.
+`LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID SMALLINT, LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger and all its descendants.
 `LOGGER` | `REFRESH_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
 `LOGGER` | `SHOW_CACHE ()` | Proc | Shows the content of the logger cache, if it is currently used.
 `LOGGER` | `SHOW_CONF ()` | Proc | Shows the current content of the configuration cache and information about its freshness.
@@ -47,6 +47,6 @@ Module | Routine name | Type | Description
 
 Module | Routine name | Type | Description
 ----|----|----|----
-`LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. Used for testing purposes.
-`LOGGER` | `DELETE_LOGGERS` | Proc | Deletes all registered loggers, except root. This is used for testing purposes.
+`LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID SMALLINT)` | Proc | Deletes a given logger from the cache. Used for testing purposes.
+`LOGGER` | `DELETE_LOGGERS ()` | Proc | Deletes all registered loggers, except root. This is used for testing purposes.
 `LOGGER` | `UNLOAD_CONF ()` | Proc | Unloads the configuration from caches. This is used for testing purposes.
