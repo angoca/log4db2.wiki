@@ -1,4 +1,8 @@
-These are the procedures and functions (routines) that are part of the API of this utility. These modules are created under a schema specific to the _log4db2_ version. This means a database can have different _log4db2_ versions to allow compatibility with multiple used versions. One version schema could be `LOGGER_1RC`.
+These are the procedures and functions (routines) that are part of the API of this utility. These modules are created under a schema specific to the _log4db2_ version. This means a database can have different _log4db2_ versions to allow compatibility with all of them. One version schema could be `LOGGER_1RC`.
+
+Many of the routines are published as the public alias, which allows to call them without specifying the schema. When using multiple _log4db2_ versions, the public alias will point to the most recent installed version.
+
+Tables are created in another schema, `LOGDATA`. This allows having a separate schema for the routines (code) from the data (tables).
 
 ## Development (main routines)
 
