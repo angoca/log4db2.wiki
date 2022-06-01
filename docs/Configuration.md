@@ -4,7 +4,7 @@ Each table except `LOGS` has a role in the configuration. Please follow the foll
 
 ## `CONFIGURATION` table
 
-This is a key-value table.
+This is a key-value table. This table is under the `LOGDATA` schema.
 
 * `autonomousLogging`: This parameter allows to choose the logging method when using _Tables_ appender. The utility can write the log in the same transaction, or it can write the log in an independent transaction (autonomous). If a rollback is done in the transaction when using autonomous, the log is written anyway; when not using autonomous, at the end the message is not written (it is rollbacked).
 * `defaultRootLevelId`: This parameter defines the default 'level' for the root logger. If a given logger does not have a defined level, and root logger is neither defined, this value will be taken into account. In other words, when there is not a value for `ROOT` in `CONF_LOGGERS`, this is the level `ROOT` will have assigned.
@@ -19,7 +19,7 @@ This value is used only when running internal tests with _db2unit_.
 
 ## `LEVELS` table
 
-These are the levels in the utility. 0 - `OFF` should always exist, and it means that logs are not going to be written. Any other level should be bigger than 0 and consecutive to the previous number (0, 1, 2, ..., no gaps between ids.)
+These are the levels in the utility. 0 - `OFF` should always exist, and it means that logs are not going to be written. Any other level should be bigger than 0 and consecutive to the previous number (0, 1, 2, ..., no gaps between ids.)  This table is under the `LOGDATA` schema.
 
 The default ones are:
 
@@ -34,20 +34,19 @@ You could eventually have a different set of levels for your own needs. To achie
 
 ## `CONF_LOGGERS` table
 
-This indicates the level for a given logger. `ROOT` should be defined before configuring a specific logger/level, because all loggers are descendants from `ROOT`.
+This indicates the level for a given logger. `ROOT` should be defined before configuring a specific logger/level, because all loggers are descendants from `ROOT`. This table is under the `LOGDATA` schema.
 
 ## `CONF_LOGGERS_EFFECTIVE` table
 
-This is an internal table for the utility, and the user cannot modify it. The utility itself modifies the values of this table according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger because some intermediate levels could not have an explicitly declared level in the `CONF_LOGGERS` table.
+This is an internal table for the utility, and the user cannot modify it. The utility itself modifies the values of this table according to the configuration in the `CONF_LOGGERS` table. The table contains the 'effective levels' for each logger because some intermediate levels could not have an explicitly declared level in the `CONF_LOGGERS` table. This table is under the `LOGDATA` schema.
 
 ## `REFERENCES` table
 
-Indicates which loggers are active to write the messages (to log) with which appenders. You could eventually want to log only a part of the hierarchy. `ROOT` could not be always active.
+Indicates which loggers are active to write the messages (to log) with which appenders. You could eventually want to log only a part of the hierarchy. `ROOT` could not be always active. This table is under the `LOGDATA` schema.
 
 ## `APPENDERS` table
 
-In this table, the different types of appenders are defined. Each appender writes the events in different
-kind of mechanisms, and each one could have multiple configurations.
+In this table, the different types of appenders are defined. Each appender writes the events in different kind of mechanisms, and each one could have multiple configurations. This table is under the `LOGDATA` schema.
 
 There are 2 built-in appenders and 2 more dynamic appenders. Also, you can create your own appender.
 
@@ -72,7 +71,7 @@ The following appenders have been planned, but they have not yet been developed 
 
 ## `CONF_APPENDERS` table
 
-Specific configuration for the appenders (instances of the appenders.) For each appender, there could be different types of configuration (each instance of the same appender has a different configuration.) Each appender instance needs the ID of the related appender, the specific configuration (depending on the appender it could be null), and the message layout.
+Specific configuration for the appenders (instances of the appenders.) For each appender, there could be different types of configuration (each instance of the same appender has a different configuration.) Each appender instance needs the ID of the related appender, the specific configuration (depending on the appender it could be null), and the message layout. This table is under the `LOGDATA` schema.
 
 * Null: This appender does not have any configuration. The field is `NULL`.
 * Tables: This appender does not have any configuration. The field is `NULL`.
