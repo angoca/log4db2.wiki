@@ -32,7 +32,7 @@ Module | Routine name | Type | Description
 `LOGGER` | `ACTIVATE_CACHE ()` | Proc | Activates the cache. The cache is a memory area where the loggers are kept for faster access.
 `LOGGER` | `DEACTIVATE_CACHE ()` | Proc | Cleans the cache and deactivates it. This means that the logger should be retrieved standard SQL, which means that could be on bufferpool or not.
 `LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. Used for testing purposes.
-`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given level is 'mydb.mytenant.myschema.myobject' it will return 'mydb.mytenant.myschema'.
+`LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given level is `'mydb.mytenant.myschema.myobject'` it will return `'mydb.mytenant.myschema'`.
 `LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key (name).
 `LOGGER` | `DELETE_LOGGERS` | | Deletes all registered loggers, except root. This is used for testing purposes.
 `LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger and all its descendants.
