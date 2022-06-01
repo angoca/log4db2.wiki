@@ -17,11 +17,11 @@ All the following routines are part of the `LOGGER` module. They simplify the wa
 
 Signature | Type | Description
 ----|----|----
-`DEBUG (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'DEBUG'-5 level.
-`ERROR (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'ERROR'-2 level.
-`FATAL (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'FATAL'-1 level.
-`INFO  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'INFO'-4 level.
-`WARN  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in 'WARN'-3 level.
+`DEBUG (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in `'DEBUG'`-5 level.
+`ERROR (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in `'ERROR'`-2 level.
+`FATAL (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in `'FATAL'`-1 level.
+`INFO  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in `'INFO'`-4 level.
+`WARN  (LOGGER_ID SMALLINT, MESSAGE VARCHAR(512))` | Proc | Macro to log messages in `'WARN'`-3 level.
 
 ## Administration
 
