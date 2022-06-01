@@ -1,4 +1,4 @@
-These are the procedures and functions (routines) that are part of the API of this utility. These modules are created under a schema specific to the _log4db2_ version. This means a database can have different _log4db2_ versions to allow compatibility with multiple used versions. One schema could be `LOGGER_1RC`.
+These are the procedures and functions (routines) that are part of the API of this utility. These modules are created under a schema specific to the _log4db2_ version. This means a database can have different _log4db2_ versions to allow compatibility with multiple used versions. One version schema could be `LOGGER_1RC`.
 
 ## Development (main routines)
 
@@ -25,7 +25,7 @@ Signature | Type | Description
 
 ## Administration
 
-The following procedures and functions are used for utility administration.
+The following procedures and functions are used for utility administration. These routines are defined under two modules, both of them under the version schema (for example `LOGGER_1RC`).
 
 Module | Routine name | Type | Description
 ----|----|----|----
