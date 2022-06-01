@@ -1,9 +1,9 @@
-These are the procedures and functions that are part of the API of this utility.
+These are the procedures and functions (routines) that are part of the API of this utility. These modules are created under a schema specific to the _log4db2_ version. This means a database can have different _log4db2_ versions to allow compatibility with multiple used versions. One schema could be `LOGGER_1RC`.
 
 ## Development (main routines)
 
 These are the necessary procedures and functions to log a message from the code.
-All the following routines are part of the `LOGGER` module.
+All the following routines are part of the `LOGGER` module, under the version schema (for example `LOGGER_1RC`).
 
 Signature | Type | Description
 ----|----|----
@@ -13,7 +13,7 @@ Signature | Type | Description
 
 ### Macros
 
-All the following routines are part of the `LOGGER` module. They simplify the way to write a message in a specific log level.
+All the following routines are part of the `LOGGER` module, under the version schema (for example `LOGGER_1RC`). They simplify the way to write a message at a specific log level.
 
 Signature | Type | Description
 ----|----|----
