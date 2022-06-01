@@ -34,7 +34,7 @@ Module | Routine name | Type | Description
 `LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID VARCHAR(256))` | Proc | Deletes a given logger from the cache. Used for testing purposes.
 `LOGGER` | `GET_DEFINED_PARENT_LOGGER (LOGGER_ID VARCHAR(256)) : VARCHAR(256)` | Func | For a given logger, returns the closer ascendancy that has a defined logger level. For example, if a given level is `'mydb.mytenant.myschema.myobject'` it will return `'mydb.mytenant.myschema'`.
 `LOGGER` | `GET_VALUE (KEY VARCHAR(32)) : VARCHAR(256)` | Func | Retrieves a value from the configuration table by providing its key (name).
-`LOGGER` | `DELETE_LOGGERS` | | Deletes all registered loggers, except root. This is used for testing purposes.
+`LOGGER` | `DELETE_LOGGERS` | Proc | Deletes all registered loggers, except root. This is used for testing purposes.
 `LOGGER` | `MODIFY_DESCENDANTS (LOGGER_ID VARCHAR(256), LEVEL_ID SMALLINT)` | Proc | Modify the logger level of a logger and all its descendants.
 `LOGGER` | `REFRESH_CACHE ()` | Proc | Refreshes the cache with the most recent values from the tables.
 `LOGGER` | `SHOW_CACHE ()` | Proc | Shows the content of the logger cache, if it is currently used.
