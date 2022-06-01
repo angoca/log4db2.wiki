@@ -45,6 +45,8 @@ Module | Routine name | Type | Description
 
 ### Testing purposes
 
+The following routines are for testings purposes used when running with _db2unit_.
+
 Module | Routine name | Type | Description
 ----|----|----|----
 `LOGGER` | `DELETE_LOGGER_CACHE (LOGGER_ID SMALLINT)` | Proc | Deletes a given logger from the cache. Used for testing purposes.
