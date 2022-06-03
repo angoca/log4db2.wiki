@@ -40,7 +40,7 @@ For random operations:
 
     db2 -tvf DemoBankRandom.sql
 
-For (semi)sequence operations:
+For (semi)sequencial operations:
 
     db2 -td@ -vf DemoBankSequential.sql
 
