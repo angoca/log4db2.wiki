@@ -50,6 +50,10 @@ In order to install the utility, you only need to execute the install file. For 
 
 Make sure to put the dot before the command. This will 'source' the values and use the current connection.
 
+If an error about signing (PSSecurityException) appears, you need to deactivate the Execution strategy:
+
+    Set-ExecutionPolicy unrestricted
+
 ### Windows terminal (CMD.exe - db2clp)
 
 _Unzip the file log4db2.zip_
@@ -63,10 +67,6 @@ _Unzip the file log4db2.zip_
 
     cd log4db2
     .\install.ps1
-
-If an error about signing (PSSecurityException) appears, you need to deactivate the Execution strategy:
-
-    Set-ExecutionPolicy unrestricted
 
 ### CLPPlus
 
