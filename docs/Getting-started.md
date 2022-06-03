@@ -82,9 +82,9 @@ For more information about how to develop code with _log4db2_ you can visit:
 
 ## Viewing the logs
 
-With the default configuration, the logs are written in a table called LOGS (The schema is not necessary because it is public).
+With the default configuration, the logs are written in a table called `LOGS` (The schema is not mandatory because the table is aliased as public).
 
-    SELECT level_id, logger_id, varchar(message, 64) message
+    SELECT level_id, logger_id, CHAR(message, 64) message
       FROM logs ;
 
 Also, you can view the logs with the following stored procedure:
