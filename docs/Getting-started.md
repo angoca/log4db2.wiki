@@ -95,9 +95,12 @@ Also, you can view the logs with the following stored procedure:
 
 To continuously monitor what is happening in the table, you can use this stored procedure:
 
-    CALL logadmin.next_logs;
+    CALL logadmin.next_logs() ;
 
-This is the equivalent of `tail -f` and for this reason, this can be integrated into a `watch` like a command that polls the table periodically.
+Each time this procedure is called, it will show you the new messages.
+By default, it will show you up to 50 new messages. However, you can customize the value and size of the messages.
+
+In order to have real-time monitoring of the `LOGS` table, there is a script called `tail_logs` that continuously calls this stored procedure. This is the equivalent of `tail -f` and for this reason.
 
 ## Deleting the logs
 
