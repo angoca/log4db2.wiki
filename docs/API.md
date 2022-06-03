@@ -43,7 +43,8 @@ Module | Routine name | Type | Description
 `LOGGER` | `SHOW_CONF ()` | Proc | Shows the current content of the configuration cache and information about its freshness.
 `LOGADMIN` | `LOGS (LENGTH SMALLINT DEFAULT 72, QTY SMALLINT DEFAULT 100, MIN_LEVEL SMALLINT)` | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
 `LOGADMIN` | `NEXT_LOGS (LENGTH SMALLINT DEFAULT 72, MIN_LEVEL SMALLINT)` | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
-`LOGADMIN` | `REGISTER_LOGGER (NAME VARCHAR(256), LEVEL SMALLINT)` | Proc | Register a logger and specify a level. This is the easiest way to change the level of a given logger.
+`LOGADMIN` | `REGISTER_LOGGER (LOGGER_NAME VARCHAR(256), LEVEL_NAME CHAR(5))` | Proc | Register a logger and specify a level name. This is the easiest way to change the level of a given logger.
+`LOGADMIN` | `REGISTER_LOGGER (NAME VARCHAR(256), LEVEL SMALLINT)` | Proc | Register a logger and specify a level.
 `LOGADMIN` | `RESET_TABLES ()` | Proc | Deletes all rows, and leave the basic tables as they were after the installation.
 `LOGADMIN` | `SHOW_LOGGERS ()` | Proc | Returns a list of the loggers registered in the utility.
 
