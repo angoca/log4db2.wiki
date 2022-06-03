@@ -61,6 +61,6 @@ Empty list for the moment.
 * Most of the objects have associated comments in order to understand their usage.
 * Unnecessary configuration parameters were deleted.
 
-## Version 1 - Alph a##
+## Version 1 - Alpha ##
 
 This version contains the first set of features. For this reason, this section is empty.
