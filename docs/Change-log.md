@@ -10,7 +10,7 @@
 
 ### Bugs solved ###
 
-Empty for the moment.
+Empty list for the moment.
 
 ## Version 1 - Beta ##
 
