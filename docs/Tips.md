@@ -60,8 +60,8 @@ This script is part of the distribution, and there is no need to install it, jus
 
 The utility performance can be improved by changing some properties of the DDL. However, these changes have implications and you should understand them.
 
- * Many routines have comments indicating which part of the code can be commented out. These parts will reduce some operations that normally are not used and commenting on them, will reduce the CPU processes.
- * When using the LOGS table to write the messages, this table can be configured with NOT LOGGED INITIALLY. However, when you put a table with this feature, the commit could be longer and there are some HARD issues: [KnowledgeCenter](https://www.ibm.com/docs/en/db2/11.5?topic=logging-reducing).
+ * Many routines have comments indicating which part of the code can be commented out. These parts will reduce some operations that normally are not used and commenting on them, will reduce some CPU cycles.
+ * When using the `LOGS` table to write the messages, this table can be configured with `NOT LOGGED INITIALLY`. However, when you put a table with this feature, the commit could be longer and there are some HARD issues: [KnowledgeCenter](https://www.ibm.com/docs/en/db2/11.5?topic=logging-reducing).
 
 ## Remove _log4db2_ without modifying the code
 
