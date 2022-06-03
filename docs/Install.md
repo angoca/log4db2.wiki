@@ -76,15 +76,16 @@ You do not need to use scripts, you just need to execute the SQL files directly.
     cd sql-pl
     clpplus -nw username@localhost/log4db2
     @00-AdminObjects.sql
-    @01-Tables.sql
-    @02-UtilityHeader.sql
-    @03-UtilityBody.sql
-    @04-Appenders.sql
-    @05-Log.sql
-    @06-Get_Logger.sql
-    @07-Trigger.sql
-    @08-AdminHeader.sql
-    @09-AdminBody.sql
+    @05-Tables.sql
+    @10-LogTable.sql
+    @15-UtilityHeader.sql
+    @20-UtilityBody.sql
+    @25-Appenders.sql
+    @30-Log.sql
+    @35-Get_Logger.sql
+    @40-Trigger.sql
+    @45-AdminHeader.sql
+    @50-AdminBody.sql
 
 After the execution of install scripts, all statements should have been successful.
 
