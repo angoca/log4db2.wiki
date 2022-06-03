@@ -213,11 +213,13 @@ This is the list of appenders. They are never called directly from the code.
 
 Routine name  | Type | Description
 --------------|------|--------------------------------------------------
-LOG_DB2DIAG   | Proc | Sends the log message to the db2diag.log file.
-LOG_DB2LOGGER | Proc | Sends the log message to the DB2LOGGER utility.
-LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.
+LOG_DB2DIAG   | Proc | Sends the log message to the db2diag.log file.*
+LOG_DB2LOGGER | Proc | Sends the log message to the DB2LOGGER utility.*
+LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.*
 LOG_SQL       | Proc | Writes the log message to a table.
 LOG_UTL_FILE  | Proc | Writes the log message to an external file.
+
+(*) These appenders are not yet developed.
 
 The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration) section.
 
