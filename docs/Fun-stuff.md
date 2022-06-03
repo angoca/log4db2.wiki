@@ -57,7 +57,7 @@ For Oracle
 * [https://bitbucket.org/plsql/plsql-demo-scripts](https://bitbucket.org/plsql/plsql-demo-scripts)
 * [https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle](https://www.codeproject.com/Articles/375525/Logging-information-in-Oracle)
 
-This part was improved from https://gist.github.com/jayvdb/fadf22ed54bcc3febaba
+This part was improved from [https://gist.github.com/jayvdb/fadf22ed54bcc3febaba](https://gist.github.com/jayvdb/fadf22ed54bcc3febaba)
 
 For Sybase and SQL Server
 
