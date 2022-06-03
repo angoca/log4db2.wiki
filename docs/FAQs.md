@@ -1,13 +1,14 @@
 ## Why do not use `DBMS_OUTPUT` ##
 
 * Context:
-  * The routines exist with output messages.
+  * There are routines that currently write output messages with `DBMS_OUTPUT`.
 
 * Question:
   * Why do I need _log4db2_ instead of continuing using `DBMS_OUTPUT`?
 
 * Answer:
   * When you use `DBMS_OUTPUT` you are only writing the message to the system output.
+  * The messages written are only visible in the current session. Not other session can access the messages.
   * With `DBMS_OUTPUT`, you do not have control over when the messages are going to be written in Sysout.
   * With `DBMS_OUTPUT`, you do not have other options to write a message (persistence, for example).
   * When using `DBMS_OUTPUT`, the configuration does not have a low granularity; you just active all output or nothing.
@@ -29,7 +30,7 @@ This is a good article about what a logging framework should be (focused for Ora
   * The easiest way to uninstall the utility is via the `uninstall` script that is provided in each release.
   * If you do not have this script on your server, you can download any release from https://github.com/angoca/log4db2/releases, and once extracted you can execute the `uninstall` script.
   * Also, you can copy/paste the code from the repository, put it in a file, and then execute it.
-  * Otherwise, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X`), and then check the dependencies.
+  * Otherwise, you can try to drop the utility schemas (`logdata`, `logadmin`, `logger_X` where X is the version), and then check the dependencies.
 
 ## Transaction logging ##
 
@@ -40,16 +41,16 @@ This is a good article about what a logging framework should be (focused for Ora
   * How can I improve the performance of writing messages in the `LOGS` table?
 
 * Answer:
-  * You can remove the transaction logging capabilities of this table (NOT LOGGED INITIALLY); however, you have to be sure of all possible cases.
+  * You can remove the transaction logging capabilities of this table (`NOT LOGGED INITIALLY`); however, you have to be sure about all possible scenarios.
 
-For example, if using HADR, that table will not be replicated, but in the case of a takeover, the table cannot be accessed. 
-Therefore, you should be prepared to recreate the table in the old standby-new primary in order to use it.
+For example, if using HADR, that table will not be replicated, and in the case of a takeover, the table cannot be accessed. 
+Therefore, you should be prepared to recreate the table in the old standby-new primary in order to use `LOGS` table with `NOT LOGGED INITIALLY`.
 
 The same occurs when doing a restore+rollforward, the table will not be accessible.
 
-Also, if you are using some kind of replication, this table will not be available.
+Also, if you are using some kind of replication, like SQL replication, this table will not be available.
 
-For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.admin.ha.doc/doc/c0006079.html
+For more information, please visit: [Reducing logging with the NOT LOGGED INITIALLY parameter](https://www.ibm.com/docs/en/db2/11.5?topic=logging-reducing).
 
 ## Hide _log4db2_ calls for installing but still working. ##
 
@@ -64,7 +65,7 @@ For more information, please visit: http://pic.dhe.ibm.com/infocenter/db2luw/v10
   * The only way to not increase the number of dependencies at installation time, is by calling other routines dynamically (EXECUTE IMMEDIATE). 
 For example, you can create a global variable in your set of routines that indicates if the logger utility is used. 
 In a production environment will be FALSE, and in a development environment will be TRUE. 
-Once the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according to your configuration.
+When the routine passed the TRUE value, it will call dynamically _log4db2_ and this will register the messages according to your configuration.
 
 The overhead in Production (when installing) is just to check a global variable.
 
@@ -130,33 +131,9 @@ Remember, if you set it to True, and you do not have _log4db2_ installed, then _
 
 With _log4db2_ is possible to record not only the values on the row but also the context values of the modification, such as the user who performed the change, the machine where the sentence was issued, etc. Also _log4db2_ could be configured to record only context information.
 
-In addition, the data written by Time Travel - System Time persists on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered deletable if necessary; this means that if they are removed they will not impact the business history.
+In addition, the data is written by Time Travel - System Time persists on "important" tables. On the other hand, the data stored by _log4db2_ is written as logs, and logs are always considered deletable if necessary; this means that if they are removed they will not impact the business history.
 
-The conclusion is, that the best is to use both. On one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, therefore it is better if this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way, the logs can be deleted without a problem.
-
-## Error Implicitly Hidden
-
-* Context
-  * I downloaded the code from GitHub and ran the installer.
-
-Output:
-
-    CREATE TABLE LOGS ( DATE CHAR(13) FOR BIT DATA NOT NULL IMPLICITLY HIDDEN, LEVEL_ID SMALLINT, LOGGER_ID SMALLINT, 
-    MESSAGE VARCHAR(512) NOT NULL ) IN LOG_DATA_SPACE
-    DB21034E  The command was processed as an SQL statement because it was not a
-    valid Command Line Processor command.  During SQL processing it returned:
-    SQL0857N  Conflict options have been specified ("IMPLICITLY HIDDEN", "ROW
-    CHANGE TIMESTAMP").  SQLSTATE=42867
-
-* Question
-  * When I run the installer, I got this in the `01-Tables.sql` file. What is the problem?
-
-* Answer
-  * This is a V9.7 problem. Rerun the installer with the -v9_7 option:
-
-    . ./install -v9_7
-
-When running the installer in a Db2 v9.7 without that option could also raise an error in the `06-Get_Logger.sql` file, just before the `DECLARE PROCEDURE ANALYZE_NAME` code.
+The conclusion is to use the best of both worlds. On one side, with Time Travel - System Time you can issue queries to get previous values at a specific time, and the information retrieved could be sensitive, therefore it is better if this information is stored in business tables. On the other side, _log4db2_ will store information only about the environment, it will not contain any business information, and in this way, the logs can be deleted without a problem.
 
 ## Performance - Deterministic ##
 
