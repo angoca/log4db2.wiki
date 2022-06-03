@@ -114,7 +114,7 @@ You can change a specific logger by providing its name and its new level:
 
     CALL logadmin.register_logger('com.github.angoca.log4db2', 5);
 
-These changes are not taken immediately, but there is a mechanism that takes into account the values periodically (Cache).
+These changes are not taken immediately. Instead, there is a mechanism that takes the new configuration into account periodically (Cache). By default, it pools the configuration every 30 seconds.
 
 There are different levels to log an event, and this status is kept in the following tables:
 
