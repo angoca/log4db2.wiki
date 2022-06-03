@@ -48,7 +48,7 @@ The messages are written in the `LOGS` table, and there are several ways to retr
  * By querying the `LOG_MESSAGES` view.
  * By calling the stored procedures `LOGS` or `NEXT_LOGS`.
 
-However, all these options retrieve the information statically. They do not show how the table is filled. In order to solve this issue, there is a script for all platforms that query continuously this table and show the table content dynamically. Actually, it calls the `NEXT_LOGS` procedure and then waits. The number of iterations and the pause between iterations can be modified, however, the default configuration is unlimited iterations with a second pause between each one.
+However, all these options retrieve the information statically. They do not show how the table is filled. In order to solve this issue, there is a script for all platforms that query continuously this table and show the table content dynamically. Actually, it calls the `NEXT_LOGS` procedure and then waits. The number of iterations and the pause between iterations can be customized; however, the default configuration is unlimited iterations with a second pause between each one, which is an appropriate configuration for most cases.
 
  * `tail_logs`
  * `tail_logs.bat`
