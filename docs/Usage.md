@@ -12,8 +12,16 @@ These are the requirements to be able to use this utility in your code:
 
 To use _log4db2_ from your code, you need to know two stored procedures:
 
-* GET_LOGGER.
-* LOG with the macros.
+* `GET_LOGGER`.
+* `LOG`
+
+Also, instead of using the `LOG` stored procedure, you can use the macros:
+
+* `DEBUG`.
+* `INFO`.
+* `WARN`.
+* `ERROR`.
+* `FATAL`.
 
 The previously stored procedures will be explained in detail in the following sections.
 
