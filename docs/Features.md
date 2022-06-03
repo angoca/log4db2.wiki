@@ -21,8 +21,8 @@ Normally, the developers put many flags (Output) in the code to track the progre
 
 More information:
 
-* Levels table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
-* Macros - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Levels table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
+* Macros - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 
 ## Configurable logger levels
 
@@ -41,7 +41,7 @@ However, these levels can be modified for your requirements in case you need oth
 
 More information:
 
-* Levels table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* Levels table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
 
 ## Independent configuration for appenders
 
@@ -49,7 +49,7 @@ The appenders could be configured independently one from another, allowing to wr
 
 More information:
 
-* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* CONF_APPENDERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
 
 ## Appender usage according to log level
 
@@ -57,7 +57,7 @@ Not all messages should be sent to all appenders. This allows configuring some a
 
 More information:
 
-* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* CONF_APPENDERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
 
 ## Different types of appenders
 
@@ -67,8 +67,8 @@ The utility can not only send messages to a table but also they can be sent to o
 
 More information:
 
-* APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
-* Appenders implementation - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
+* APPENDERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
+* Appenders implementation - [src/main/sql-pl/25-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/25-Appenders.sql)
 
 ## Plug-ins system to create additional appenders
 
@@ -78,9 +78,9 @@ The utility already comes with several options to write via Java, or another log
 
 More information:
 
-* APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
-* Appenders definition - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
-* LOG procedure - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* APPENDERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
+* Appenders definition - [src/main/sql-pl/25-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/25-Appenders.sql)
+* LOG procedure - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 * [Writing appenders](Writting-an-Appender).
 
 ## Appender to write to file
@@ -109,7 +109,7 @@ Note: Not all appenders use pattern layout, because they write the messages and 
 
 More information:
 
-* CONF_APPENDERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* CONF_APPENDERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
 
 ## Logger's hierarchy to control the logger's level
 
@@ -123,7 +123,7 @@ In the same way, this allows the grouping of elements that share the same config
 
 More information:
 
-* CONF_LOGGERS table - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
+* CONF_LOGGERS table - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
 
 ## Set of error codes
 
@@ -145,8 +145,8 @@ The default installation comes with a basic configuration ready to use.
 
 More information:
 
-* Tables - [src/main/sql-pl/01-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/01-Tables.sql)
-* Routines - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Tables - [src/main/sql-pl/05-Tables.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Tables.sql)
+* Routines - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 
 ## Configuration is changed dynamically
 
@@ -155,9 +155,9 @@ You just need to put the required configuration in the tables, and the utility a
 
 More information:
 
-* Cache - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
-* Cache implementation - [src/main/sql-pl/03-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql)
-* Cache synchronization with triggers - [src/main/sql-pl/07-Trigger.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/07-Trigger.sql)
+* Cache - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
+* Cache implementation - [src/main/sql-pl/20-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/20-UtilityBody.sql)
+* Cache synchronization with triggers - [src/main/sql-pl/40-Trigger.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/40-Trigger.sql)
 
 ## Sensitive information is not exposed
 
@@ -187,7 +187,7 @@ Instead, if the logger is configured to not register events, the utility do not 
 
 More information:
 
-* LOG method - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* LOG method - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 
 ## Easy administration
 
@@ -200,7 +200,7 @@ The _log4db2_ configuration is done via a set of tables. You just need to execut
 
 More information:
 
-* Administration routines - [src/main/sql-pl/08-AdminHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/08-AdminHeader.sql)
+* Administration routines - [src/main/sql-pl/45-AdminHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/45-AdminHeader.sql)
 
 ## Configuration is stored in a memory cache
 
@@ -210,7 +210,7 @@ The configuration parameters are refreshed from time to time, by reading the val
 
 More information:
 
-* Cache implementation - [src/main/sql-pl/03-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/03-UtilityBody.sql)
+* Cache implementation - [src/main/sql-pl/20-UtilityBody.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/20-UtilityBody.sql)
 
 ## Maximum 3 levels of cascade calls
 
@@ -225,7 +225,7 @@ For this reason, it is not recommended to use a very big hierarchy; with more th
 
 More information:
 
-* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql) (SQLState 54038)
+* Log implementation - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql) (SQLState 54038)
 
 ## All objects types are anchored to a few ones
 
@@ -315,7 +315,7 @@ Each release changes the schema where the utility is created, and you can use th
 For more information:
 
 * Serge Rielau blog - [https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/online-rolling-application-upgrades?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments](https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/online-rolling-application-upgrades?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments)
-* Routine's schema - [src/main/sql-pl/02-UtilityHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/02-UtilityHeader.sql)
+* Routine's schema - [src/main/sql-pl/15-UtilityHeader.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/15-UtilityHeader.sql)
 
 ## Transactions of short duration
 
@@ -323,7 +323,7 @@ The transactions of the utility have been designed to last the minimum, with few
 
 More information:
 
-* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Log implementation - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 
 ## Low quantity of lock generation
 
@@ -331,7 +331,7 @@ The utility functionality does not incur in the usage of big quantity of locks. 
 
 More information:
 
-* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Log implementation - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 
 ## Commit independent - Autonomous transactions
 
@@ -341,8 +341,8 @@ This feature is activated by default, but the `autonomousLogging` configuration 
 
 More information:
 
-* Appenders definition - [src/main/sql-pl/04-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/04-Appenders.sql)
-* Log implementation - [src/main/sql-pl/05-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/05-Log.sql)
+* Appenders definition - [src/main/sql-pl/25-Appenders.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/25-Appenders.sql)
+* Log implementation - [src/main/sql-pl/30-Log.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/30-Log.sql)
 * Serge Rielau's blog - [https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/using-autonomous-transactions?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments](https://community.ibm.com/community/user/hybriddatamanagement/viewdocument/using-autonomous-transactions?CommunityKey=ea909850-39ea-4ac4-9512-8e2eb37ea09a&tab=librarydocuments)
 
 ## Open source
