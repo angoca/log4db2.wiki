@@ -110,8 +110,9 @@ Because the default logs are written in a table, the logs are deleted as normal 
 
 ## Changing the log levels
 
-You can change a specific logger by providing its name and its new level:
+You can change a specific logger by providing its name and its new level. You can change it by providing the level name or the level id:
 
+    CALL logadmin.register_logger_name('com.github.angoca.log4db2', 'debug');
     CALL logadmin.register_logger('com.github.angoca.log4db2', 5);
 
 These changes are not taken immediately. Instead, there is a mechanism that takes the new configuration into account periodically (Cache). By default, it pools the configuration every 30 seconds.
