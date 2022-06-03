@@ -38,7 +38,7 @@ For DB2
 
 For Oracle
 
-* [https://github.com/OraOpenSource/Logger[(https://github.com/OraOpenSource/Logger)
+* [https://github.com/OraOpenSource/Logger](https://github.com/OraOpenSource/Logger)
 * [https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility](https://github.com/tmuth/Logger---A-PL-SQL-Logging-Utility)
 * [http://sourceforge.net/projects/oraclelog/](http://sourceforge.net/projects/oraclelog/)
 * [https://code.google.com/p/plsql-commons/wiki/plsql_log](https://code.google.com/p/plsql-commons/wiki/plsql_log)
