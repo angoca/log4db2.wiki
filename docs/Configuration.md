@@ -114,3 +114,24 @@ They store the previous values after a modification, thanks to TimeTravel. This 
 * `CONF_APPENDER_HIST`
 * `CONF_LOGGER_HIST`
 * `LOG_HIST`
+
+## `LOGS` table ##
+
+As mentioned at the beginning of this article, the `LOGS` table does not have a role in the configuration of the utility. However, this table can be configured in 2 ways:
+
+* Regular table.
+* Partitioned table.
+
+The regular table can be used directly once the utility is installed. A regular table for logs should only be used if the number of logs will remain low, less than a hundred thousand logs.
+
+Instead, if you plan to store thousands or even millions of log records, it is better to have a partitioned table for logs. However, when using a partitioned table you will need to define a mechanism to add new partitions. It is recommended to have many short-duration partitions, like for each day, in order to have an easy mechanism to remove the old data from the table.
+
+For example, 31 daily partitions, and drop the oldest one corresponding one month ago.
+
+In order to switch from one mechanism to the other, you need to provide the `-p` in the installer. Or when installing manually include the ` 10-LogsTablePartitioned.sql`.
+
+Remember, when selecting a partitioned table for logs, you will need to create at least one partition to use the utility; otherwise, logs will not be written, but no error message will be raised. You will need something like:
+
+    ALTER TABLE LOGS ADD PARTITION STARTING 'XXXX' ENDING 'YYYY' EXCLUSIVE
+
+Where YYYY is at least 1 day after XXXX.
