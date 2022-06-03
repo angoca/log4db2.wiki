@@ -88,6 +88,10 @@ You do not need to use scripts, you just need to execute the SQL files directly.
 
 After the execution of install scripts, all statements should have been successful.
 
+If you are hitting installation errors, and you are using Linux/UNIX scripts, you can export the variable VERBOSE to true, and the installer will output the statement:
+
+    export VERBOSE=true
+
 ---
 
 You can also [install the utility from the sources](Install-from-sources), not from a release. This will allow to execute the tests, the example, or use an older or newer version.
