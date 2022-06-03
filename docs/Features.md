@@ -356,6 +356,14 @@ More information:
 * Code license - [COPYING.txt](https://github.com/angoca/log4db2/blob/master/COPYING.txt)
 * Documentation license - [COPYING.txt](https://github.com/angoca/log4db2/blob/master/doc/COPYING.txt)
 
+## Keep track of logger configuration
+
+Thanks to TimeTravel, every single change in the logger configuration is saved in a historical table. This allow to identify when a row was changed, which is very useful for forensic analysis.
+
+More information:
+
+* TimeTravel - [src/main/sql-pl/55-TablesTimeTravel.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/55-TablesTimeTravel.sql)
+
 ***
 
 ## Comparison with _DB2LOGGER_
