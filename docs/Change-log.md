@@ -8,7 +8,9 @@
 * The Bash/Korn shell files are formatted and more robust.
 * Drop support for Db2 version 9.7.
 
-### Bugs ###
+### Bugs solved ###
+
+Empty for the moment.
 
 ## Version 1 - Beta ##
 
