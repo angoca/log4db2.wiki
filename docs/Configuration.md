@@ -57,7 +57,8 @@ There are 2 built-in appenders and 2 more dynamic appenders. Also, you can creat
 
 ### Dynamic appenders
 
-* **UTL_FILE**: The log messages are written in an external file. This uses the built-in modules with the same name. This could [not work when using DB2 Community / Express-C edition](http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.apdv.sqlpl.doc/doc/c0053670.html).
+* **UTL_FILE**: The log messages are written in an external file. This uses the built-in modules with the same name. This could [not work when using DB2 Community / Express-C edition](https://www.ibm.com/docs/en/db2/11.5?topic=modules-built-in).
+  * The configuration of this appender is done via an XML file. The necessary files are under the `xml` directory.
 * **CGTT**: This appender writes the message in a temporary table.
 
 ### Dynamic appender in the future
