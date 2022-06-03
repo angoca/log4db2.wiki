@@ -4,15 +4,28 @@ This page explains a fast start with _log4db2_
 
 This could be the structure of your code.
 
-    CREATE ... HELLO_WORLD ()
+    CREATE OR REPLACE PROCEDURE HELLO_WORLD ()
      BEGIN
       DECLARE LOGGER_ID SMALLINT;
-      ... Your declarations
+      --Your declarations here.
 
       LOGGER.GET_LOGGER('Your.Hierarchy', LOGGER_ID);
-      ... Your code
+      -- Your code here.
       LOGGER.INFO(LOGGER_ID, 'Your message');
-      ... Your code
+      -- More of your code.
+     END@
+
+    CREATE OR REPLACE FUNCTION HELLO_WORLD ()
+      RETURNS INTEGER
+     BEGIN
+      DECLARE LOGGER_ID SMALLINT;
+      --Your declarations here.
+
+      LOGGER.GET_LOGGER('Your.Hierarchy', LOGGER_ID);
+      -- Your code here.
+      LOGGER.INFO(LOGGER_ID, 'Your message');
+      -- More of your code.
+      RETURN 0;
      END@
 
 ## 2. Invoke the code ##
@@ -26,9 +39,9 @@ You invoke your code (if it is a stored procedure or a function.)
 
 This is the easiest way to check the log messages.
 
-    call logadmin.logs();
+    CALL LOGADMIN.LOGS();
 
-    db2 "call logadmin.logs()"
+    db2 "CALL LOGADMIN.LOGS()"
 
 Check the [Usage section](Usage) for more information about the levels, and how to access the messages and configure the utility.
 
