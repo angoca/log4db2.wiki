@@ -108,3 +108,35 @@ The code raises a division-by-zero error.
     db2 -tvsf ExampleResignal.sql
     db2 "select * from logdata.logs"
     cd ..
+
+## n-queens algorithm
+
+The n queens on a chessboard algorithm is a typical computational problem, where you need to put n queens on an nxn chessboard, in a fashion that not 2 queens treat themselves. The natural solution is using backtracking, but it consumes a lot of resources. Therefore, this takes a while to solve a big chessboard. This algorithm is included in the examples because it can simulate a stored procedure that run for several minutes.
+
+The algorithm is based on a set of tools to manage matrices in Db2. Thus, you need to install this tool, then the n-queen algorithm and finally run it with different sizes. Once you have finished, you can drop all objects.
+
+    cd n-queens
+    db2 -tvsf 1-createMatrixToolsLog4db2.sql
+    db2 -tvsf 2-N-QueensLog4db2.sql
+
+For the previous 2 files, there are corresponding files without using _log4db2_.
+
+Now, to run it, you can use the `2-N-QueensLog4db2.sql` or use the stored procedure `CALL N_QUEENS(16)` specifying the board size and the number of queens.
+
+During the execution, you check the logs with the `tail_logs` script or perform queries directly on the database on the `LOGS` table. Because the algorithm could take several minutes with 16 queens, it is a great moment to modify the configuration of the appender to write more o fewer messages. Remember that when using the default configuration, it takes a maximum of 30 seconds to apply the configuration.
+
+To remove everything you can run:
+
+    db2 -tf 98-dropN-Queens.sql
+    db2 -tf 99-dropMatrixTools.sql
+    cd ..
+
+## Fake installation
+
+This is not really an example of _log4db2_ usage. Instead, it is a way to completely disable this utility, by creating empty stored procedures and functions. This is very handy when you do not need to have a _log4db2_ in a database, but you do not want to modify other SQL PL routines.
+
+    cd disable
+    db2 -tf FakeTables.sql
+    db2 -tf FakeUtilityBody.sql
+    db2 -tf FakeUtilityHeader.sql
+    cd ..
