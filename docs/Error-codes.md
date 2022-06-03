@@ -165,6 +165,8 @@ Some error conditions are reported in the `LOGS` table. They describe the intern
 * A manual CONF_LOGGERS_EFFECTIVE update should be realized.
   * The `defaultRootLevelId` configuration value has been changed. `ROOT` logger and eventually other loggers do not have a defined level, and they have to be changed with the new configuration value. This cannot be automatically done (there is a trigger issue), and the user needs to update the `ROOT` logger in order to update these values.
 
+```
     UPDATE LOGDATA.CONF_LOGGERS
       SET LEVEL_ID = 0
       WHERE LOGGER_ID = 0;
+```
