@@ -1,4 +1,4 @@
-##Version 1 - Release Candidate##
+## Version 1 - Release Candidate ##
 
 ### Enhancements ###
 
