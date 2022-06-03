@@ -51,6 +51,13 @@ The only possible `LEVEL_ID` to delete is the maximal value.
 * The issued statement is trying to delete a `LEVEL_ID` different from the maximal in the `LEVELS` table. It is prohibited because this will create gaps in the list of `LEVELS`.
   * You must delete levels by deleting the maximal `LEVEL_ID` value.
 
+### `LG0L6` ###
+
+The given logger name has not been found.
+
+* When trying to register or update a level logger with the `LOGADMIN.REGISTER_LOGGER` procedure, the given level name is not valid.
+  * Check the level enterer. The name should match a level from the `LEVELS` table. By default they are in lower case: off, fatal, error, warn, info, debug.
+
 ## `CONF_LOGGERS` table ##
 
 ### `LG0C1` ###
