@@ -191,20 +191,19 @@ The following table shows the objects to be used to administrate the generated l
 
 Routine name | Type | Description
 -------------|------|------------
-ACTIVATE_CACHE* | Proc | Activates the cache.
-DEACTIVATE_CACHE* | Proc | Cleans the cache and deactivates it.
-DELETE_LOGGER_CACHE | Proc | Deletes a given logger from the cache. For testing purposes.
-GET_DEFINED_PARENT_LOGGER | Func | For a given logger returns the closer ascendancy that has a defined logger level. 
-LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
+LOGGER.ACTIVATE_CACHE* | Proc | Activates the cache.
+LOGGER.DEACTIVATE_CACHE* | Proc | Cleans the cache and deactivates it.
+LOGGER.GET_DEFINED_PARENT_LOGGER | Func | For a given logger returns the closer ascendancy that has a defined logger level. 
+LOGADMIN.LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
 LOG_MESSAGES | View | Retrieves the log messages with the date, the logger level name, and the whole logger name.
-MODIFY_DESCENDANTS | Proc | Modify the logger level of a logger with all its descendants.
-NEXT_LOGS         | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
+LOGGER.MODIFY_DESCENDANTS | Proc | Modify the logger level of a logger with all its descendants.
+LOGADMIN.NEXT_LOGS         | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
 REFRESH_CONF | Proc | Refreshes the cache configuration immediately.
-RESET_TABLES | Proc | Deletes all rows, and leaves the basis tables as they were after the installation.
-SHOW_CACHE*  | Proc | Shows the content of the logger cache if it is currently used.
-SHOW_CONF    | Proc | Shows the current content of the configuration cache and information about its freshness.
-SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
-UNLOAD_CONF  | Proc | Unloads the configuration from caches. This is for utility testing purposes.
+LOGADMIN.RESET_TABLES | Proc | Deletes all rows, and leaves the basis tables as they were after the installation.
+LOGADMIN.REGISTER_LOGGER_NAME | Proc | 
+LOGGER.SHOW_CACHE*  | Proc | Shows the content of the logger cache if it is currently used.
+LOGGER.SHOW_CONF    | Proc | Shows the current content of the configuration cache and information about its freshness.
+LOGADMIN.SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
 
 (*) Cache operations will be removed. This will be the default option.
 
