@@ -25,7 +25,7 @@ Also, instead of using the `LOG` stored procedure, you can use the macros:
 
 The previously stored procedures will be explained in detail in the following sections.
 
-The table below shows the database objects used when developing an application.
+The table below shows the database objects used when developing an application. All the routines (stored procedures and functions) are under `LOGGER` module, which is under the `LOGGER_x` schema (where x is the _log4db2_ version).
 
 Object name | Type | Description
 -------------|------|------------
