@@ -46,6 +46,10 @@ For (semi)sequencial operations:
 
 It was called semi sequential because the operations are in the same order, but the amounts of the transactions are random, thus the process in some cases could not be the same. For example, let's suppose you have in an account $100, and the next operation is a withdrawal of a random value; if the withdrawal is less or equal to $100 the answer is different from a withdrawal of a value greater than $100 (invalid operation.)
 
+ To change the logger configuration during the execution, you can use:
+
+    CALL logadmin.register_logger('DemoBank.Operation', 5);
+
 Finally, there is a simulation without logging calls. This is useful to test the impact of the logger. 
 
     db2 -td@ DemoBankSequentialNoLogger
@@ -123,7 +127,9 @@ For the previous 2 files, there are corresponding files without using _log4db2_.
 
 Now, to run it, you can use the `2-N-QueensLog4db2.sql` or use the stored procedure `CALL N_QUEENS(16)` specifying the board size and the number of queens.
 
-During the execution, you check the logs with the `tail_logs` script or perform queries directly on the database on the `LOGS` table. Because the algorithm could take several minutes with 16 queens, it is a great moment to modify the configuration of the appender to write more o fewer messages. Remember that when using the default configuration, it takes a maximum of 30 seconds to apply the configuration.
+During the execution, you check the logs with the `tail_logs` script or perform queries directly on the database on the `LOGS` table. Because the algorithm could take several minutes with 16 queens, it is a great moment to modify the configuration of the appender to write more o fewer messages. Remember that when using the default configuration, it takes a maximum of 30 seconds to apply the configuration. To change the logger configuration, you can use:
+
+    CALL logadmin.register_logger('N_QUEENS.SOLVE_N_QUEENS', 5);
 
 To remove everything you can run:
 
