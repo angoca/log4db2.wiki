@@ -124,8 +124,8 @@ There are different levels to log an event, and this status is kept in the follo
     SELECT *
       FROM logdata.conf_loggers_effective;
 
-The CONF_LOGGERS table keeps the configuration, and the CONF_LOGGERS_EFFECTIVE table specifies dynamically the value for each member of the hierarchy.
-The CONF_LOGGERS_EFFECTIVE table is changed each time the CONF_LOGGERS table is modified, via triggers.
+The `CONF_LOGGERS` table keeps the configuration, and the `CONF_LOGGERS_EFFECTIVE` table specifies dynamically the value for each member of the hierarchy.
+The `CONF_LOGGERS_EFFECTIVE` table is changed each time the `CONF_LOGGERS` table is modified, via triggers. You do not need and you cannot modify this table directly.
 
 ## References
 
