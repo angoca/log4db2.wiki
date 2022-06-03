@@ -2,7 +2,7 @@ This is a 5 minutes guide to getting started with _log4db2_.
 
 # Downloading
 
-You can download _log4db2_from [Releases](https://github.com/angoca/log4db2/releases).
+You can download _log4db2_ from [Releases](https://github.com/angoca/log4db2/releases).
 
 Once you have downloaded the file, you need to extract it. In Linux:
 
