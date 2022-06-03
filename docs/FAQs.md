@@ -89,13 +89,13 @@ Remember, if you set it to True, and you do not have _log4db2_ installed, then _
 * Answer:
   * They are normal, however the origin of these messages is unknown. They are produced when executing the following files:
 
-`01-Tables.sql`:
+`05-Tables.sql`:
 
     INSERT INTO REFERENCES (LOGGER_ID, APPENDER_REF_ID)
       VALUES (0, 1);
     RUNSTATS ON TABLE LOGDATA.CONF_APPENDERS ON ALL COLUMNS AND INDEXES ALL;
 
-`05-Log.sql`
+`30-Log.sql`
 
     ALTER MODULE LOGGER ADD
       PROCEDURE LOG (
@@ -107,7 +107,7 @@ Remember, if you set it to True, and you do not have _log4db2_ installed, then _
   * References cursor.
   * GET_LOGGER_DATA function.
 
-`09-AdminBody.sql`
+`50-AdminBody.sql`
 
     ALTER MODULE LOGADMIN ADD
       PROCEDURE RESET_TABLES (
