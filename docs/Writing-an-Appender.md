@@ -49,7 +49,7 @@ Here, is an example:
 
 It is recommended to create this stored procedure with the option `PUBLISH`, in this way you can test its behavior without using the utility.
 
-This stored procedure cannot be marked as autonomous because there is a restriction to creating Autonomous procedures with XML parameters: http://pic.dhe.ibm.com/infocenter/db2luw/v10r5/topic/com.ibm.db2.luw.sql.ref.doc/doc/r0008329.html (Autonomous routine restrictions).
+This stored procedure cannot be marked as autonomous because there is a restriction to creating Autonomous procedures with XML parameters: [Create procedure](https://www.ibm.com/docs/en/db2/11.5?topic=statements-create-procedure-sql) (Autonomous routine restrictions).
 
 # Included in the tables
 
