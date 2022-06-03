@@ -360,9 +360,15 @@ More information:
 
 Thanks to TimeTravel, every single change in the logger configuration is saved in a historical table. This allow to identify when a row was changed, which is very useful for forensic analysis.
 
+This is an optional feature, that can be installed by providing the `-t` option in the installer.
+
 More information:
 
 * TimeTravel - [src/main/sql-pl/55-TablesTimeTravel.sql](https://github.com/angoca/log4db2/blob/master/src/main/sql-pl/55-TablesTimeTravel.sql)
+
+## `LOGS` table can be partitioned
+
+The `LOGS` table can increase its size easily if a lot of log messages are written. Administer a big table is always a problem, and this king of table creates issues when performing queries against it. To overcome this problem, this table can be partitioned. It is recommended to have small partitions, like daily partitions. This allows to remove old logs very easily (detach partition + drop table), and this improves the queries that shows the latest logs; like `tail_logs` script which uses `NEXT_LOGS` procedure.
 
 ***
 
