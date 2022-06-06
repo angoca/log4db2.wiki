@@ -26,10 +26,6 @@ Version 1-Beta:
   * [Fun stuff](Fun-stuff)
   * [Logo](Logo)
 
-Develop branch: [![Build Status](https://travis-ci.org/angoca/log4db2.svg?branch=develop)](https://travis-ci.org/angoca/log4db2)
-
-Master branch: [![Build Status](https://travis-ci.org/angoca/log4db2.svg?branch=master)](https://travis-ci.org/angoca/log4db2)
-
 [![Documentation Status](https://readthedocs.org/projects/log4db2/badge/?version=latest)](https://log4db2.readthedocs.io/en/latest/?badge=latest)
 
 [![Average time to resolve an issue](http://isitmaintained.com/badge/resolution/angoca/log4db2.svg)](http://isitmaintained.com/project/angoca/log4db2 "Average time to resolve an issue")
