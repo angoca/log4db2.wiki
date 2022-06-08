@@ -55,9 +55,9 @@ Make sure to put the dot before the command. This will 'source' the values and u
 
 After the installation, all statements should have been successful.
 
-## Run test
+## Run tests
 
-Once you have installed the utility, you can execute the tests to verify the code.
+Once you have installed the utility, you can execute tests to verify the code.
 
 ### Prerequisites
 
@@ -65,10 +65,11 @@ In order to run the tests, it is necessary to have installed `db2unit`: [https:/
 
 This is the table of requirements:
 
-log4db2 | db2unit | Tested
---------|---------|-------
-Version 1B (2014-04-21) | Version 1B (= 2014-07-26) | 1B
-Version 1A (2014-02-15) | - | -
+log4db2 | db2unit
+--------|--------
+Version 1RC (2022-06-08) | Version 2-Beta (2020)
+Version 1B (2014-04-21)  | Version 1B (2014-07-26)
+Version 1A (2014-02-15)  | -
 
 ### Execution
 
