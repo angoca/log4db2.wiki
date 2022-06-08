@@ -54,6 +54,7 @@ There are 2 built-in appenders and 2 more dynamic appenders. Also, you can creat
 
 * **NULL**: Just drops the messages. Good for tests.
 * **TABLES**: Writes the log messages directly in the `LOGS` table. This is a pure _SQL PL_ implementation, and it works perfectly with the DB2 Community (Express-C) edition. This appender could be executed as an autonomous transaction or not. To define this behavior use the `autonomousLogging` value in the `CONFIGURATION` table.
+* **STDOUT**: Writes the log messages to the standard output. It needs SERVEROUTPUT ON and the messages will be printed when returning the control to the db2clp.
 
 ### Dynamic appenders
 
