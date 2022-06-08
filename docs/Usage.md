@@ -27,17 +27,17 @@ The previously stored procedures will be explained in detail in the following se
 
 The table below shows the database objects used when developing an application. All the routines (stored procedures and functions) are under `LOGGER` module, which is under the `LOGGER_x` schema (where x is the _log4db2_ version).
 
-Object name | Type | Description
--------------|------|------------
-DEBUG        | Proc | Macro to log messages in 'DEBUG'-5 level.
-ERROR        | Proc | Macro to log messages in 'ERROR'-2 level.
-FATAL        | Proc | Macro to log messages in 'FATAL'-1 level.
-**GET_LOGGER**| Proc | Registers the name of a logger and returns the ID for that logger.
+Object name     | Type | Description
+----------------|------|------------
+DEBUG           | Proc | Macro to log messages in 'DEBUG'-5 level.
+ERROR           | Proc | Macro to log messages in 'ERROR'-2 level.
+FATAL           | Proc | Macro to log messages in 'FATAL'-1 level.
+**GET_LOGGER**  | Proc | Registers the name of a logger and returns the ID for that logger.
 GET_LOGGER_NAME | Func | Retrieves the logger name for a given logger ID.
-INFO         | Proc | Macro to log messages in 'INFO'-4 level.
-**LOG**          | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
-LOG          | Tabl | This table contains the log messages. This table is in the `LOGDATA` schema, but it has a public alias that allows to access the table without the schema.
-WARN         | Proc | Macro to log messages in 'WARN'-3 level.
+INFO            | Proc | Macro to log messages in 'INFO'-4 level.
+**LOG**         | Proc | Writes the log message to the appenders. This function formats the message according to the layout.
+LOG             | Tabl | This table contains the log messages. This table is in the `LOGDATA` schema, but it has a public alias that allows to access the table without the schema.
+WARN            | Proc | Macro to log messages in 'WARN'-3 level.
 
 ### GET_LOGGER Procedure
 
@@ -189,47 +189,47 @@ The usage of this utility implies:
 
 The utility has a set of stored procedures for different tasks.
 
-**Administration**
+### Administration objects
 
 The following table shows the objects to be used to manage the utility.
 
-Routine name | Type | Description
--------------|------|------------
-LOGGER.ACTIVATE_CACHE* | Proc | Activates the cache.
-LOGGER.DEACTIVATE_CACHE* | Proc | Cleans the cache and deactivates it.
+Routine name                  | Type | Description
+------------------------------|------|------------
+LOGGER.ACTIVATE_CACHE*        | Proc | Activates the cache.
+LOGGER.DEACTIVATE_CACHE*      | Proc | Cleans the cache and deactivates it.
 LOGGER.GET_DEFINED_PARENT_LOGGER | Func | For a given logger returns the closer ascendancy that has a defined logger level. 
-LOGADMIN.LOGS         | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
-LOG_MESSAGES | View | Retrieves the log messages with the date, the logger level name, and the whole logger name.
-LOGGER.MODIFY_DESCENDANTS | Proc | Modify the logger level of a logger with all its descendants.
-LOGADMIN.NEXT_LOGS         | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
-REFRESH_CONF | Proc | Refreshes the cache configuration immediately.
-LOGADMIN.RESET_TABLES | Proc | Deletes all rows, and leaves the basis tables as they were after the installation.
+LOGADMIN.LOGS                 | Proc | Shows the last 100 log messages truncated to 72 characters with the hour (not the whole timestamp).
+LOG_MESSAGES                  | View | Retrieves the log messages with the date, the logger level name, and the whole logger name.
+LOGGER.MODIFY_DESCENDANTS     | Proc | Modify the logger level of a logger with all its descendants.
+LOGADMIN.NEXT_LOGS            | Proc | Shows the log messages by pages, truncating the message to 72 characters with the hour (not the whole timestamp).
+REFRESH_CONF                  | Proc | Refreshes the cache configuration immediately.
+LOGADMIN.RESET_TABLES         | Proc | Deletes all rows, and leaves the basis tables as they were after the installation.
 LOGADMIN.REGISTER_LOGGER_NAME | Proc | Register a logger and specify a level name.
-LOGADMIN. REGISTER_LOGGER | Proc | Register a logger and specify a level.
-LOGGER.SHOW_CACHE*  | Proc | Shows the content of the logger cache if it is currently used.
-LOGGER.SHOW_CONF    | Proc | Shows the current content of the configuration cache and information about its freshness.
-LOGADMIN.SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the utility.
+LOGADMIN. REGISTER_LOGGER     | Proc | Register a logger and specify a level.
+LOGGER.SHOW_CACHE*            | Proc | Shows the content of the logger cache if it is currently used.
+LOGGER.SHOW_CONF              | Proc | Shows the current content of the configuration cache and information about its freshness.
+LOGADMIN.SHOW_LOGGERS         | Proc | Returns a list of the loggers registered in the utility.
 
 (*) Cache operations will be removed. This will be the default option.
 
-**Appenders**
+### Appenders ###
 
-This is the list of appenders. They are never called directly from the user code, but instead, there are internally used by _log4db2_.
+This is the list of appenders. Appenders are the mechanisms to write or process the messages generated by the utility. They are never called directly from the user code, but instead, there are internally invoked by _log4db2_.
 
 Routine name  | Name      | Internal Code | Description
---------------|-----------|---------------|-----------------------------------
+--------------|-----------|---------------|----------------------------------------------------------
 LOG_CGTT      | CGTT      |             3 | Writes the messages in a Created Global Temporary Table.
-LOG_DB2DIAG   | DB2DIAG   |             5 | Sends the log message to the db2diag.log file.*
-LOG_DB2LOGGER | DB2LOGGER |             6 | Sends the log message to the DB2LOGGER utility.*
-LOG_JAVA      | Java      |             7 | Sends the log message to a Java Stored Procedure.*
+LOG_DB2DIAG   | DB2DIAG   |             5 | Sends the log message to the db2diag.log file*.
+LOG_DB2LOGGER | DB2LOGGER |             6 | Sends the log message to the DB2LOGGER utility*.
+LOG_JAVA      | Java      |             7 | Sends the log message to a Java Stored Procedure*.
 LOG_NULL      | Null      |             0 | Drops the log message.
 LOG_STDOUT    | StdOut    |             4 | Writes the message in the standard output of the current session. 
-LOG_TABLES    | Tables    |             1 | Writes the log message to a table.
+LOG_TABLES    | Tables    |             1 | Writes the log message to a table (Default one).
 LOG_UTL_FILE  | UTL_FILE  |             2 | Writes the log message to an external file.
 
 (*) These appenders are not yet developed.
 
-The layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration) section.
+Some appenders can have specific configuration. For example, the layout of a message is defined in `CONF_APPENDERS`. For more information about the possible values, please check the [configuration](Configuration) section.
 
 ### Query the logs
 
