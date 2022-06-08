@@ -91,6 +91,8 @@ If you want to run one specific test suite, you use the `test` script
 
 There is the `-np` option that omits the pauses between each set of tests. This option also gives a summary of the execution time. Here some results from different environments:
 
+    148 seconds    DB2 11.5 FP 7  Docker community  MacOSX Catalina 64 bits
+                   MacBook Pro i7 Quad Prod  16 GB SSD disk
     14-16 seconds  DB2 10.1 FP 0  Express-c         MacOSX Mavericks 64 bits
                    MacBook Pro i7 Quad Prod  16 GB SSD disk
     26 seconds     DB2 10.1 FP 2  Express-c         Ubuntu Precise 12.04 64 bits
