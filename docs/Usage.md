@@ -134,6 +134,8 @@ _Level id_ is a number between 0 and the number of levels defined in the `LEVELS
 * 4 - INFO
 * 5 - DEBUG
 
+Note: The default level names are stored in lower case.
+
 The message contains what you will write into the log. When performing a concatenation, it is highly recommended to be sure that the strings being concatenated are not empty (`NULL`); if a `NULL` is passed, the result will be an empty string (`NULL`) and you will not be logging anything.
 
 The configuration will decide if the given message is actually written via the appender or not (just by-passed).
@@ -189,7 +191,7 @@ The utility has a set of stored procedures for different tasks.
 
 **Administration**
 
-The following table shows the objects to be used to administrate the generated logs.
+The following table shows the objects to be used to manage the utility.
 
 Routine name | Type | Description
 -------------|------|------------
@@ -214,13 +216,16 @@ LOGADMIN.SHOW_LOGGERS | Proc | Returns a list of the loggers registered in the u
 
 This is the list of appenders. They are never called directly from the user code, but instead, there are internally used by _log4db2_.
 
-Routine name  | Type | Description
---------------|------|--------------------------------------------------
-LOG_DB2DIAG   | Proc | Sends the log message to the db2diag.log file.*
-LOG_DB2LOGGER | Proc | Sends the log message to the DB2LOGGER utility.*
-LOG_JAVA      | Proc | Sends the log message to a Java Stored Procedure.*
-LOG_SQL       | Proc | Writes the log message to a table.
-LOG_UTL_FILE  | Proc | Writes the log message to an external file.
+Routine name  | Name      | Internal Code | Description
+--------------|-----------|---------------|-----------------------------------
+LOG_CGTT      | CGTT      |             3 | Writes the messages in a Created Global Temporary Table.
+LOG_DB2DIAG   | DB2DIAG   |             5 | Sends the log message to the db2diag.log file.*
+LOG_DB2LOGGER | DB2LOGGER |             6 | Sends the log message to the DB2LOGGER utility.*
+LOG_JAVA      | Java      |             7 | Sends the log message to a Java Stored Procedure.*
+LOG_NULL      | Null      |             0 | Drops the log message.
+LOG_STDOUT    | StdOut    |             4 | Writes the message in the standard output of the current session. 
+LOG_TABLES    | Tables    |             1 | Writes the log message to a table.
+LOG_UTL_FILE  | UTL_FILE  |             2 | Writes the log message to an external file.
 
 (*) These appenders are not yet developed.
 
