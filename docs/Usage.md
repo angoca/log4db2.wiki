@@ -224,7 +224,8 @@ LOG_DB2LOGGER | DB2LOGGER |             6 | Sends the log message to the DB2LOGG
 LOG_JAVA      | Java      |             7 | Sends the log message to a Java Stored Procedure*.
 LOG_NULL      | Null      |             0 | Drops the log message.
 LOG_STDOUT    | StdOut    |             4 | Writes the message in the standard output of the current session. 
-LOG_TABLES    | Tables    |             1 | Writes the log message to a table (Default one).
+LOG_TABLES    | Tables    |             1 | Writes the log message to a table (Same transaction).
+LOG_TABLES_AUTONOMOUS | Tables |        1 | Writes the log message to a table with an autonomous procedure (Default one).
 LOG_UTL_FILE  | UTL_FILE  |             2 | Writes the log message to an external file.
 
 (*) These appenders are not yet developed.
