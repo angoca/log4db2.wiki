@@ -5,12 +5,19 @@
 * The project has a logo, and it is a typical Colombian Coffee cup. For more information click on the logo.
 * License and links are shown in the installation process.
 * CGTT appender is a new feature that writes messages to a Created Global Temporary Table. The default configuration is completely functional, but it can be customized by modifying the script.
+* Standard output appender was added.
 * The Bash/Korn shell files are formatted and more robust.
 * Drop support for Db2 version 9.7.
+* The documentation in the wiki was updated.
+* ReadTheDocs is generated based on the Wiki Documentation.
+* n-queens algorithm was included as an example.
+* LOG procedure and macros now receive a max-char variable, and it is truncated to 512 (octal) characters.
+* The issues that included new features were moved to version 2. This allows having a basic version 1 with all required and working functionality.
 
 ### Bugs solved ###
 
-Empty list for the moment.
+* Some tests were failing, and the tests were adjusted to pass, There were no errors in the code.
+* Tail_logs works with a new column timestamp. Also, the script that calls next_logs is working fine.
 
 ## Version 1 - Beta ##
 
