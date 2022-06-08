@@ -29,7 +29,7 @@ Once you have decided on a way to use the sources, 3 variables need to be define
 * `LOG4DB2_SRC_TEST_CODE_PATH`
 * `LOG4DB2_SRC_TEST_SCRIPT_PATH`
 
-These variables are initialized via the `init-dev` script. However, they are always set based on the `LOG4DB2_PATH` variable according to the current position, thus you have to change the current directory where the tests scripts are located.
+These variables are initialized via the `init-dev` script. However, they are always set based on the `LOG4DB2_PATH` variable according to the current location, thus you have to change the current directory where the tests scripts are stored.
 
 Before installing the scripts in a database, a connection to it has to be established. If not, an error will be raised.
 
