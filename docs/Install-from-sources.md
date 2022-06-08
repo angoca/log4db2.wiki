@@ -2,10 +2,10 @@ The code is distributed according to the Maven's Standard Directory Layout. This
 
 These instructions describe how to install the utility from the source code.
 
-First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  [https://github.com/angoca/log4db2/archive/master.zip](https://github.com/angoca/log4db2/archive/master.zip)
+First, you have to retrieve the code from [GitHub](https://github.com/angoca/log4db2):  
 
-* Via a Clone in Desktop (zip file download)
-* Via a `git clone https://github.com/angoca/log4db2`
+* Via a Clone in Desktop ([zip file download](https://github.com/angoca/log4db2/archive/master.zip)).
+* Via a `git clone https://github.com/angoca/log4db2`.
 * If you are using an IDE like Eclipse, you can use the Git plugin (egit) and put the previous URL.
 
 Once the sources are in the computer, there are many different ways to work with and build a release.
