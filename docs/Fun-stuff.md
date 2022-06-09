@@ -63,6 +63,7 @@ For Sybase and SQL Server
 
 * [http://log4tsql.codeplex.com/](http://log4tsql.codeplex.com/)
 * [http://sourceforge.net/projects/log4tsql/](http://sourceforge.net/projects/log4tsql/)
+* [https://github.com/jbpion/log4mssql](https://github.com/jbpion/log4mssql)
 
 Generic database
 
