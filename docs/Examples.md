@@ -145,24 +145,24 @@ By running both of them on the same server, you can compare the impact on the pe
 
 The next table shows the execution time with a different chessboard when not installing _log4db2_, and with it installed and with different logger levels for the table appender.
 
-| Chessboard size | no _log4db2_ | off | error | warn | info | debug |
-| --------------- | ------------ | --- | ----- | ---- | ---- | ----- |
-| 1x1             |  |  |  |  |  |  |
-| 2x2             |  |  |  |  |  |  |
-| 3x3             |  |  |  |  |  |  |
-| 4x4             |  |  |  |  |  |  |
-| 5x5             |  |  |  |  |  |  |
-| 6x6             |  |  |  |  |  |  |
-| 7x7             |  |  |  |  |  |  |
-| 8x8             |  |  |  |  |  |  |
-| 9x9             |  |  |  |  |  |  |
-| 10x10           |  |  |  |  |  |  |
-| 11x11           |  |  |  |  |  |  |
-| 12x12           |  |  |  |  |  |  |
-| 13x13           |  |  |  |  |  |  |
-| 14x14           |  |  |  |  |  |  |
-| 15x15           |  |  |  |  |  |  |
-| 15x15           |  |  |  |  |  |  |
+| Chessboard size | Iterations | No _log4db2_ | off | error | warn | info | debug |
+| --------------- | ---------- | ------------ | --- | ----- | ---- | ---- | ----- |
+| 1x1             | 2 | 0.02 |  |  |  |  |  |
+| 2x2             | 3 | 0.02 |  |  |  |  |  |
+| 3x3             | 6 | 0.02 |  |  |  |  |  |
+| 4x4             | 9 | 0.03 |  |  |  |  |  |
+| 5x5             | 6 | 0.07 |  |  |  |  |  |
+| 6x6             | 32 | 0.18 |  |  |  |  |  |
+| 7x7             | 10 | 0.09 |  |  |  |  |  |
+| 8x8             | 114 | 0.60 |  |  |  |  |  |
+| 9x9             | 42 | 0.24 |  |  |  |  |  |
+| 10x10           | 103 | 0.88 |  |  |  |  |  |
+| 11x11           | 53 | 0.39 |  |  |  |  |  |
+| 12x12           | 262 | 2.77, 2.87 |  |  |  |  |  |
+| 13x13           | 112 | 2.48, 2.32 |  |  |  |  |  |
+| 14x14           | 1900 | 30.30, 25.98 |  |  |  |  |  |
+| 15x15           | 1360 | 24.21, 21.05 |  |  |  |  |  |
+| 16x16           |  |  |  |  |  |  |  |
 
 The time was calculated by putting `values current timestamp` before and after each run.
 
