@@ -296,3 +296,9 @@ Also, if you only one to modify a specific logger, you can do it by calling the 
 
     CALL logadmin.registe_logger_name(X, LEVEL_NAME);
     CALL logadmin.registe_logger(X, LEVEL_ID);
+
+## Remove without affecting existing routines
+
+Probably, you could need to remove _log4db2_ but you already have several routines that use it, and you do not want to modify them. Instead of uninstall it, you could use one of the examples, which is call a _fake_ installation. In fact, this example creates the mail routines with an empty body, and nothing is impacted. Your routines will continue working and invoking the _log4db2_ functions and stored procedures, but they will do nothing and return the control to your routines.
+
+You can read more about it in the [examples section](Examples).
