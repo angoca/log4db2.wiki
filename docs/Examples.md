@@ -158,11 +158,11 @@ The next table shows the execution time with a different chessboard when not ins
 |   9x9   |    42 |   0.24 |  |  |  |  |  |
 |  10x10  |   103 |   0.88 |  |  |  |  |  |
 |  11x11  |    53 |   0.39 |  |  |  |  |  |
-|  12x12  |   262 |   2.77, 2.87 |  |  |  |  |  |
-|  13x13  |   112 |   2.48, 2.32 |  |  |  |  |  |
-|  14x14  |  1900 |  30.30, 25.98 |  |  |  |  |  |
-|  15x15  |  1360 |  24.21, 21.05 |  |  |  |  |  |
-|  16x16  | 10053 | 179.70 |  |  |  |  |  |
+|  12x12  |   262 |   2.77 |  |  |  |  |  |
+|  13x13  |   112 |   1.36 |  |  |  |  |  |
+|  14x14  |  1900 |  27.43 |  |  |  |  |  |
+|  15x15  |  1360 |  21.25 |  |  |  |  |  |
+|  16x16  | 10053 | 186.08 |  |  |  |  |  |
 
 The time was calculated by putting `values current timestamp` before and after each run.
 
