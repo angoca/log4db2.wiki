@@ -143,30 +143,30 @@ As you probably noticed, there are 2 files for the matrix tools, as well as for 
 
 By running both of them on the same server, you can compare the impact on the performance when using _log4db2_.
 
-The next table shows the execution time with a different chessboard when not installing _log4db2_, and with it installed and with different logger levels for the table appender.
+The next table shows the execution time with a different chessboard when not installing _log4db2_, and with it installed and with different logger levels for the table appender. The only logger active was `N_QUEENS.SOLVE_N_QUEENS`.
 
-| Chessboard size | Iterations | No _log4db2_ | off | error | warn | info | debug |
-| :-------------: | ---------: | -----------: | --: | ----: | ---: | ---: | ----: |
-|   1x1   |     2 |   0.02 |  |  |  |  |  |
-|   2x2   |     3 |   0.02 |  |  |  |  |  |
-|   3x3   |     6 |   0.02 |  |  |  |  |  |
-|   4x4   |     9 |   0.03 |  |  |  |  |  |
-|   5x5   |     6 |   0.07 |  |  |  |  |  |
-|   6x6   |    32 |   0.18 |  |  |  |  |  |
-|   7x7   |    10 |   0.09 |  |  |  |  |  |
-|   8x8   |   114 |   0.60 |  |  |  |  |  |
-|   9x9   |    42 |   0.24 |  |  |  |  |  |
-|  10x10  |   103 |   0.88 |  |  |  |  |  |
-|  11x11  |    53 |   0.39 |  |  |  |  |  |
-|  12x12  |   262 |   2.77 |  |  |  |  |  |
-|  13x13  |   112 |   1.36 |  |  |  |  |  |
-|  14x14  |  1900 |  27.43 |  |  |  |  |  |
-|  15x15  |  1360 |  21.25 |  |  |  |  |  |
-|  16x16  | 10053 | 186.08 |  |  |  |  |  |
+| Chessboard size | Iterations | No _log4db2_ | off | error | warn (default) | info | debug |
+| :-------------: | ---------: | -----------: | --: | ----: | -------------: | ---: | ----: |
+|   1x1   |     2 |   0.02 |  |  |   0.13 |  |  |
+|   2x2   |     3 |   0.02 |  |  |   0.15 |  |  |
+|   3x3   |     6 |   0.02 |  |  |   0.33 |  |  |
+|   4x4   |     9 |   0.03 |  |  |   0.23 |  |  |
+|   5x5   |     6 |   0.07 |  |  |   0.16 |  |  |
+|   6x6   |    32 |   0.18 |  |  |   0.90 |  |  |
+|   7x7   |    10 |   0.09 |  |  |   0.40 |  |  |
+|   8x8   |   114 |   0.60 |  |  |   3.67 |  |  |
+|   9x9   |    42 |   0.24 |  |  |   1.56 |  |  |
+|  10x10  |   103 |   0.88 |  |  |   3.99 |  |  |
+|  11x11  |    53 |   0.39 |  |  |   2.23 |  |  |
+|  12x12  |   262 |   2.77 |  |  |  12.11 |  |  |
+|  13x13  |   112 |   1.36 |  |  |   5.16 |  |  |
+|  14x14  |  1900 |  27.43 |  |  | 123.17 |  |  |
+|  15x15  |  1360 |  21.25 |  |  |  87.90 |  |  |
+|  16x16  | 10053 | 186.08 |  |  | 683.10 |  |  |
 
 The time was calculated by putting `values current timestamp` before and after each run.
 
-The tests were run 3 times for each combination. The tests were run on the same computer (MacBook Pro, MacOS Catalina, Core i7, 16 Gb, with Db2 11.5.7 in Docker container.
+The tests were run 3 times for each combination. The tests were run on the same computer (MacBook Pro, macOS Catalina, Core i7, 16 Gb, with Db2 11.5.7 in Docker container.
 
 ## Fake installation
 
