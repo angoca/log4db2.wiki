@@ -89,7 +89,7 @@ In terminal A check the logs:
 
     db2 "select * from logdata.logs"
 
-At this moment, you will see an entry in the `LOGS` table with the information about the established connection.
+At this moment, you will see an entry in the `LOGS` table with information about the established connection.
 
 In terminal A, we clean the objects.
 
@@ -115,9 +115,9 @@ The code raises a division-by-zero error.
 
 ## n-queens algorithm
 
-The n queens on a chessboard algorithm is a typical computational problem, where you need to put n queens on an nxn chessboard, in a fashion that not 2 queens treat themselves. The natural solution is using backtracking, but it consumes a lot of resources. Therefore, this takes a while to solve a big chessboard. This algorithm is included in the examples because it can simulate a stored procedure that run for several minutes.
+The n queens on a chessboard algorithm is a typical computational problem, where you need to put n queens on an nxn chessboard, in a fashion that not 2 queens treat themselves. The natural solution is using backtracking, but it consumes a lot of resources. Therefore, this takes a while to solve a big chessboard. This algorithm is included in the examples because it can simulate a stored procedure that runs for several minutes.
 
-The algorithm is based on a set of tools to manage matrices in Db2. Thus, you need to install this tool, then the n-queen algorithm and finally run it with different sizes. Once you have finished, you can drop all objects.
+The algorithm is based on a set of tools to manage matrices in Db2. Thus, you need to install this tool, then the n-queen algorithm, and finally run it with different sizes. Once you have finished, you can drop all objects.
 
     cd n-queens
     db2 -tvsf 1-createMatrixToolsLog4db2.sql
@@ -136,6 +136,37 @@ To remove everything you can run:
     db2 -tf 98-dropN-Queens.sql
     db2 -tf 99-dropMatrixTools.sql
     cd ..
+
+### Performance
+
+As you probably noticed, there are 2 files for the matrix tools, as well as for the n-queens algorithm. One of them in both cases uses _log4db2_ and the other is exactly the same but without any variable or call to the utility.
+
+By running both of them on the same server, you can compare the impact on the performance when using _log4db2_.
+
+The next table shows the execution time with a different chessboard when not installing _log4db2_, and with it installed and with different logger levels for the table appender.
+
+| Chessboard size | no _log4db2_ | off | error | warn | info | debug |
+| --------------- | ------------ | --- | ----- | ---- | ---- | ----- |
+| 1x1             |  |  |  |  |  |  |
+| 2x2             |  |  |  |  |  |  |
+| 3x3             |  |  |  |  |  |  |
+| 4x4             |  |  |  |  |  |  |
+| 5x5             |  |  |  |  |  |  |
+| 6x6             |  |  |  |  |  |  |
+| 7x7             |  |  |  |  |  |  |
+| 8x8             |  |  |  |  |  |  |
+| 9x9             |  |  |  |  |  |  |
+| 10x10           |  |  |  |  |  |  |
+| 11x11           |  |  |  |  |  |  |
+| 12x12           |  |  |  |  |  |  |
+| 13x13           |  |  |  |  |  |  |
+| 14x14           |  |  |  |  |  |  |
+| 15x15           |  |  |  |  |  |  |
+| 15x15           |  |  |  |  |  |  |
+
+The time was calculated by putting `values current timestamp` before and after each run.
+
+The tests were run 3 times for each combination. The tests were run on the same computer (MacBook Pro, MacOS Catalina, Core i7, 16 Gb, with Db2 11.5.7 in Docker container.
 
 ## Fake installation
 
