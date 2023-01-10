@@ -100,9 +100,11 @@ To continuously monitor what is happening in the table, you can use this stored 
 Each time this procedure is called, it will show you the new messages.
 By default, it will show you up to 50 new messages. However, you can customize the value and size of the messages.
 
-In order to have real-time monitoring of the `LOGS` table, there is a script called `tail_logs` that continuously calls this stored procedure. This is the equivalent of `tail -f` and for this reason.
+To monitor the `LOGS` table, there is a script called `tail_logs` that continuously calls this stored procedure. 
 
     tail_logs
+
+This is the equivalent of `tail -f` on a file.
 
 ## Deleting the logs
 
