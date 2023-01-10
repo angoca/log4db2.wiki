@@ -102,6 +102,8 @@ By default, it will show you up to 50 new messages. However, you can customize t
 
 In order to have real-time monitoring of the `LOGS` table, there is a script called `tail_logs` that continuously calls this stored procedure. This is the equivalent of `tail -f` and for this reason.
 
+    tail_logs
+
 ## Deleting the logs
 
 Because the default logs are written in a table, the logs are deleted as normal rows:
