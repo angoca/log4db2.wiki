@@ -1,18 +1,18 @@
-This page explains how to retrieve the necessary files to install the utility in a database.
+This page explains retrieving the necessary files to install the utility in a database.
 
 ## Prerequisites
 
-In order to execute the installation, you just need to have a recent version of `db2` installed (10.1 or newer). No other library or tool is necessary.
+To execute the installation, you must have a recent version of `db2` installed (10.1 or newer). No other library or tool is necessary.
 
-In addition, the user used to execute the installation has to have higher privileges. If the user has no `DBADM` authority, you should review the section [Installation with restrictive rights](Install#installation-with-restrictive-rights).
+In addition, the user who executes the installation has to have higher privileges. If the user has no `DBADM` authority, you should review the section [Installation with restrictive rights](Install#installation-with-restrictive-rights).
 
 ## Retrieve installation files (release)
 
-First, you need to retrieve a release that contains the files for the installation. These files are part of the sources, but they do not contain the tests or the examples.
+First, you'll need to get a release containing the installation files. These files are part of the sources but do not contain the tests or examples.
 
-The releases are published at: [https://github.com/angoca/log4db2/releases](https://tracker.iplocation.net/icqg/)
+The releases are published at [https://github.com/angoca/log4db2/releases](https://github.com/angoca/log4db2/releases)
 
-You should choose a release to download, the best is to get the most recent version (latest version link). Once it is on your computer, remember where it was stored in order to extract it.
+You should choose a release to download. The best option is to get the most recent version (latest version link). Once it is on your computer, remember where it was stored to extract it.
 
 The package contains the following files and directories:
 
@@ -21,24 +21,24 @@ The package contains the following files and directories:
 * _files_.bat - Set of files for the Windows OS family terminal (CMD.exe).
 * _files_.ps1 - Set of files for the PowerShell in Windows OS.
 * _files_.sql - Set of files for CLPPlus.
-* _files_ - Set of files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
+* _files_ - Files for the UNIX-like OS family (AIX, HP-UX, Solaris, MAC OSX).
 * doc - A directory with documentation about the utility.
 * sql-pl - A directory with the DDL / DML to create the utility in the database (source code).
-* xml - A directory where the XML schemas and XML documents for the appenders are stored.
+* xml - A directory storing the XML schemas and XML documents for the appenders.
 
-The Windows files have the same names of the UNIX files; the only difference is that Windows files have extensions.
+The Windows files have the same names as the UNIX files; the only difference is that Windows files have extensions.
 
 ## Installing from release
 
-Before beginning with the installation, you need to establish a connection to the database where the utility is going to be installed. If you do not do that, an error will be raised indicating that there is not an established connection.
+Before you begin the installation, you'll need to connect to the database where the utility will be installed. If you do not do that, an error will be raised indicating no established connection.
 
-In order to run the installation, it is necessary to indicate where the installation code is (sources.) For this, there is a variable that is necessary to set:
+To run the installation, it is necessary to indicate where the installation code is (sources.) For this, there is a variable that is necessary to set:
 
  * `LOG4DB2_SRC_MAIN_CODE_PATH`
 
-To ease this part, the _init_ script will set the value of this variable, and it will be set based on the `LOG4DB2_PATH` variable.
+To ease this part, the _init_ script will set the value of this variable based on the `LOG4DB2_PATH` variable.
 
-In order to install the utility, you only need to execute the install file. For special cases, you could indicate some parameters. More about this later.
+To install the utility, you only need to execute the install file. In special cases, you could indicate some parameters. More about this later.
 
 **NOTE**: The installation process changes the DB2's internal `CURRENT PATH` special register (`SYSTEM PATH, CURRENT USER`).
 
@@ -70,7 +70,7 @@ _Unzip the file log4db2.zip_
 
 ### CLPPlus
 
-You do not need to use scripts, you just need to execute the SQL files directly.
+You do not need to use scripts; you must execute the SQL files directly.
 
     cd log4db2
     cd sql-pl
@@ -87,21 +87,21 @@ You do not need to use scripts, you just need to execute the SQL files directly.
     @45-AdminHeader.sql
     @50-AdminBody.sql
 
-After the execution of install scripts, all statements should have been successful.
+After executing the install scripts, all statements should have been successful.
 
-If you are hitting installation errors, and you are using Linux/UNIX scripts, you can export the variable VERBOSE to true, and the installer will output the statement:
+If you are hitting installation errors and you are using Linux/UNIX scripts, you can export the variable VERBOSE to true, and the installer will output the statement:
 
     export VERBOSE=true
 
 ---
 
-You can also [install the utility from the sources](Install-from-sources), not from a release. This will allow to execute the tests, the example, or use an older or newer version.
+You can also [install the utility from the sources](Install-from-sources), not from a release. This will allow us to execute the tests and the example or use an older or newer version.
 
 The optional parameters are:
 
-* `-t` activates the option to install the temporal capabilities. This is only available for version 10.1 or higher Db2 version. The Beta and Alfa version used just `t`
+* `-t` activates the option to install the temporal capabilities. This is only available for the Db2 version 10.1 or higher. The Beta and Alfa versions used just `t`.
 * `-A` non-administrative installation (No bufferpools, tablespaces, or schemas are created). It requires some extra grant to perform the installation.
-* `-r` return error message about the installation. Only for Bash/Korn shell script.
+* `-r` returns an error message about the installation. This function is only available for the Bash/Korn shell script.
 
 The possible command lines are (Not valid for CLPPlus scripts):
 
@@ -119,7 +119,7 @@ The installation process can generate several messages in the db2diag.log. They 
 
 ### Error codes
 
-Once the installation script finishes its execution, it returns an error code. This could be helpful if you integrate _db2unit_ in an installation chain. The error codes are:
+Once the installation script finishes its execution, it returns an error code. Integrating _db2unit_ in an installation chain could be helpful. The error codes are:
 
  * 0: Installation success.
  * 1: There were errors during the installations.
@@ -127,31 +127,31 @@ Once the installation script finishes its execution, it returns an error code. T
 
 ## Reinstalling
 
-If you want to reinstall the utility, you use the `reinstall` command (`reinstall.bat`, `reinstall.ps1` or `reinstall`) with the same parameters for the installation.
+If you want to reinstall the utility, use the `reinstall` command (`reinstall.bat`, `reinstall.ps1`, or `reinstall`) with the same parameters for the installation.
 
-This could be useful if your configuration tables have been drastically changed, and you are not sure if everything is working fine.
+This could be useful if your configuration tables have been drastically changed and you are unsure if everything is working properly.
 
-Each release of this utility will have its own schema, this allows to have multiple versions of this utility in a single database. This will ease the migration process of the other stored procedures or functions because they do not have to be modified in order to be adapted to a more recent version.
+Each release of this utility will have its own schema, which allows multiple versions of this utility in a single database. This will ease the migration process of the other stored procedures or functions because they do not have to be modified to be adapted to a more recent version.
 
-Once you are sure a given version of this utility is no longer used in your database, you could uninstall it.
+Once you are sure a given version of this utility is no longer used in your database, you can uninstall it.
 
-**NOTE**: When reinstalling, make sure there are no dependent objects. If that is the case, the installation process could generate errors.
+**NOTE**: When reinstalling, ensure no dependent objects exist. If that is the case, the installation process could generate errors.
 
 ## Uninstalling
 
-If you want to uninstall the utility you just call the 'uninstall' command without any parameter.
+If you want to uninstall the utility, call the 'uninstall' command without any parameter.
 
 ## Memory and storage distribution
 
-This utility uses two tablespaces, one for the configuration and another one for the generated logs. It is recommended to have a dedicated tablespace for the generated logs because if only one tablespace is used, it could be filled easily with a configuration that generates many messages.
+This utility uses two tablespaces, one for the configuration and another for the generated logs. It is recommended to have a dedicated tablespace for the generated logs because if only one tablespace is used, it could easily be filled with a configuration that generates many messages.
 
-Each of the previously described tablespaces has a different page size, and the installation script creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your own database according to your environment. The installation script creates both bufferpools and tablespaces for to fit the tables in your database.
+Each previously described tablespace has a different page size, and the installation script creates a dedicated bufferpool for each tablespace. However, you can change this configuration for your database according to your environment. The installation script creates bufferpools and tablespaces to fit the tables in your database.
 
-All schemas, tablespaces and bufferpools are defined in the `00-AdminObjects.sql`. If you do not have the necessary rights to create these objects in the database, then you should give this script to your DBA. This process is described in the next session.
+All schemas, tablespaces, and bufferpools are defined in the `00-AdminObjects.sql`. If you do not have the rights to create these objects in the database, you should give this script to your DBA. This process is described in the next session.
 
 ## Installation with restrictive rights
 
-You can install this utility in a database where you do not have DBADM authority. However, the DBA should create for you different objects and give you the necessary rights to use them. The DBA should execute the file `00-AdminObjects.sql` and give you the following rights:
+You can install this utility in a database where you do not have DBADM authority. However, the DBA should create different objects for you and give you the right to use them. The DBA should execute the file `00-AdminObjects.sql` and give you the following rights:
 
      grant createtab on database to user USERNAME;
      grant use of tablespace LOGGER_SPACE to user USERNAME;
@@ -160,10 +160,25 @@ You can install this utility in a database where you do not have DBADM authority
      grant createin on schema LOGGER_1RC to user USERNAME;
      grant execute on function sysproc.MON_GET_CONNECTION to user USERNAME;
 
-The utility creates two tablespaces, one for the configuration, and another one for the generated logs. This last could use a lot of space depending on how much information is logged.
+The utility creates two tablespaces: one for the configuration and another for the generated logs. Depending on the amount of information logged, this last could take up a lot of space.
 
 Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
 
     install -A
 
 This option will follow the ADMIN_INSTALL path in the scripts.
+
+## Error SQL20317N
+
+If you hit the following error while installing:
+
+> SQL20317N  The command or statement failed because the operation is only
+> supported when there is at least one storage group defined for the database
+> against which the command or statement was executed.  SQLSTATE=55060
+
+This is because a database does not have a default storage path. Therefore, a tablespace cannot be created without specifying the containers.
+
+The solution is to create the tablespaces and re-execute the installer.
+
+    CREATE TABLESPACE logger_space;
+    CREATE TABLESPACE log_data_space;
