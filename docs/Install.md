@@ -165,3 +165,5 @@ The utility creates two tablespaces, one for the configuration, and another one 
 Once you have these rights, you can install the utility with the -A option (Non-administrative objects.)
 
     install -A
+
+This option will follow the ADMIN_INSTALL path in the scripts.
