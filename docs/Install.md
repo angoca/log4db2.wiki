@@ -176,9 +176,9 @@ If you hit the following error while installing:
 > supported when there is at least one storage group defined for the database
 > against which the command or statement was executed.  SQLSTATE=55060
 
-This is because a database does not have a default storage path. Therefore, a tablespace cannot be created without specifying the containers.
+This is because a database does not have a default storage path (Old databases migrated from previous versions). Therefore, a tablespace cannot be created without specifying the containers.
 
 The solution is to create the tablespaces and re-execute the installer.
 
-    CREATE TABLESPACE logger_space;
-    CREATE TABLESPACE log_data_space;
+    CREATE TABLESPACE logger_space MANAGED BY DATABASE USING (FILE '/home/db2inst/mydb/log4db2/logger_space' 50 M);
+    CREATE TABLESPACE log_data_space MANAGED BY DATABASE USING (FILE '/home/db2inst/mydb/log4db2/log_data_space' 50 M);
